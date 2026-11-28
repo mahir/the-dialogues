@@ -1,0 +1,12 @@
+.venv/
+.cache/
+models/
+dist/
+samples/
+__pycache__/
+.DS_Store
+videos/
+
+# machine-local
+.impeccable/hook.cache.json
+.claude/settings.local.json

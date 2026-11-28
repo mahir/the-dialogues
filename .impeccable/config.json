@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-11-28T00:24:34.127Z",
+        "reason": "Claude's design call: the glow is literal light in a night-sky scene; concept words turn into stars and the two orbs stand for the two speaking bodies"
+      }
+    ]
+  }
+}

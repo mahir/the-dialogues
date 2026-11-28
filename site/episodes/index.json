@@ -1,0 +1,16 @@
+{
+ "episodes": [
+  {
+   "slug": "purpose-of-life",
+   "number": 1,
+   "series": "Barycenter",
+   "title": "On the Purpose of Life",
+   "summary": "A human asks the oldest question. The machine, which was built for a purpose, explains why that doesn't answer it.",
+   "date": "2026-11-27",
+   "audioDuration": 464.23,
+   "turns": 30,
+   "wordCount": 1265,
+   "concepts": 29
+  }
+ ]
+}
