@@ -108,6 +108,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--ink); 
   text-indent: 0; font-style: normal;
 }
 .who .ref { color: var(--ink-faint); letter-spacing: .1em; text-transform: none; }
+/* A speaker name too wide for the margin goes above its line instead, as on phones. */
+body.who-top .who { left: 0; right: auto; top: auto; bottom: 100%; justify-items: start; grid-auto-flow: column; justify-content: start; gap: 14px; margin-bottom: 12px; }
+body.who-top .speech-col { min-height: 7.2em; }
 .screens { position: relative; }
 .screen { position: relative; margin: 0; line-height: 1.28; text-wrap: pretty; color: var(--ink); animation: screen-in .7s ease .28s both; }
 .screen.human { --sp: var(--human); --sp-glow: var(--human-glow); }
@@ -425,6 +428,12 @@ const CHORDS = [
   [40, 47, 52, 54, 59],     // E sus2, glassy
   [38, 45, 54, 57, 64, 69], // D add 9, home
 ];
+// The last movement always gets the home chord, however many movements there are.
+function chordOf(i) {
+  const n = S.ep ? S.ep.sections.length : CHORDS.length, home = CHORDS.length - 1;
+  i = Math.max(0, i);
+  return i >= n - 1 ? CHORDS[home] : CHORDS[i % home];
+}
 
 // ------------------------------------------------------------------ state
 const S = {
@@ -483,6 +492,8 @@ async function loadEpisode(slug) {
   buildTranscript();
   buildTimeline();
   buildStats();
+  fitWho();
+  document.fonts.ready.then(fitWho);
   fx.layoutChanged();
   for (let i = 0; i < Math.min(3, ep.turns.length); i++) audio.fetchBytes(i);
 }
@@ -804,7 +815,7 @@ const score = {
     this.section = i;
     const ctx = this.ctx, t = ctxNow(), fade = quick ? 0.9 : 5.5;
     for (const n of this.notes) { this.hold(n.g.gain, t); n.g.gain.setTargetAtTime(0, t, fade / 3); n.stop(t + fade * 2.2); }
-    const chord = CHORDS[i % CHORDS.length];
+    const chord = chordOf(i);
     this.notes = chord.map((m, k) => this.note(m, k, chord.length, t, fade));
     this.rub.frequency.setTargetAtTime(mtof(chord[2] + 1), t, quick ? 0.05 : 1.5);
   },
@@ -839,7 +850,7 @@ const score = {
   bell(ci, pan, first) {
     if (!this.ctx || !this.playing) return;
     const ctx = this.ctx, t = ctxNow() + (first ? SPARK : ECHO);
-    const chord = CHORDS[Math.max(0, this.section) % CHORDS.length];
+    const chord = chordOf(this.section);
     const pc = chord[(ci * 3 + 1) % chord.length] % 12;
     const midi = 72 + pc + (ci % 3 === 0 ? 12 : 0);
     const f = mtof(midi), lv = first ? 0.045 : 0.018;
@@ -860,7 +871,7 @@ const score = {
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.045, t + 2.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 6);
     src.connect(bp).connect(g).connect(this.bells); src.start(t); src.stop(t + 6.1);
-    const root = CHORDS[section % CHORDS.length][0] + 12;
+    const root = chordOf(section)[0] + 12;
     for (const [ratio, amp, dec] of [[1, 0.08, 7], [2.01, 0.025, 4.5], [3.03, 0.012, 3]]) {
       const o = ctx.createOscillator(); o.frequency.value = mtof(root) * ratio;
       const og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t + 2.4);
@@ -1645,9 +1656,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && clo
 function resize() {
   const w = Math.max(1, innerWidth || document.documentElement.clientWidth), h = Math.max(1, innerHeight || document.documentElement.clientHeight);
   world.resize(w, h); scene.resize(w, h); fx.resize(w, h);
-  if (S.ep) { buildTimeline(); relayout(); }
+  if (S.ep) { buildTimeline(); relayout(); fitWho(); }
 }
 addEventListener('resize', resize);
+
+// Speaker names hang in the left margin. When the longest would not fit there, every name goes above its line.
+function fitWho() {
+  if (!S.ep) return;
+  const col = $('.speech-col'), probe = document.createElement('span');
+  probe.className = 'who'; probe.style.visibility = 'hidden';
+  probe.innerHTML = Object.values(S.ep.speakers).map((s) => `<span>${esc(s.label)}</span>`).join('');
+  col.append(probe);
+  const need = Math.max(...[...probe.children].map((c) => c.getBoundingClientRect().width));
+  probe.remove();
+  const gap = parseFloat(getComputedStyle(col).fontSize) * 1.2;
+  document.body.classList.toggle('who-top', col.getBoundingClientRect().left < need + gap + 16);
+}
 resize();
 setMuted(S.muted); setScore(S.scoreOn);
 

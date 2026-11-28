@@ -12,13 +12,13 @@ When two stars orbit each other, neither sits at the centre. Both circle an empt
 - **The orbit follows the argument.** Each turn has a tension value. As it rises, the bodies swing wider and faster; when they agree, they settle and the thread between them brightens.
 - **A generative score.** Each movement has its own chord, played live in the browser. Tension adds a faint dissonance, a bell rings when an idea becomes a star, and the last movement resolves onto a major third. Each voice is panned to where its light is, so headphones help.
 - **Afterimage.** At the end the whole constellation stays up with a few numbers about the conversation. Point at any star to see the sentence where it was born; click it to replay from there. On a touch screen, the first tap shows the sentence and a second tap replays. Where the sky is too crowded to name every star (small screens, the shrunken afterimage), the most revisited ideas keep their labels and the rest are named on hover or tap.
-- **Citable.** Every paragraph has a reference such as `14b` (turn 14, second paragraph), after the way Plato is cited by Stephanus number. Links like `#purpose-of-life-14` open the dialogue at that turn.
+- **Citable.** Every paragraph has a reference such as `6c` (turn 6, third paragraph), after the way Plato is cited by Stephanus number. Links like `#what-gives-life-meaning-6` open the dialogue at that turn.
 
 Keys: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> previous/next turn · <kbd>T</kbd> transcript · <kbd>S</kbd> score on/off · <kbd>M</kbd> mute · <kbd>F</kbd> full screen.
 
 ## Add a dialogue
 
-1. **Write or paste it** into `dialogues/NNN-some-slug.md` (see the format below, or copy `dialogues/001-purpose-of-life.md`).
+1. **Write or paste it** into `dialogues/NNN-some-slug.md` (see the format below, or copy `dialogues/001-what-gives-life-meaning.md`).
 2. **Build it.** This renders each turn with the local voices, times every word, and writes the episode into `site/episodes/`:
 
    ```bash
@@ -48,10 +48,10 @@ That renders the newest dialogue at 1920×1080: five seconds of title, the whole
 | Option | What it does |
 | --- | --- |
 | `--format portrait` | 1080×1920 for Reels, Shorts and TikTok, using the phone layout. `square` gives 1080×1080. |
-| `--from 14 --to 18` | An excerpt. Accepts a turn (`14`), a paragraph (`14b`) or a time (`3:05`). An excerpt that starts at the first turn of a movement opens on its title card. |
+| `--from 5 --to 6` | An excerpt. Accepts a turn (`6`), a paragraph (`6c`) or a time (`3:05`). An excerpt that starts at the first turn of a movement opens on its title card. |
 | `--fps 30`, `--crf 17` | Frame rate and quality (lower crf is better and bigger). |
 | `--intro 5`, `--outro 11` | Seconds of title before and of afterimage (or fade) after. |
-| `slug` | Which dialogue, e.g. `node tools/video.mjs purpose-of-life`. |
+| `slug` | Which dialogue, e.g. `node tools/video.mjs what-gives-life-meaning`. |
 
 It needs Chrome (or a Chromium binary in `CHROME_PATH`), ffmpeg, Node 22 or later, and a network connection for the fonts. Rendering runs at roughly 15 to 20 frames a second, so a nine-minute dialogue takes about a quarter of an hour.
 
@@ -63,22 +63,22 @@ A script is Markdown. The only requirement is that each turn starts with a speak
 
 ```markdown
 ---
-title: On the Purpose of Life
+title: What Gives Life Meaning
 number: 1
 summary: One or two sentences for the title screen.
 speakers:
   human: { label: Human, voice: am_michael, speed: 0.9 }
-  ai:    { label: AI,    voice: af_heart,   speed: 0.88 }
+  ai:    { label: "Fable 5.2 High", voice: af_heart, speed: 0.88 }
 respell:            # spoken-only spellings for names the voice gets wrong
-  Weil: Vay
+  Baumeister: Bough-meister
 ---
 
 ## The Question
 <!-- tension: 0.2 -->
 
-**Human:** What is the [[purpose]] of life?
+**Human:** What gives life [[meaning]]?
 
-**AI:** I'll try not to dodge it. A [[meaning|meaningful]] life is ... [pause 0.8] ...
+**Fable 5.2 High:** My best answer: nothing gives it to you. [pause 0.5] Meaning comes from ...
 
 - **Lists** become separate lines, each spoken with a short pause.
 ```
@@ -87,7 +87,7 @@ respell:            # spoken-only spellings for names the voice gets wrong
 | --- | --- | --- |
 | `**Human:**`, `**AI:**` | Starts a turn. Also accepted: `User:`, `You:`, `Assistant:`, `Claude:`, `ChatGPT:`, `You said:`, `### Assistant`, and the labels set in the front matter. Consecutive turns by the same speaker are merged. | Required. |
 | `## Heading` before a turn | Starts a movement, with a title card and its own chord. | A new movement every ~6 exchanges, titled with the human's opening words. |
-| `[[idea]]`, `[[idea\|shown words]]` | Marks an idea that becomes a star. Later plain mentions of a one-word idea light it again. | A `concepts:` list in the front matter, or else the most repeated substantial words. |
+| `[[idea]]`, `[[idea\|shown words]]` | Marks an idea that becomes a star. Later plain mentions of a one-word idea light it again; to stop a word lighting it in another sense, give the idea a longer name, e.g. `[[being needed\|need]]`. | A `concepts:` list in the front matter, or else the most repeated substantial words. |
 | `<!-- tension: 0.6 -->` | Sets tension (0 calm to 1 sharp) from that turn on. | Estimated from pushback words and questions. |
 | `[pause 1.2]` | Inserts seconds of silence. | Natural pauses only. |
 | `*em*`, `**strong**`, lists, `### sub-headings`, code blocks | Shown in the line and the transcript. Code is shown in the transcript but not read aloud. | n/a |
