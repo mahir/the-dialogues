@@ -6,7 +6,7 @@ When two stars orbit each other, neither sits at the centre. Both circle an empt
 
 ## What you see and hear
 
-- **Two bodies & living engraving.** The human is an incandescent ochre ember; the AI is a cool lunar disc whose crisp rings soften into stippled starlight during moments of explicit uncertainty. Behind them, an antique astronomical reticle catches light only where the bodies pass, while both orbits etch a persistent **precession rosette** across the sky. Drag empty sky to tilt the orbital plane in 3D (double-click to reset).
+- **Three visual worlds (`stage`).** Each dialogue chooses a visual metaphor that fits its subject: **`orbit`** (Celestial Orbit — binary bodies, brass reticle, and precession rosette), **`waves`** (Wave Interference — two acoustic emitters radiating live standing interference curves across dark ink-water), or **`prism`** (Optical Refraction — an incident beam splitting through a central glass prism into spectral rays whose angle widens with tension). Soft nebulae run on a low-power WebGL layer while all rings, waves, prisms, stars, and trails render at full native Retina resolution.
 - **The spoken line & choreography.** Words appear as they are said, timed to the audio, with micro-prosody pacing. The human's lines are italic and the AI's roman, with the speaker's name hanging in the margin like a printed play. Active human prompts stay pinned quietly overhead during long answers, lists accumulate into a compact argument rail as points build, pivotal short turns take heightened scale, and cited thinkers glide into the right margin as Tufte-style sidenotes.
 - **Ideas become typed stars.** Key ideas lift off the word and settle into the sky; ideas named by both speakers become **double-ringed binary stars**. Sequence links are solid hairlines, explicit thematic bridges glow in gold, and contrasts/rebuttals draw dashed opposition arcs. Click any star to inspect its full **idea arc** across every mention and light up its occurrences on the timeline.
 - **The orbit follows the argument.** Rolling speaking mass shifts the barycenter toward whoever holds the floor, tension swings the bodies wider and faster, and pivots emit gravitational ripples.
@@ -91,6 +91,7 @@ respell:            # spoken-only spellings for names the voice gets wrong
 | `<!-- tension: 0.6 -->` | Sets tension (0 calm to 1 sharp) from that turn on. | Estimated from pushback words and questions. |
 | `[pause 1.2]` | Inserts seconds of silence. | Natural pauses only. |
 | `*em*`, `**strong**`, lists, `### sub-headings`, code blocks | Shown in the line and the transcript. Code is shown in the transcript but not read aloud. | n/a |
+| `stage:` in front matter | Visual world for this dialogue: `orbit`, `waves`, or `prism`. | `orbit` |
 | `links:` in front matter | Extra constellation lines, optionally typed (`bridge` or `contrast`), e.g. `links: [[attention, caring, bridge], [happiness, meaning, contrast]]`. | Lines follow speaking order (with automatic contrast detection). |
 | `notes:` in front matter | Scholarly marginalia anchored to spoken phrases (`match`, `title`, `text`, `source`). | None. |
 | `pairWith:` in front matter | Companion episode slug for Parallax constellation overlay. | Falls back to another episode in `index.json` if present. |
