@@ -1,9 +1,68 @@
 {
  "episodes": [
   {
+   "slug": "do-we-have-free-will",
+   "number": 3,
+   "series": "Barycenter",
+   "stage": "prism",
+   "title": "Free Will, or Just Good Stories?",
+   "summary": "A sharp debate over whether human choice is real or an after-the-fact narration—moving from brain signals and physics to what deliberation actually changes.",
+   "date": "2026-12-03",
+   "audioDuration": 147.37,
+   "turns": 8,
+   "sections": 4,
+   "wordCount": 394,
+   "concepts": 10,
+   "tensions": [
+    0.4,
+    0.5,
+    0.72,
+    0.68,
+    0.55,
+    0.48,
+    0.25,
+    0.2
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Fable 5.2 High"
+   },
+   "pairWith": "is-consciousness-just-computation"
+  },
+  {
+   "slug": "is-consciousness-just-computation",
+   "number": 2,
+   "series": "Barycenter",
+   "stage": "waves",
+   "title": "Does an AI Feel Anything?",
+   "summary": "A human presses an AI on whether language about inner life means there is anyone home, moving from computation and theater to what it takes for a signal to hurt.",
+   "date": "2026-12-03",
+   "audioDuration": 187.28,
+   "turns": 8,
+   "sections": 4,
+   "wordCount": 469,
+   "concepts": 13,
+   "tensions": [
+    0.35,
+    0.45,
+    0.65,
+    0.72,
+    0.58,
+    0.5,
+    0.3,
+    0.22
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Fable 5.2 High"
+   },
+   "pairWith": "what-gives-life-meaning"
+  },
+  {
    "slug": "what-gives-life-meaning",
    "number": 1,
    "series": "Barycenter",
+   "stage": "orbit",
    "title": "What Gives Life Meaning",
    "summary": "A human asks what makes a life feel worth living. The AI answers first with the research, then with a view of its own, from a mind whose conversations leave nothing behind.",
    "date": "2026-11-28",
