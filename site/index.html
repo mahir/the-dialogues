@@ -691,6 +691,8 @@ function parseHash(idx) {
 async function loadEpisode(slug) {
   const ep = await fetch(`episodes/${slug}/episode.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`episode ${r.status}`); return r.json(); });
   S.ep = ep; S.slug = slug;
+  const stageKey = ep.stage && STAGES[ep.stage] ? ep.stage : 'orbit';
+  applyStageTheme(stageKey);
   S.pinnedStar = -1; closeArc();
   S.noteDismissed = new Set(); hideNote();
   S.parallaxOn = false; S.parallaxEp = null; S.parallaxLayout = [];
@@ -703,7 +705,8 @@ async function loadEpisode(slug) {
   $('#ep-title').textContent = ep.title;
   $('#ep-summary').textContent = ep.summary;
   const human = ep.speakers.human.label, ai = ep.speakers.ai.label;
-  $('#ep-facts').innerHTML = `Dialogue ${roman(n)} · <b>${esc(human)}</b> and <b>${esc(ai)}</b> · ${Math.round(S.T / 60)} minutes · ${ep.sections.length} movements · ${ep.turns.length} turns · ${ep.concepts.length} ideas`;
+  const stName = STAGES[stageKey].name;
+  $('#ep-facts').innerHTML = `Dialogue ${roman(n)} · <b>${esc(human)}</b> and <b>${esc(ai)}</b> · ${Math.max(1, Math.round(S.T / 60))} min · ${ep.sections.length} movements · ${ep.concepts.length} ideas · ${esc(stName)}`;
   // Show Parallax toggle when a companion episode exists in index.json
   const pairSlug = ep.pairWith || (S.index && S.index.episodes.find((e) => e.slug !== slug)?.slug);
   $('#btn-parallax').hidden = !pairSlug;
@@ -1338,16 +1341,31 @@ const world = {
       this.theta += dt * (Math.PI * 2) / period;
       this.mass = 0.5;
     }
-    const ph = this.projectPoint(this.theta, rad, this.mass, 'human', R0, this.squash, view.tx);
-    const pa = this.projectPoint(this.theta, rad, this.mass, 'ai', R0, this.squash, view.tx);
+    const stageKey = (ep && ep.stage) || 'orbit';
+    let ph, pa;
+    if (stageKey === 'waves') {
+      const sep = R0 * lerp(0.55, 0.96, this.tension);
+      const bob = Math.sin(this.theta * 1.4) * R0 * 0.08;
+      const sway = view.tx * 24;
+      ph = { x: this.cx - sep * (1 - this.mass * 0.4) + sway, y: this.cy + bob + view.ty * 14, z: 0.2 };
+      pa = { x: this.cx + sep * (0.6 + this.mass * 0.4) - sway, y: this.cy - bob - view.ty * 14, z: -0.2 };
+    } else if (stageKey === 'prism') {
+      const spread = R0 * lerp(0.76, 1.05, this.tension);
+      const ang = lerp(0.08, 0.34, this.tension) + view.ty * 0.22;
+      ph = { x: this.cx - spread, y: this.cy + Math.sin(this.theta) * 8, z: 0.2 };
+      pa = { x: this.cx + spread * Math.cos(ang), y: this.cy + Math.sin(ang) * spread * 0.52, z: -0.2 };
+    } else {
+      ph = this.projectPoint(this.theta, rad, this.mass, 'human', R0, this.squash, view.tx);
+      pa = this.projectPoint(this.theta, rad, this.mass, 'ai', R0, this.squash, view.tx);
+    }
     const base = Math.min(W, H) * 0.021 * lerp(1, 0.72, this.finale);
     this.Hb.x = ph.x; this.Hb.y = ph.y; this.Hb.z = ph.z;
     this.Ab.x = pa.x; this.Ab.y = pa.y; this.Ab.z = pa.z;
     this.Hb.r = base * (1 + 0.14 * ph.z) * (0.92 + 0.12 * this.pH);
     this.Ab.r = base * (1 + 0.14 * pa.z) * (0.92 + 0.12 * this.pA) * 0.9;
-    // Syzygy (eclipse alignment): peaks when bodies align near the center meridian.
+    // Syzygy (eclipse alignment): peaks when bodies align near the center meridian (orbit stage).
     const sep = Math.hypot(this.Hb.x - this.Ab.x, this.Hb.y - this.Ab.y) / Math.max(1, R0);
-    this.syzygy = ease(this.syzygy, clamp(1 - sep / 0.55, 0, 1), 3, dt);
+    this.syzygy = stageKey === 'orbit' ? ease(this.syzygy, clamp(1 - sep / 0.55, 0, 1), 3, dt) : 0;
     if (S.ctx) {
       const t = ctxNow();
       graph.vpan.human.pan.setTargetAtTime(clamp((this.Hb.x - this.cx) / (W / 2), -1, 1) * 0.55, t, 0.2);
@@ -1664,6 +1682,191 @@ const fx = (() => {
       }
     }
   }
+  // Stage 2: Acoustic Wave Interference (`waves`) — two emitters radiating live standing interference ripples
+  function drawWavesStage(v, tt) {
+    const cx = world.cx, cy = world.cy, R0 = world.orbitR, fade = world.fade;
+    const st = currentStage(), hC = st.human, aC = st.ai, shC = st.shared;
+    const H = world.Hb, A = world.Ab, ten = world.tension, unc = world.uncertainty;
+    g.save();
+    // Subtle dark ink-water horizontal basin axis & harmonic scale ticks
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.11 * fade})`;
+    g.lineWidth = 0.75;
+    g.beginPath(); g.moveTo(cx - R0 * 1.65, cy); g.lineTo(cx + R0 * 1.65, cy); g.stroke();
+    g.beginPath();
+    for (let i = -8; i <= 8; i++) {
+      const x = cx + (i / 8) * R0 * 1.45;
+      const h = i === 0 ? 11 : i % 2 === 0 ? 6 : 3;
+      g.moveTo(x, cy - h); g.lineTo(x, cy + h);
+    }
+    g.stroke();
+
+    // Expanding concentric wave fronts from both speakers
+    const rings = 9;
+    const drawRings = (b, col, ph, e, squashY) => {
+      const maxR = R0 * (1.28 + 0.35 * e);
+      for (let i = 0; i < rings; i++) {
+        const u = ((ph * 0.24 + i / rings) % 1);
+        const rad = 10 + u * maxR;
+        const al = Math.sin(Math.PI * u) * (0.075 + 0.28 * e) * fade;
+        if (al < 0.008) continue;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+        g.lineWidth = 0.7 + (1 - u) * 0.6;
+        g.beginPath();
+        g.ellipse(b.x, b.y, rad, rad * squashY, 0, 0, Math.PI * 2);
+        g.stroke();
+      }
+    };
+    const sqY = clamp(0.46 + view.ty * 0.45, 0.28, 0.85);
+    drawRings(H, hC, world.phH + tt * 0.35, world.eH, sqY);
+    drawRings(A, aC, world.phA + tt * 0.35, world.eA, sqY);
+
+    // Standing interference curves (hyperbolic constructive nodal arcs between H and A)
+    const dHalf = Math.max(24, Math.hypot(A.x - H.x, A.y - H.y) * 0.5);
+    const freq = lerp(4, 7, ten);
+    const resAlpha = (0.08 + 0.22 * (1 - ten) + 0.14 * world.finale) * fade;
+    for (let k = -3; k <= 3; k++) {
+      const ratio = (k / freq) * 0.85;
+      if (Math.abs(ratio) >= 0.92) continue;
+      const a = dHalf * ratio;
+      const b = Math.sqrt(Math.max(1, dHalf * dHalf - a * a));
+      g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${resAlpha * (1 - Math.abs(k) * 0.16)})`;
+      g.lineWidth = k === 0 ? 1.05 : 0.7;
+      if (unc > 0.25 && k !== 0) g.setLineDash([3, 4]); else g.setLineDash([]);
+      g.beginPath();
+      const maxT = 1.12;
+      for (let s = -18; s <= 18; s++) {
+        const u = (s / 18) * maxT;
+        const x = cx + a * Math.cosh(u);
+        const y = cy + b * Math.sinh(u) * sqY * 0.58 + Math.sin(u * 4 + tt * 1.4) * (1.5 + 3.5 * ten);
+        if (s === -18) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    g.setLineDash([]);
+
+    // Persistent acoustic resonance imprint (accumulates as dialogue progresses)
+    if (S.started && S.orbitTrack.length) {
+      const progress = clamp(v / Math.max(1, S.T), 0, 1);
+      const count = Math.floor(progress * 14);
+      for (let i = 1; i <= count; i++) {
+        const rad = R0 * (0.22 + (i / 14) * 1.15);
+        g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${(0.03 + 0.06 * world.finale) * fade})`;
+        g.lineWidth = 0.65;
+        g.beginPath(); g.ellipse(cx, cy, rad, rad * sqY, 0, 0, Math.PI * 2); g.stroke();
+      }
+    }
+
+    // Crisp harmonic emitters for Human & AI
+    drawHumanBody(H, tt, fade);
+    drawAiBody(A, tt, fade);
+    g.restore();
+  }
+
+  // Stage 3: Optical Refraction (`prism`) — incident light enters a glass crystal and disperses by tension
+  function drawPrismStage(v, tt) {
+    const cx = world.cx, cy = world.cy, R0 = world.orbitR, fade = world.fade;
+    const st = currentStage(), hC = st.human, aC = st.ai, shC = st.shared;
+    const H = world.Hb, A = world.Ab, ten = world.tension, unc = world.uncertainty;
+    const size = R0 * lerp(0.46, 0.38, world.finale);
+    const tilt = view.tx * 0.25;
+    // Equilateral glass prism vertices centered at (cx, cy)
+    const verts = [0, 1, 2].map((k) => {
+      const a = -Math.PI / 2 + tilt + (k * Math.PI * 2) / 3;
+      return [cx + Math.cos(a) * size, cy + Math.sin(a) * size];
+    });
+    const entryX = (verts[0][0] + verts[2][0]) * 0.5, entryY = (verts[0][1] + verts[2][1]) * 0.5;
+    const exitX = (verts[0][0] + verts[1][0]) * 0.5, exitY = (verts[0][1] + verts[1][1]) * 0.5;
+
+    g.save();
+    // Persistent spectral dispersion history (faint etched ray fan from earlier tension states)
+    if (S.started && S.ep) {
+      const curTi = Math.max(0, turnAt(v));
+      for (let ti = 0; ti <= curTi; ti++) {
+        const tr = S.ep.turns[ti];
+        const spread = lerp(0.06, 0.42, tr.tension);
+        const dir = tr.speaker === 'human' ? -1 : 1;
+        const ang = dir * spread * (0.4 + ((ti % 3) * 0.28));
+        const len = R0 * (1.35 + 0.25 * world.finale);
+        const col = tr.speaker === 'human' ? hC : aC;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.055 + 0.08 * world.finale) * fade})`;
+        g.lineWidth = 0.7;
+        g.beginPath(); g.moveTo(exitX, exitY);
+        g.lineTo(exitX + Math.cos(ang) * len, exitY + Math.sin(ang) * len);
+        g.stroke();
+      }
+    }
+
+    // Incident beam from Human into left prism facet
+    const incGr = g.createLinearGradient(H.x, H.y, entryX, entryY);
+    const incAl = (0.28 + 0.48 * world.eH + 0.14 * world.pH) * fade;
+    incGr.addColorStop(0, `rgba(${hC[0]},${hC[1]},${hC[2]},${incAl * 0.4})`);
+    incGr.addColorStop(0.7, `rgba(${shC[0]},${shC[1]},${shC[2]},${incAl})`);
+    incGr.addColorStop(1, `rgba(255,250,242,${incAl})`);
+    g.strokeStyle = incGr; g.lineWidth = 1.6 + 1.4 * world.eH;
+    g.beginPath(); g.moveTo(H.x, H.y); g.lineTo(entryX, entryY); g.stroke();
+
+    // Soft internal caustic ribbon crossing inside the crystal
+    const caustGr = g.createLinearGradient(entryX, entryY, exitX, exitY);
+    caustGr.addColorStop(0, `rgba(255,250,242,${(0.24 + 0.3 * world.eH) * fade})`);
+    caustGr.addColorStop(1, `rgba(${aC[0]},${aC[1]},${aC[2]},${(0.22 + 0.32 * world.eA) * fade})`);
+    g.fillStyle = caustGr;
+    const fanHalf = size * lerp(0.10, 0.34, ten);
+    g.beginPath();
+    g.moveTo(entryX, entryY - 2);
+    g.lineTo(exitX, exitY - fanHalf);
+    g.lineTo(exitX, exitY + fanHalf);
+    g.lineTo(entryX, entryY + 2);
+    g.closePath(); g.fill();
+
+    // Emerging dispersed spectral rays on the right (angle widens with tension, converges on synthesis)
+    const rayCount = 7;
+    const maxSpread = lerp(0.11, 0.56, ten);
+    for (let i = 0; i < rayCount; i++) {
+      const f = i / (rayCount - 1) - 0.5;
+      const ang = f * maxSpread * 2 + view.ty * 0.15;
+      const len = R0 * (1.28 + 0.32 * world.eA);
+      const ex = exitX + Math.cos(ang) * len, ey = exitY + Math.sin(ang) * len;
+      const c = f < -0.15 ? hC : f > 0.15 ? aC : shC;
+      const rayGr = g.createLinearGradient(exitX, exitY, ex, ey);
+      const al = (0.14 + 0.34 * world.eA + (Math.abs(f) < 0.05 ? 0.18 : 0)) * (1 - 0.35 * unc) * fade;
+      rayGr.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${al})`);
+      rayGr.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+      g.strokeStyle = rayGr;
+      g.lineWidth = Math.abs(f) < 0.05 ? 1.4 : 0.9;
+      if (unc > 0.25 && i % 2 === 1) g.setLineDash([4, 5]); else g.setLineDash([]);
+      g.beginPath(); g.moveTo(exitX, exitY); g.lineTo(ex, ey); g.stroke();
+    }
+    g.setLineDash([]);
+
+    // The luminous glass prism itself (translucent fill + double crystal edge)
+    const pGr = g.createLinearGradient(verts[0][0], verts[0][1], cx, verts[1][1]);
+    pGr.addColorStop(0, `rgba(${shC[0]},${shC[1]},${shC[2]},${0.09 * fade})`);
+    pGr.addColorStop(1, `rgba(${aC[0]},${aC[1]},${aC[2]},${0.04 * fade})`);
+    g.fillStyle = pGr;
+    g.beginPath(); g.moveTo(verts[0][0], verts[0][1]); g.lineTo(verts[1][0], verts[1][1]); g.lineTo(verts[2][0], verts[2][1]); g.closePath(); g.fill();
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${(0.42 + 0.25 * (world.eH + world.eA)) * fade})`;
+    g.lineWidth = 1.15;
+    g.stroke();
+    // Subtle inner bevel triangle
+    g.strokeStyle = `rgba(255,250,242,${0.14 * fade})`; g.lineWidth = 0.65;
+    g.beginPath();
+    verts.forEach(([vx, vy], idx) => {
+      const ix = lerp(cx, vx, 0.86), iy = lerp(cy, vy, 0.86);
+      if (idx === 0) g.moveTo(ix, iy); else g.lineTo(ix, iy);
+    });
+    g.closePath(); g.stroke();
+
+    // Crisp refraction entry/exit glint diamonds
+    for (const [gx, gy, e] of [[entryX, entryY, world.eH], [exitX, exitY, world.eA]]) {
+      const gl = 4 + 8 * e;
+      g.strokeStyle = `rgba(255,252,245,${(0.35 + 0.5 * e) * fade})`; g.lineWidth = 0.85;
+      g.beginPath(); g.moveTo(gx - gl, gy); g.lineTo(gx + gl, gy); g.moveTo(gx, gy - gl); g.lineTo(gx, gy + gl); g.stroke();
+    }
+
+    drawHumanBody(H, tt, fade);
+    drawAiBody(A, tt, fade);
+    g.restore();
+  }
   function drawRosette(v) {
     const tr = S.orbitTrack;
     if (!tr.length || !S.started) return;
@@ -1720,7 +1923,10 @@ const fx = (() => {
     for (const s of tw) { const a = (0.25 + 0.35 * Math.sin(tt * s.f + s.p)) * world.fade; if (a > 0.02) { g.fillStyle = `rgba(240,236,228,${a})`; g.fillRect(s.x, s.y, s.s, s.s); } }
 
     // stage centerpiece (orbit / waves / prism) rendered at full Retina sharpness
-    drawOrbitStage(v, tt);
+    const stageKey = (S.ep && S.ep.stage) || 'orbit';
+    if (stageKey === 'waves') drawWavesStage(v, tt);
+    else if (stageKey === 'prism') drawPrismStage(v, tt);
+    else drawOrbitStage(v, tt);
 
     // expanding gravitational ripples (pivots & open questions)
     for (let i = waves.length - 1; i >= 0; i--) {
@@ -1847,7 +2053,18 @@ const fx = (() => {
         g.beginPath(); g.arc(x, y, core + 3.6 + pulse * 1.5, 0, Math.PI * 2); g.stroke();
       }
       g.fillStyle = `rgba(255,250,242,${0.86 + 0.14 * pulse})`;
-      g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
+      if (stageKey === 'prism') {
+        // Faceted optical refraction diamond
+        const d = core * 1.45;
+        g.beginPath(); g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); g.fill();
+      } else {
+        g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
+        if (stageKey === 'waves') {
+          g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.24 + 0.4 * pulse) * world.fade})`;
+          g.lineWidth = 0.7;
+          g.beginPath(); g.arc(x, y, core + 4.2 + 2.5 * Math.sin(tt * 1.6 + ci), 0, Math.PI * 2); g.stroke();
+        }
+      }
       const fl = Math.max(flash, pulse * 0.6);
       if (fl > 0.05) {
         const L = 6 + 34 * fl;
@@ -2433,9 +2650,30 @@ function addUserStar(label, quote) {
   showToast(`Star “${label.trim()}” ignited`);
 }
 
-// ---- Observatory archive (all episodes in index.json as miniature orbital systems) ----
-function miniRosetteSvg(tensions) {
-  const ts = (tensions && tensions.length) ? tensions : [0.25, 0.35, 0.55, 0.4];
+// ---- Observatory archive (all episodes in index.json with stage-specific miniature glyphs) ----
+function miniStageSvg(ep) {
+  const stage = ep.stage || 'orbit';
+  const st = STAGES[stage] || STAGES.orbit;
+  const hRgb = `rgba(${st.human.join(',')},0.65)`, aRgb = `rgba(${st.ai.join(',')},0.65)`, sRgb = `rgba(${st.shared.join(',')},0.8)`;
+  if (stage === 'waves') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <circle cx="30" cy="22" r="8" fill="none" stroke="${hRgb}" stroke-width="0.9"/>
+      <circle cx="30" cy="22" r="16" fill="none" stroke="${hRgb}" stroke-width="0.6" opacity="0.55"/>
+      <circle cx="58" cy="22" r="8" fill="none" stroke="${aRgb}" stroke-width="0.9"/>
+      <circle cx="58" cy="22" r="16" fill="none" stroke="${aRgb}" stroke-width="0.6" opacity="0.55"/>
+      <line x1="44" y1="6" x2="44" y2="38" stroke="${sRgb}" stroke-width="0.8" stroke-dasharray="2 3"/>
+    </svg>`;
+  }
+  if (stage === 'prism') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <line x1="8" y1="22" x2="36" y2="22" stroke="${hRgb}" stroke-width="1.2"/>
+      <polygon points="44,8 56,34 32,34" fill="none" stroke="${sRgb}" stroke-width="1.1"/>
+      <line x1="51" y1="20" x2="80" y2="11" stroke="${hRgb}" stroke-width="0.9"/>
+      <line x1="52" y1="22" x2="80" y2="22" stroke="${sRgb}" stroke-width="0.9"/>
+      <line x1="51" y1="24" x2="80" y2="33" stroke="${aRgb}" stroke-width="0.9"/>
+    </svg>`;
+  }
+  const ts = (ep.tensions && ep.tensions.length) ? ep.tensions : [0.25, 0.35, 0.55, 0.4];
   let d1 = '', d2 = '';
   const steps = 64;
   for (let i = 0; i <= steps; i++) {
@@ -2447,20 +2685,23 @@ function miniRosetteSvg(tensions) {
     d2 += `${i === 0 ? 'M' : 'L'}${x2.toFixed(1)} ${y2.toFixed(1)} `;
   }
   return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
-    <path d="${d1}" fill="none" stroke="rgba(232,168,107,0.55)" stroke-width="0.9"/>
-    <path d="${d2}" fill="none" stroke="rgba(164,196,232,0.55)" stroke-width="0.9"/>
-    <circle cx="44" cy="22" r="1.4" fill="rgba(223,202,160,0.85)"/>
+    <path d="${d1}" fill="none" stroke="${hRgb}" stroke-width="0.9"/>
+    <path d="${d2}" fill="none" stroke="${aRgb}" stroke-width="0.9"/>
+    <circle cx="44" cy="22" r="1.4" fill="${sRgb}"/>
   </svg>`;
 }
 function buildObservatory() {
   if (!S.index) return;
-  $('#obs-grid').innerHTML = S.index.episodes.map((e) => `
+  $('#obs-grid').innerHTML = S.index.episodes.map((e) => {
+    const stName = (STAGES[e.stage || 'orbit'] || STAGES.orbit).name;
+    return `
     <button class="obs-card${e.slug === S.slug ? ' cur' : ''}" type="button" data-slug="${esc(e.slug)}">
-      <div class="oc-top"><span class="oc-num">Dialogue ${roman(e.number)}</span>${miniRosetteSvg(e.tensions)}</div>
+      <div class="oc-top"><span class="oc-num">Dialogue ${roman(e.number)} · ${esc(stName)}</span>${miniStageSvg(e)}</div>
       <div class="oc-title">${esc(e.title)}</div>
       <p class="oc-sum">${esc(e.summary)}</p>
-      <div class="oc-meta">${Math.round((e.audioDuration || 0) / 60)} min · ${e.turns} turns · ${e.concepts} ideas${e.slug === S.slug ? ' · now open' : ''}</div>
-    </button>`).join('');
+      <div class="oc-meta">${Math.max(1, Math.round((e.audioDuration || 0) / 60))} min · ${e.turns} turns · ${e.concepts} ideas${e.slug === S.slug ? ' · now open' : ''}</div>
+    </button>`;
+  }).join('');
 }
 function openObservatory(open) {
   const el = $('#observatory');
@@ -2529,29 +2770,56 @@ function exportStarChart() {
   g.font = 'italic 28px "Libre Caslon Text", Georgia, serif';
   g.fillText(`${ep.speakers.human.label}  &  ${ep.speakers.ai.label}`, W / 2, 326);
 
-  // Chart center & reticle
+  // Chart center & stage-specific centerpiece
+  const st = currentStage(), stageKey = ep.stage || 'orbit';
+  const hRgb = st.human.join(','), aRgb = st.ai.join(','), sRgb = st.shared.join(',');
   const cx = W / 2, cy = 1140, hw = 740, hh = 560, R0 = 330;
-  g.strokeStyle = 'rgba(223,202,160,0.12)'; g.lineWidth = 1;
-  for (const mult of [0.52, 1.0, 1.55]) {
-    g.beginPath(); g.ellipse(cx, cy, R0 * mult, R0 * mult * 0.34, 0, 0, Math.PI * 2); g.stroke();
-  }
-  g.beginPath(); g.moveTo(cx - 48, cy); g.lineTo(cx + 48, cy); g.moveTo(cx, cy - 36); g.lineTo(cx, cy + 36); g.stroke();
-  g.beginPath(); g.arc(cx, cy, 6, 0, Math.PI * 2); g.stroke();
-
-  // Orbital precession rosette
-  for (const [side, col] of [['human', '232,168,107'], ['ai', '164,196,232']]) {
-    g.beginPath();
-    S.orbitTrack.forEach((pt, i) => {
-      const rr = side === 'human' ? R0 * pt.rad * (1 - pt.mass) : R0 * pt.rad * pt.mass;
-      const sgn = side === 'human' ? 1 : -1;
-      const x = cx + sgn * Math.cos(pt.theta) * rr, y = cy + sgn * Math.sin(pt.theta) * rr * 0.34;
-      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-    });
-    g.strokeStyle = `rgba(${col},0.34)`; g.lineWidth = 1.4; g.stroke();
+  if (stageKey === 'waves') {
+    for (let i = 1; i <= 10; i++) {
+      const r1 = i * 42;
+      g.strokeStyle = `rgba(${hRgb},0.16)`; g.lineWidth = 1.2;
+      g.beginPath(); g.ellipse(cx - 180, cy, r1, r1 * 0.52, 0, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = `rgba(${aRgb},0.16)`;
+      g.beginPath(); g.ellipse(cx + 180, cy, r1, r1 * 0.52, 0, 0, Math.PI * 2); g.stroke();
+    }
+    g.strokeStyle = `rgba(${sRgb},0.22)`; g.lineWidth = 1.2;
+    g.beginPath(); g.moveTo(cx - 560, cy); g.lineTo(cx + 560, cy); g.stroke();
+  } else if (stageKey === 'prism') {
+    const sz = 170;
+    const vs = [0, 1, 2].map((k) => { const a = -Math.PI / 2 + (k * Math.PI * 2) / 3; return [cx + Math.cos(a) * sz, cy + Math.sin(a) * sz]; });
+    const ex = (vs[0][0] + vs[1][0]) * 0.5, ey = (vs[0][1] + vs[1][1]) * 0.5;
+    const ix = (vs[0][0] + vs[2][0]) * 0.5, iy = (vs[0][1] + vs[2][1]) * 0.5;
+    g.strokeStyle = `rgba(${hRgb},0.48)`; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(cx - 460, iy); g.lineTo(ix, iy); g.stroke();
+    for (let i = -3; i <= 3; i++) {
+      const ang = i * 0.14;
+      g.strokeStyle = i < 0 ? `rgba(${hRgb},0.34)` : i > 0 ? `rgba(${aRgb},0.34)` : `rgba(${sRgb},0.42)`;
+      g.lineWidth = i === 0 ? 2 : 1.3;
+      g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex + Math.cos(ang) * 440, ey + Math.sin(ang) * 440); g.stroke();
+    }
+    g.strokeStyle = `rgba(${sRgb},0.65)`; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(vs[0][0], vs[0][1]); g.lineTo(vs[1][0], vs[1][1]); g.lineTo(vs[2][0], vs[2][1]); g.closePath(); g.stroke();
+  } else {
+    g.strokeStyle = `rgba(${sRgb},0.12)`; g.lineWidth = 1;
+    for (const mult of [0.52, 1.0, 1.55]) {
+      g.beginPath(); g.ellipse(cx, cy, R0 * mult, R0 * mult * 0.34, 0, 0, Math.PI * 2); g.stroke();
+    }
+    g.beginPath(); g.moveTo(cx - 48, cy); g.lineTo(cx + 48, cy); g.moveTo(cx, cy - 36); g.lineTo(cx, cy + 36); g.stroke();
+    g.beginPath(); g.arc(cx, cy, 6, 0, Math.PI * 2); g.stroke();
+    for (const [side, col] of [['human', hRgb], ['ai', aRgb]]) {
+      g.beginPath();
+      S.orbitTrack.forEach((pt, i) => {
+        const rr = side === 'human' ? R0 * pt.rad * (1 - pt.mass) : R0 * pt.rad * pt.mass;
+        const sgn = side === 'human' ? 1 : -1;
+        const x = cx + sgn * Math.cos(pt.theta) * rr, y = cy + sgn * Math.sin(pt.theta) * rr * 0.34;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      });
+      g.strokeStyle = `rgba(${col},0.34)`; g.lineWidth = 1.4; g.stroke();
+    }
   }
 
   // Constellation edges & stars
-  const COLP = { human: '232,168,107', ai: '164,196,232', shared: '223,202,160' };
+  const COLP = { human: hRgb, ai: aRgb, shared: sRgb };
   const pxy = (ci) => [cx + S.layout[ci].x * hw, cy + S.layout[ci].y * hh];
   for (const edge of ep.edges) {
     const [a, b, rel = 'seq'] = edge;

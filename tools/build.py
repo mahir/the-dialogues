@@ -1010,11 +1010,15 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
         sections_out.append({"numeral": roman(si + 1), "title": s["title"], "first": members[0], "last": members[-1], "auto": s["auto"]})
 
     word_count = sum(1 for t in turns_out for b in t["blocks"] for w in b["words"] if norm(w[0]))
+    stage = str(meta.get("stage") or "orbit").strip().lower()
+    if stage not in ("orbit", "waves", "prism"):
+        stage = "orbit"
     episode = {
         "format": 2,
         "slug": slug,
         "number": number,
         "series": meta.get("series") or "Barycenter",
+        "stage": stage,
         "title": title,
         "summary": meta.get("summary") or "",
         "date": str(meta.get("date") or time.strftime("%Y-%m-%d")),
@@ -1061,6 +1065,7 @@ def write_index() -> None:
                 "slug": e["slug"],
                 "number": e["number"],
                 "series": e["series"],
+                "stage": e.get("stage") or "orbit",
                 "title": e["title"],
                 "summary": e["summary"],
                 "date": e["date"],
