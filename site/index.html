@@ -120,7 +120,64 @@ body.who-top .speech-col { min-height: 7.2em; }
 @keyframes screen-in { from { opacity: 0; } }
 .screen.s-xl { font-size: 1.16em; }
 .screen.s-m { font-size: .86em; line-height: 1.32; }
+.screen.pivot { font-size: 1.24em; line-height: 1.18; letter-spacing: -.005em; text-shadow: 0 0 28px rgba(4,5,10,.9); }
+.screen.uncertain { color: rgba(236, 230, 218, .86); }
 .screen.human { font-style: italic; }
+
+/* ---- ghost question anchor (human prompt kept alive during long AI replies) ---- */
+.ghost-q {
+  position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 56px); z-index: 4;
+  transform: translateX(-50%); max-width: min(560px, 82vw);
+  display: inline-flex; align-items: baseline; gap: 9px;
+  padding: 5px 14px; border-radius: 999px;
+  background: rgba(8, 10, 17, 0.45); border: 1px solid rgba(232, 168, 107, 0.16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: italic 13px/1.35 var(--text); color: var(--ink-dim); text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity .85s ease, transform .85s ease, border-color .3s, color .3s;
+}
+.ghost-q.show { opacity: 1; pointer-events: auto; }
+.ghost-q:hover { border-color: rgba(232, 168, 107, 0.42); color: var(--ink); }
+.ghost-q .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--human); box-shadow: 0 0 8px var(--human); flex: none; align-self: center; }
+.ghost-q .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- accumulating list rail (shows prior pillars as a list builds) ---- */
+.list-rail {
+  display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;
+  opacity: 0; transform: translateY(4px); transition: opacity .6s ease, transform .6s ease;
+  pointer-events: none;
+}
+.list-rail.show { opacity: 1; transform: none; }
+.list-rail .lr-item {
+  display: flex; align-items: baseline; gap: 8px;
+  font: 11px/1.35 var(--mono); letter-spacing: .04em; color: var(--ink-faint);
+  animation: screen-in .5s ease both;
+}
+.list-rail .lr-mk { color: var(--ai); opacity: .85; flex: none; }
+.list-rail .lr-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- Tufte-style scholarly marginalia ---- */
+.sidenote {
+  position: fixed; right: max(22px, env(safe-area-inset-right, 0px)); top: 50%; z-index: 6;
+  transform: translate(18px, -50%); width: min(264px, 26vw);
+  padding: 13px 15px 14px; border-left: 1px solid rgba(223, 202, 160, 0.36);
+  background: rgba(8, 10, 17, 0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-radius: 0 6px 6px 0;
+  opacity: 0; pointer-events: none; transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.sidenote.show { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.sidenote .sn-k { display: flex; justify-content: space-between; align-items: center; gap: 8px; font: 10px/1.3 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--shared); }
+.sidenote .sn-x { font: 11px/1 var(--mono); color: var(--ink-faint); padding: 2px 4px; }
+.sidenote .sn-x:hover { color: var(--ink); }
+.sidenote .sn-t { margin: 7px 0 0; font: 13.5px/1.48 var(--text); color: var(--ink); }
+.sidenote .sn-s { margin: 6px 0 0; font: italic 12px/1.35 var(--text); color: var(--ink-faint); }
+.tnote {
+  margin: -2px 0 14px 44px; padding: 8px 12px; border-left: 1px solid rgba(223, 202, 160, 0.35);
+  background: rgba(223, 202, 160, 0.04); border-radius: 0 4px 4px 0;
+}
+.tnote .tn-k { font: 10px/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--shared); }
+.tnote .tn-b { margin: 4px 0 0; font: 13.5px/1.5 var(--text); color: var(--ink-dim); }
+.tnote .tn-s { margin: 3px 0 0; font: italic 12px/1.3 var(--text); color: var(--ink-faint); }
+@media (max-width: 1020px) { .sidenote { display: none; } }
 .screen .em { font-style: italic; }
 .screen.human .em { font-style: normal; }
 .screen .st { font-weight: 700; }
@@ -262,10 +319,10 @@ body.who-top .speech-col { min-height: 7.2em; }
 .tip .q { margin-top: 6px; font-size: 14px; line-height: 1.45; font-style: italic; }
 
 /* ---- states ---- */
-body.pre .dock, body.pre .speech { opacity: 0; pointer-events: none; }
+body.pre .dock, body.pre .speech, body.pre .ghost-q, body.pre .sidenote { opacity: 0; pointer-events: none; }
 body.idle .top, body.idle .dock { opacity: 0; }
 body.idle { cursor: none; }
-body.finale-on .speech { opacity: 0; }
+body.finale-on .speech, body.finale-on .ghost-q, body.finale-on .sidenote { opacity: 0; pointer-events: none; }
 /* video export: no controls, no pointer, a black veil for the fades */
 body.render { cursor: none; }
 body.render .tools, body.render .transport, body.render .clock, body.render #tip, body.render #err,
@@ -330,8 +387,17 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
 
 <div class="movement" id="movement" aria-live="polite"><span class="num" id="mv-num"></span><span class="title" id="mv-title"></span></div>
 
+<button class="ghost-q" id="ghost-q" type="button" title="Jump back to this question"><span class="dot" aria-hidden="true"></span><span class="txt" id="ghost-q-txt"></span></button>
+
+<aside class="sidenote" id="sidenote" aria-label="Margin note">
+  <div class="sn-k"><span id="sn-title"></span><button class="sn-x" id="sn-close" type="button" aria-label="Dismiss note">×</button></div>
+  <p class="sn-t" id="sn-text"></p>
+  <p class="sn-s" id="sn-source"></p>
+</aside>
+
 <section class="speech" id="speech" aria-hidden="true">
   <div class="speech-col">
+    <div class="list-rail" id="list-rail" aria-hidden="true"></div>
     <div class="screens" id="screens"></div>
   </div>
 </section>
@@ -441,7 +507,7 @@ function chordOf(i) {
 const S = {
   index: null, ep: null, slug: null, segs: [], T: 0, turnStart: [], screens: [], events: [],
   ignite: [], mentionT: [], layout: [], cColor: [], cShared: [], cOrigin: [], cDepth: [], wordsH: [], wordsA: [],
-  orbitTrack: [], orbitStep: 0.35, blockMeta: [],
+  orbitTrack: [], orbitStep: 0.35, blockMeta: [], noteEvents: [], activeNote: -1, noteDismissed: new Set(), noteUntil: 0, noteHover: false, ghostTurn: -1,
   ctx: null, started: false, finale: false, finaleAt: 0, startTurn: null, resumeAt: null,
   muted: store.get('bary.muted') === '1', scoreOn: store.get('bary.score') !== '0',
 };
@@ -565,6 +631,15 @@ function prepare(ep) {
     if (b.beats && b.beats.includes('pivot')) ev.push({ t: st, kind: 'pivot', ti, bi, speaker: turn.speaker });
     if (b.beats && b.beats.includes('question') && turn.speaker === 'human') ev.push({ t: st, kind: 'question', ti, bi });
   }));
+  S.noteEvents = [];
+  (ep.notes || []).forEach((n, ni) => {
+    const turn = ep.turns[n.ti], blk = turn && turn.blocks[n.bi];
+    if (!blk || !blk.words.length) return;
+    const wi = clamp(n.wi || 0, 0, blk.words.length - 1);
+    const t = turnStart[n.ti] + blk.words[wi][1];
+    S.noteEvents.push({ ...n, ni, t });
+    ev.push({ t, kind: 'note', ni });
+  });
   segs.forEach((sg) => {
     if (sg.type === 'card') ev.push({ t: sg.start, kind: 'section', section: sg.section });
     if (sg.type === 'turn') ev.push({ t: sg.start, kind: 'turn', ti: sg.turn });
@@ -1350,7 +1425,21 @@ const fx = (() => {
 
     if (!S.ep) return;
     const fin = world.finale;
-    // the constellation: links first, then the ideas
+    // Open question arc around the barycenter while the AI is answering a human prompt
+    const sgNow = segAt(v);
+    if (S.started && !S.finale && sgNow.type === 'turn' && S.ep.turns[sgNow.turn].speaker === 'ai' && sgNow.turn > 0 && S.ep.turns[sgNow.turn - 1].speaker === 'human') {
+      const prog = clamp((v - sgNow.start) / Math.max(1, sgNow.end - sgNow.start), 0, 1);
+      const qRad = world.orbitR * 0.24;
+      g.save();
+      g.strokeStyle = `rgba(${COL.human[0]},${COL.human[1]},${COL.human[2]},${(0.18 + 0.14 * (1 - prog)) * world.fade})`;
+      g.lineWidth = 0.85;
+      g.beginPath();
+      g.ellipse(world.cx, world.cy, qRad, qRad * world.squash, 0, -Math.PI * 0.85, -Math.PI * 0.85 + Math.PI * (0.45 + 1.55 * prog));
+      g.stroke();
+      g.restore();
+    }
+
+    // the constellation: typed links first, then the ideas
     const lit = (ci) => v >= S.ignite[ci];
     const recent = (ci) => {
       const ts = S.mentionT[ci]; const k = bsearch(ts, v, (x) => x);
@@ -1358,23 +1447,39 @@ const fx = (() => {
       const arrive = ts[k] + (k === 0 ? SPARK : ECHO);
       return v < arrive ? (k === 0 ? 0 : 0.2) : Math.exp(-(v - arrive) * 0.7);
     };
-    g.lineWidth = 0.8;
-    for (const [a, b] of S.ep.edges) {
+    for (const edge of S.ep.edges) {
+      const a = edge[0], b = edge[1], rel = edge[2] || 'seq';
       if (!lit(a) || !lit(b)) continue;
       const t0 = Math.max(S.ignite[a], S.ignite[b]);
       const prog = clamp((v - t0) / 1.6, 0, 1);
       const [first, second] = S.ignite[a] <= S.ignite[b] ? [a, b] : [b, a];
       const [x1, y1] = starXY(first), [x2, y2] = starXY(second);
-      const bend = ((first * 7 + second * 3) % 2 ? 1 : -1) * 0.14;
+      const bend = ((first * 7 + second * 3) % 2 ? 1 : -1) * (rel === 'contrast' ? 0.19 : 0.14);
       const cx1 = (x1 + x2) / 2 - (y2 - y1) * bend, cy1 = (y1 + y2) / 2 + (x2 - x1) * bend;
-      const al = (0.09 + 0.3 * Math.max(recent(a), recent(b)) + 0.1 * fin + (hover === a || hover === b ? 0.45 : 0)) * world.fade;
-      const c1 = COL[S.cColor[first]], c2 = COL[S.cColor[second]];
+      const boost = Math.max(recent(a), recent(b));
+      const baseAl = rel === 'bridge' ? 0.16 : rel === 'contrast' ? 0.13 : 0.085;
+      const al = (baseAl + 0.32 * boost + 0.11 * fin + (hover === a || hover === b ? 0.45 : 0)) * world.fade;
+      const c1 = rel === 'bridge' ? COL.shared : (S.cShared[first] ? COL.shared : COL[S.cColor[first]]);
+      const c2 = rel === 'bridge' ? COL.shared : (S.cShared[second] ? COL.shared : COL[S.cColor[second]]);
       const gr = g.createLinearGradient(x1, y1, x2, y2);
       gr.addColorStop(0, `rgba(${c1[0]},${c1[1]},${c1[2]},${al})`); gr.addColorStop(1, `rgba(${c2[0]},${c2[1]},${c2[2]},${al})`);
+      g.save();
       g.strokeStyle = gr;
+      g.lineWidth = rel === 'bridge' ? 1.1 : rel === 'contrast' ? 0.85 : 0.75;
+      if (rel === 'contrast') g.setLineDash([3, 5]);
       const qx = lerp(x1, cx1, prog), qy = lerp(y1, cy1, prog);
       const ex = lerp(qx, lerp(cx1, x2, prog), prog), ey = lerp(qy, lerp(cy1, y2, prog), prog);
       g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(qx, qy, ex, ey); g.stroke();
+      // Subtle astronomical opposition tick at the midpoint of contrast arcs
+      if (rel === 'contrast' && prog > 0.65) {
+        const mx = 0.25 * x1 + 0.5 * cx1 + 0.25 * x2, my = 0.25 * y1 + 0.5 * cy1 + 0.25 * y2;
+        const dx = x2 - x1, dy = y2 - y1, dl = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dl * 3.5, ny = dx / dl * 3.5;
+        g.setLineDash([]);
+        g.strokeStyle = `rgba(${COL.shared[0]},${COL.shared[1]},${COL.shared[2]},${al * 0.9})`;
+        g.beginPath(); g.moveTo(mx - nx, my - ny); g.lineTo(mx + nx, my + ny); g.stroke();
+      }
+      g.restore();
     }
     g.font = '10px "Fragment Mono", ui-monospace, Menlo, monospace';
     g.textBaseline = 'middle';
@@ -1382,18 +1487,25 @@ const fx = (() => {
     S.ep.concepts.forEach((c, ci) => {
       if (!lit(ci)) return;
       const [x, y] = starXY(ci);
-      const col = COL[S.cColor[ci]];
+      const shared = S.cShared[ci];
+      const col = shared ? COL.shared : COL[S.cColor[ci]];
       const age = v - S.ignite[ci];
       const flash = Math.exp(-age * 1.6);
       const pulse = Math.max(recent(ci), hover === ci ? 1 : 0);
       const n = bsearch(S.mentionT[ci], v, (q) => q) + 1;
-      const core = 1.2 + 0.45 * Math.sqrt(n);
+      const core = (shared ? 1.55 : 1.2) + 0.45 * Math.sqrt(n);
       const glow = 7 + 5 * Math.sqrt(n) + 26 * flash + 9 * pulse;
       const gr = g.createRadialGradient(x, y, 0, x, y, glow);
-      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.42 + 0.4 * pulse})`);
+      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.44 + 0.4 * pulse})`);
       gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, glow, 0, Math.PI * 2); g.fill();
-      g.fillStyle = `rgba(255,250,242,${0.85 + 0.15 * pulse})`;
+      // Shared synthesis ideas (spoken by both human and AI) wear a delicate binary orbital ring
+      if (shared) {
+        g.strokeStyle = `rgba(${COL.shared[0]},${COL.shared[1]},${COL.shared[2]},${(0.32 + 0.45 * pulse) * world.fade})`;
+        g.lineWidth = 0.75;
+        g.beginPath(); g.arc(x, y, core + 3.6 + pulse * 1.5, 0, Math.PI * 2); g.stroke();
+      }
+      g.fillStyle = `rgba(255,250,242,${0.86 + 0.14 * pulse})`;
       g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
       const fl = Math.max(flash, pulse * 0.6);
       if (fl > 0.05) {
@@ -1470,7 +1582,7 @@ function updateText(v) {
     if (idx >= 0 && S.screens[idx].ti < ti - 1) idx = -1;
   }
   if (idx !== text.key) swapScreen(idx);
-  if (idx < 0) return;
+  if (idx < 0) { updateListRail(-1, null); return; }
   const sc = S.screens[idx], base = S.turnStart[sc.ti];
   const words = S.ep.turns[sc.ti].blocks[sc.bi].words;
   for (let k = 0; k < text.els.length; k++) {
@@ -1484,7 +1596,7 @@ function swapScreen(idx) {
   for (const old of box.querySelectorAll('.screen:not(.out)')) { old.classList.add('out'); later(() => old.remove(), 1100); }
   text.key = idx; text.els = [];
   const sp = $('#speech');
-  if (idx < 0) return;
+  if (idx < 0) { updateListRail(-1, null); return; }
   const sc = S.screens[idx], turn = S.ep.turns[sc.ti], blk = turn.blocks[sc.bi];
   sp.dataset.speaker = turn.speaker;
   const p = document.createElement('p');
@@ -1496,7 +1608,11 @@ function swapScreen(idx) {
   p.append(who);
   let chars = 0;
   for (let k = sc.a; k < sc.z; k++) chars += blk.words[k][0].length + 1;
-  p.className = `screen ${turn.speaker} ${chars < 64 ? 's-xl' : chars > 125 ? 's-m' : ''}`;
+  const beats = blk.beats || [];
+  const isPivot = beats.includes('pivot') && chars < 110;
+  const isUnc = beats.includes('uncertain');
+  p.className = `screen ${turn.speaker} ${isPivot ? 'pivot' : (chars < 64 ? 's-xl' : chars > 125 ? 's-m' : '')}${isUnc ? ' uncertain' : ''}`;
+  updateListRail(sc.ti, blk);
   if (blk.kind === 'li' && sc.si === 0) { const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = blk.marker || '•'; p.append(mk); p.classList.add('li'); }
   if (blk.kind === 'code') p.classList.add('code');
   for (let k = sc.a; k < sc.z; k++) {
@@ -1508,6 +1624,65 @@ function swapScreen(idx) {
     text.els.push(s);
   }
   box.append(p);
+}
+
+// Accumulating list rail: shows earlier points in the active list group so arguments assemble visually.
+let lastListKey = '';
+function updateListRail(ti, blk) {
+  const rail = $('#list-rail');
+  const lg = blk && blk.listGroup;
+  if (!lg || lg.index === 0) {
+    if (lastListKey) { lastListKey = ''; rail.classList.remove('show'); rail.innerHTML = ''; }
+    return;
+  }
+  const key = `${ti}-${lg.id}-${lg.index}`;
+  if (key === lastListKey) return;
+  lastListKey = key;
+  const turn = S.ep.turns[ti];
+  const prevItems = turn.blocks.filter((b) => b.listGroup && b.listGroup.id === lg.id && b.listGroup.index < lg.index);
+  rail.innerHTML = prevItems.map((b) => `<div class="lr-item"><span class="lr-mk">${esc(b.marker || '•')}</span><span class="lr-txt">${esc(b.listGroup.lead)}</span></div>`).join('');
+  rail.classList.add('show');
+}
+
+// Ghost question: keeps the human's question softly visible during a long AI reply.
+function updateGhostQuestion(v) {
+  const el = $('#ghost-q');
+  const sg = segAt(v);
+  let targetTurn = -1;
+  if (S.started && !S.finale && sg.type === 'turn' && S.ep.turns[sg.turn].speaker === 'ai') {
+    const prev = sg.turn - 1;
+    if (prev >= 0 && S.ep.turns[prev].speaker === 'human' && S.ep.turns[prev].prompt) targetTurn = prev;
+  }
+  if (targetTurn === S.ghostTurn) return;
+  S.ghostTurn = targetTurn;
+  if (targetTurn >= 0) {
+    $('#ghost-q-txt').textContent = `“${S.ep.turns[targetTurn].prompt}”`;
+    el.classList.add('show');
+  } else {
+    el.classList.remove('show');
+  }
+}
+
+// Tufte-style scholarly marginalia card: appears quietly when a cited thinker is spoken.
+function showNote(ni, v) {
+  const n = S.noteEvents[ni];
+  if (!n || S.noteDismissed.has(ni)) return;
+  S.activeNote = ni;
+  S.noteUntil = v + 14;
+  $('#sn-title').textContent = n.title;
+  $('#sn-text').textContent = n.text;
+  $('#sn-source').textContent = n.source || '';
+  $('#sn-source').hidden = !n.source;
+  $('#sidenote').classList.add('show');
+}
+function hideNote() {
+  S.activeNote = -1;
+  $('#sidenote').classList.remove('show');
+}
+function updateNote(v) {
+  if (S.activeNote >= 0 && !S.noteHover && (v > S.noteUntil || v < S.noteEvents[S.activeNote].t - 1 || S.finale)) {
+    hideNote();
+  }
 }
 
 // ------------------------------------------------------------------ events along the clock
@@ -1529,6 +1704,8 @@ function fire(a, b) {
       fx.wave(bdy.x, bdy.y, e.speaker, world.orbitR * 1.45, 2.8, false);
     } else if (e.kind === 'question') {
       fx.wave(world.cx, world.cy, 'human', world.orbitR * 1.35, 3.6, true);
+    } else if (e.kind === 'note') {
+      showNote(e.ni, b);
     } else if (e.kind === 'section') {
       score.setSection(e.section, false);
       score.swell(e.section);
@@ -1613,6 +1790,10 @@ function buildTranscript() {
         const body = b.words.map((w) => { let s = esc(w[0]); if (w[4] & 1) s = `<em>${s}</em>`; if (w[4] & 2) s = `<strong>${s}</strong>`; if (w[3] >= 0) s = `<span class="cw">${s}</span>`; return s; }).join(' ');
         const tag = b.kind === 'h' ? 'h4' : 'p';
         h += `<div class="tblk ${b.kind}"><button class="ref" type="button" data-turn="${ti}" data-block="${bi}" aria-label="Play from ${b.ref}">${b.ref}</button><${tag}>${b.kind === 'li' ? `<span class="mk">${esc(b.marker || '•')}</span> ` : ''}${body}</${tag}></div>`;
+        const bnotes = (ep.notes || []).filter((n) => n.ti === ti && n.bi === bi);
+        for (const n of bnotes) {
+          h += `<aside class="tnote"><div class="tn-k">${esc(n.title)}</div><p class="tn-b">${esc(n.text)}</p>${n.source ? `<p class="tn-s">${esc(n.source)}</p>` : ''}</aside>`;
+        }
       });
       h += `</article>`;
     }
@@ -1697,6 +1878,7 @@ async function begin(at) {
 }
 function seek(v, play) {
   leaveFinale();
+  hideNote();
   fx.clear();
   clock.seek(v);
   lastV = clock.vp;
@@ -1828,6 +2010,15 @@ $('#timeline').addEventListener('click', (e) => {
   if (!S.started) begin(v); else seek(v, clock.playing || S.finale);
 });
 $('#begin').addEventListener('click', () => begin());
+$('#ghost-q').addEventListener('click', () => {
+  if (S.ghostTurn >= 0) seek(Math.max(0, S.turnStart[S.ghostTurn] - 0.35), true);
+});
+$('#sn-close').addEventListener('click', () => {
+  if (S.activeNote >= 0) S.noteDismissed.add(S.activeNote);
+  hideNote();
+});
+$('#sidenote').addEventListener('pointerenter', () => { S.noteHover = true; });
+$('#sidenote').addEventListener('pointerleave', () => { S.noteHover = false; });
 $('#again').addEventListener('click', () => seek(0, true));
 $('#play').addEventListener('click', toggle);
 $('#prev').addEventListener('click', () => jumpTurn(-1));
@@ -1922,6 +2113,8 @@ function tick(ts) {
     updateText(v);
     fire(lastV, v);
     updateCard(v);
+    updateGhostQuestion(v);
+    updateNote(v);
     updateDock(v);
   }
   const level = voiceLevel();
