@@ -820,8 +820,14 @@ function buildGraph() {
   graph.vin = {}; graph.vpan = {};
   for (const r of ['human', 'ai']) {
     graph.vin[r] = ctx.createGain();
+    const eq = ctx.createBiquadFilter();
+    if (r === 'human') {
+      eq.type = 'lowshelf'; eq.frequency.value = 220; eq.gain.value = 2.2;
+    } else {
+      eq.type = 'highshelf'; eq.frequency.value = 5200; eq.gain.value = 1.6;
+    }
     graph.vpan[r] = ctx.createStereoPanner();
-    graph.vin[r].connect(graph.vpan[r]).connect(graph.voice);
+    graph.vin[r].connect(eq).connect(graph.vpan[r]).connect(graph.voice);
   }
   graph.buf = new Float32Array(graph.analyser.fftSize);
   score.init(ctx, graph.master, graph.reverb);
@@ -907,25 +913,33 @@ function schedule(v) {
   for (let j = 1; j <= 3; j++) { const ti = turnAt(v) + j; if (ti < S.ep.turns.length) audio.load(ti); }
 }
 
-// ------------------------------------------------------------------ score
+// ------------------------------------------------------------------ score: breathing chamber ensemble & concept leitmotifs
+const MOTIFS = [
+  [0, 7],       // open fifth
+  [0, 5],       // fourth
+  [0, 2, 7],    // sus2 bloom
+  [0, 4, 7],    // warm triad
+  [7, 5],       // gentle sigh
+  [0, 7, 12],   // octave resonance
+];
 const score = {
-  ctx: null, notes: [], section: -1, tension: 0.3, playing: false, ducked: false,
+  ctx: null, notes: [], section: -1, tension: 0.3, playing: false, ducked: false, hushedUntil: 0, lastPluck: -10,
   hold(p, t) { if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); } },
   init(ctx, master, reverb) {
     this.ctx = ctx;
     this.out = ctx.createGain(); this.out.gain.value = S.scoreOn ? 1 : 0;
     this.bus = ctx.createGain(); this.bus.gain.value = 0;
     this.bus.connect(this.out);
-    const dry = ctx.createGain(); dry.gain.value = 0.5; this.out.connect(dry).connect(master);
-    const send = ctx.createGain(); send.gain.value = 0.95; this.out.connect(send).connect(reverb);
-    this.filter = ctx.createBiquadFilter(); this.filter.type = 'lowpass'; this.filter.frequency.value = 800; this.filter.Q.value = 0.6;
+    const dry = ctx.createGain(); dry.gain.value = 0.48; this.out.connect(dry).connect(master);
+    const send = ctx.createGain(); send.gain.value = 0.98; this.out.connect(send).connect(reverb);
+    this.filter = ctx.createBiquadFilter(); this.filter.type = 'lowpass'; this.filter.frequency.value = 720; this.filter.Q.value = 0.55;
     this.pad = ctx.createGain(); this.pad.connect(this.filter).connect(this.bus);
     this.bells = ctx.createGain(); this.bells.connect(this.bus);
     const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = nb.getChannelData(0), r = rng(3);
     for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1;
     this.noise = nb;
     // A faint dissonant neighbour that leans in as the argument tightens.
-    this.rub = ctx.createOscillator(); this.rub.type = 'triangle';
+    this.rub = ctx.createOscillator(); this.rub.type = 'sine';
     this.rubGain = ctx.createGain(); this.rubGain.gain.value = 0;
     this.rub.connect(this.rubGain).connect(this.pad); this.rub.start();
   },
@@ -941,45 +955,103 @@ const score = {
   note(midi, k, n, t, fade) {
     const ctx = this.ctx, f = mtof(midi);
     const g = ctx.createGain(); g.gain.value = 0;
-    const pan = ctx.createStereoPanner(); pan.pan.value = (k / Math.max(1, n - 1) - 0.5) * 0.9;
-    const lvl = midi < 46 ? 0.022 : midi < 58 ? 0.015 : 0.0095;
-    const a = ctx.createOscillator(); a.type = 'sawtooth'; a.frequency.value = f; a.detune.value = -7;
-    const b = ctx.createOscillator(); b.type = 'triangle'; b.frequency.value = f; b.detune.value = 6;
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.035 + ((midi * 7) % 11) / 110;
-    const lg = ctx.createGain(); lg.gain.value = lvl * 0.4;
+    const pan = ctx.createStereoPanner(); pan.pan.value = (k / Math.max(1, n - 1) - 0.5) * 0.92;
+    const lvl = midi < 46 ? 0.024 : midi < 58 ? 0.015 : 0.009;
+    // Muted chamber strings / glass harmonica texture (warmer than raw sawtooth)
+    const a = ctx.createOscillator(); a.type = 'triangle'; a.frequency.value = f; a.detune.value = -5.5;
+    const b = ctx.createOscillator(); b.type = 'sine'; b.frequency.value = f * 2; b.detune.value = 4.5;
+    const bg = ctx.createGain(); bg.gain.value = 0.22;
+    const c = ctx.createOscillator(); c.type = 'triangle'; c.frequency.value = f; c.detune.value = 6;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.032 + ((midi * 7) % 11) / 120;
+    const lg = ctx.createGain(); lg.gain.value = lvl * 0.45;
     lfo.connect(lg).connect(g.gain);
-    a.connect(g); b.connect(g); g.connect(pan).connect(this.pad);
-    a.start(t); b.start(t); lfo.start(t);
+    a.connect(g); b.connect(bg).connect(g); c.connect(g); g.connect(pan).connect(this.pad);
+    a.start(t); b.start(t); c.start(t); lfo.start(t);
     g.gain.setTargetAtTime(lvl, t, fade / 3);
-    return { g, stop: (when) => { for (const o of [a, b, lfo]) { try { o.stop(when); } catch {} } } };
+    return { g, stop: (when) => { for (const o of [a, b, c, lfo]) { try { o.stop(when); } catch {} } } };
+  },
+  hush(dur = 1.9) {
+    if (!this.ctx || !this.playing) return;
+    const t = ctxNow();
+    this.hushedUntil = Math.max(this.hushedUntil, t + dur);
+    this.bus.gain.setTargetAtTime(0.14, t, 0.14);
+  },
+  // Sympathetic plucked harmonic that gently answers breaths and open questions
+  pluck(pan = 0, bright = false) {
+    if (!this.ctx || !this.playing) return;
+    const t = ctxNow();
+    if (t - this.lastPluck < 2.2) return;
+    this.lastPluck = t;
+    const ctx = this.ctx, chord = chordOf(this.section);
+    const midi = chord[Math.floor(Math.abs(t * 1.7)) % chord.length] + (bright ? 24 : 12);
+    const f = mtof(midi);
+    const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -0.7, 0.7); p.connect(this.bells);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 5, t);
+    lp.frequency.exponentialRampToValueAtTime(f * 1.4, t + 1.8);
+    lp.connect(p);
+    for (const [ratio, amp, dec] of [[1, 0.028, 3.2], [2, 0.011, 1.8], [3, 0.004, 1.1]]) {
+      const o = ctx.createOscillator(); o.type = ratio === 1 ? 'triangle' : 'sine'; o.frequency.value = f * ratio;
+      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp, t + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+      o.connect(g).connect(lp); o.start(t); o.stop(t + dec + 0.05);
+    }
   },
   update(tension, speaking) {
     if (!this.ctx) return;
     const t = ctxNow();
     if (Math.abs(tension - this.tension) > 0.01) {
       this.tension = tension;
-      this.filter.frequency.setTargetAtTime(lerp(560, 1700, tension), t, 2.5);
-      this.rubGain.gain.setTargetAtTime(Math.pow(Math.max(0, tension - 0.42), 1.4) * 0.025, t, 2.5);
+      this.filter.frequency.setTargetAtTime(lerp(520, 1550, tension), t, 2.5);
+      this.rubGain.gain.setTargetAtTime(Math.pow(Math.max(0, tension - 0.42), 1.4) * 0.02, t, 2.5);
     }
-    if (speaking !== this.ducked) { this.ducked = speaking; this.level(); }
+    if (speaking !== this.ducked) {
+      // When a speaker pauses after speaking, let a sympathetic harmonic bloom in the breath
+      if (this.ducked && !speaking && t > this.hushedUntil) {
+        this.pluck(world.Hb.x > world.cx ? -0.35 : 0.35, false);
+      }
+      this.ducked = speaking;
+      this.level();
+    } else if (this.hushedUntil > 0 && t >= this.hushedUntil) {
+      this.hushedUntil = 0;
+      this.level();
+    }
   },
   setPlaying(p) { this.playing = p; this.level(); },
-  level() { if (!this.ctx) return; const target = this.playing ? (this.ducked ? 0.5 : 1) : 0; this.bus.gain.setTargetAtTime(target, ctxNow(), this.playing ? 0.9 : 0.35); },
+  level() {
+    if (!this.ctx) return;
+    const t = ctxNow();
+    if (this.playing && t < this.hushedUntil) return;
+    const target = this.playing ? (this.ducked ? 0.46 : 0.96) : 0;
+    this.bus.gain.setTargetAtTime(target, t, this.playing ? 0.9 : 0.35);
+  },
   enable(on) { if (this.ctx) this.out.gain.setTargetAtTime(on ? 1 : 0, ctxNow(), 0.3); },
+  // Concept leitmotif: each idea has a 2-3 note interval signature that echoes on return
   bell(ci, pan, first) {
     if (!this.ctx || !this.playing) return;
-    const ctx = this.ctx, t = ctxNow() + (first ? SPARK : ECHO);
+    const ctx = this.ctx, t0 = ctxNow() + (first ? SPARK : ECHO);
     const chord = chordOf(this.section);
     const pc = chord[(ci * 3 + 1) % chord.length] % 12;
-    const midi = 72 + pc + (ci % 3 === 0 ? 12 : 0);
-    const f = mtof(midi), lv = first ? 0.045 : 0.018;
+    const baseMidi = 69 + pc + (ci % 3 === 0 ? 12 : 0);
+    const shared = S.cShared[ci];
+    const pat = shared ? [0, 7, 12] : MOTIFS[ci % MOTIFS.length];
+    const notes = first ? pat : pat.slice(0, 2).reverse();
+    const lv = first ? 0.036 : 0.016;
     const p = ctx.createStereoPanner(); p.pan.value = clamp(pan, -0.8, 0.8); p.connect(this.bells);
-    for (const [ratio, amp, dec] of [[1, 1, 3.6], [2, 0.32, 2.2], [2.76, 0.24, 1.6], [5.4, 0.09, 0.8], [8.93, 0.04, 0.45]]) {
-      const o = ctx.createOscillator(); o.frequency.value = f * ratio;
-      const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(amp * lv, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
-      o.connect(g).connect(p); o.start(t); o.stop(t + dec + 0.05);
-    }
+    notes.forEach((semi, idx) => {
+      const t = t0 + idx * (first ? 0.15 : 0.11);
+      const f = mtof(baseMidi + semi);
+      const partials = shared
+        ? [[1, 1, 3.8], [2, 0.34, 2.4], [3, 0.14, 1.5], [5.4, 0.06, 0.7]]
+        : [[1, 1, 3.3], [2, 0.28, 2.0], [2.76, 0.18, 1.3], [5.4, 0.06, 0.65]];
+      for (const [ratio, amp, dec] of partials) {
+        const o = ctx.createOscillator(); o.frequency.value = f * ratio;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(amp * lv * (idx === 0 ? 1 : 0.72), t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        o.connect(g).connect(p); o.start(t); o.stop(t + dec + 0.05);
+      }
+    });
   },
   swell(section) {
     if (!this.ctx) return;
@@ -988,10 +1060,10 @@ const score = {
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.1;
     bp.frequency.setValueAtTime(180, t); bp.frequency.exponentialRampToValueAtTime(2200, t + 3);
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.045, t + 2.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 6);
+    g.gain.exponentialRampToValueAtTime(0.042, t + 2.6); g.gain.exponentialRampToValueAtTime(0.0001, t + 6);
     src.connect(bp).connect(g).connect(this.bells); src.start(t); src.stop(t + 6.1);
     const root = chordOf(section)[0] + 12;
-    for (const [ratio, amp, dec] of [[1, 0.08, 7], [2.01, 0.025, 4.5], [3.03, 0.012, 3]]) {
+    for (const [ratio, amp, dec] of [[1, 0.075, 7], [2.01, 0.022, 4.5], [3.03, 0.011, 3]]) {
       const o = ctx.createOscillator(); o.frequency.value = mtof(root) * ratio;
       const og = ctx.createGain(); og.gain.setValueAtTime(0.0001, t + 2.4);
       og.gain.exponentialRampToValueAtTime(amp, t + 2.45); og.gain.exponentialRampToValueAtTime(0.0001, t + 2.4 + dec);
@@ -1702,8 +1774,10 @@ function fire(a, b) {
     } else if (e.kind === 'pivot') {
       const bdy = e.speaker === 'human' ? world.Hb : world.Ab;
       fx.wave(bdy.x, bdy.y, e.speaker, world.orbitR * 1.45, 2.8, false);
+      score.hush(1.8);
     } else if (e.kind === 'question') {
       fx.wave(world.cx, world.cy, 'human', world.orbitR * 1.35, 3.6, true);
+      score.pluck(0, true);
     } else if (e.kind === 'note') {
       showNote(e.ni, b);
     } else if (e.kind === 'section') {
