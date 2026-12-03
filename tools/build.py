@@ -43,7 +43,7 @@ SITE = ROOT / "site"
 MODELS = ROOT / "models"
 CACHE = ROOT / ".cache"
 SR = 24000
-BUILD_VERSION = 3  # bump to invalidate every cached turn
+BUILD_VERSION = 4  # bump to invalidate every cached turn
 
 DEFAULT_SPEAKERS = {
     "human": {"label": "Human", "voice": "am_michael", "speed": 0.95},
@@ -447,7 +447,116 @@ def spoken_segments(words: list[dict], pauses: list[tuple[int, float]], respell:
 # --------------------------------------------------------------------------
 
 
-def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[list[int]]]:
+UNCERTAIN_RE = re.compile(
+    r"\b(from memory|not a fresh check|not checked today|can't verify|cannot verify|weak in two places|"
+    r"weak point|hold this one loosely|can't settle|cannot settle|less so in the details|"
+    r"may be generalizing|without agreement|as far as i can tell|not a proven law|i don't think anyone can settle)\b",
+    re.I,
+)
+PIVOT_RE = re.compile(
+    r"^(no\.|yes\.|wait\.|both clearly are\.|where do you think it fails\?|i reject this one\.|here is my own view)",
+    re.I,
+)
+CONTRAST_RE = re.compile(
+    r"\b(separate from|reject|false choice|rather than|instead of|departs from|isn't enough|not a coherent|wrong about)\b",
+    re.I,
+)
+
+
+def classify_blocks(turns: list[dict]) -> None:
+    """Detect rhetorical beats (question, pivot, uncertain) and contiguous list groups."""
+    for t in turns:
+        # Group contiguous list items within a turn so the player can accumulate them on screen.
+        list_id = 0
+        i = 0
+        blocks = t["blocks"]
+        while i < len(blocks):
+            if blocks[i]["kind"] == "li":
+                j = i
+                while j < len(blocks) and blocks[j]["kind"] == "li":
+                    j += 1
+                total = j - i
+                for k in range(i, j):
+                    b = blocks[k]
+                    strong_words = [w["text"] for w in b["words"] if w.get("strong")]
+                    if strong_words:
+                        lead = " ".join(strong_words)
+                    else:
+                        lead = " ".join(w["text"] for w in b["words"][:6])
+                    b["listGroup"] = {"id": list_id, "index": k - i, "total": total, "lead": lead.rstrip(".:")}
+                list_id += 1
+                i = j
+            else:
+                i += 1
+
+        for b in blocks:
+            if b["kind"] == "code" or not b["words"]:
+                b["beats"] = []
+                continue
+            plain = " ".join(w["text"] for w in b["words"]).strip()
+            beats: list[str] = []
+            if plain.endswith("?"):
+                beats.append("question")
+            if UNCERTAIN_RE.search(plain):
+                beats.append("uncertain")
+            wc = len(b["words"])
+            if (wc <= 18 and PIVOT_RE.search(plain)) or (t["tension"] >= 0.65 and wc <= 22) or (wc <= 8 and plain.endswith("?")):
+                beats.append("pivot")
+            b["beats"] = beats
+
+
+def resolve_notes(turns: list[dict], meta: dict) -> list[dict]:
+    """Anchor front-matter scholarly marginalia notes to exact (turn, block, word) positions."""
+    raw = meta.get("notes") or []
+    resolved = []
+    for idx, item in enumerate(raw):
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title") or "").strip()
+        text = str(item.get("text") or "").strip()
+        if not title and not text:
+            continue
+        match = str(item.get("match") or "").strip()
+        ref = str(item.get("ref") or "").strip().lower()
+        found = None
+        if ref:
+            m = re.match(r"^(\d+)([a-z])$", ref)
+            if m:
+                ti, bi = int(m.group(1)) - 1, ord(m.group(2)) - 97
+                if 0 <= ti < len(turns) and 0 <= bi < len(turns[ti]["blocks"]):
+                    found = (ti, bi, 0)
+        if found is None and match:
+            m_tokens = [norm(tok) for tok in match.split() if norm(tok)]
+            if m_tokens:
+                for ti, t in enumerate(turns):
+                    for bi, b in enumerate(t["blocks"]):
+                        wn = [w["norm"] for w in b["words"]]
+                        for wi in range(len(wn) - len(m_tokens) + 1):
+                            if all(wn[wi + k].startswith(m_tokens[k]) for k in range(len(m_tokens))):
+                                found = (ti, bi, wi)
+                                break
+                        if found:
+                            break
+                    if found:
+                        break
+        if found is None:
+            continue
+        ti, bi, wi = found
+        resolved.append(
+            {
+                "id": idx,
+                "title": title,
+                "text": text,
+                "source": str(item.get("source") or "").strip(),
+                "ti": ti,
+                "bi": bi,
+                "wi": wi,
+            }
+        )
+    return resolved
+
+
+def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[list]]:
     order: list[str] = []
     info: dict[str, dict] = {}
     explicit = any(m for t in turns for b in t["blocks"] for m in b.get("marks", []))
@@ -456,9 +565,9 @@ def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[lis
     if not explicit and not listed:
         listed = auto_concepts(turns)
 
-    def mention(cid, ti, bi, wi, speaker):
+    def mention(cid, ti, bi, wi, speaker, section):
         if cid not in info:
-            info[cid] = {"id": cid, "label": cid, "mentions": [], "speakers": set()}
+            info[cid] = {"id": cid, "label": cid, "mentions": [], "speakers": set(), "firstSection": section}
             order.append(cid)
         info[cid]["mentions"].append([ti, bi, wi])
         info[cid]["speakers"].add(speaker)
@@ -469,7 +578,7 @@ def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[lis
                 continue
             seen = set()
             for cid, wi in b.get("marks", []):
-                mention(cid, ti, bi, wi, t["speaker"])
+                mention(cid, ti, bi, wi, t["speaker"], t["section"])
                 seen.add(cid)
             # Later bare mentions of a single-word concept light it again (once per block).
             for wi, w in enumerate(b["words"]):
@@ -483,7 +592,7 @@ def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[lis
                     known = cid in info
                     if known or cid in listed:
                         w["concept"] = cid
-                        mention(cid, ti, bi, wi, t["speaker"])
+                        mention(cid, ti, bi, wi, t["speaker"], t["section"])
                         seen.add(cid)
                         break
 
@@ -491,32 +600,50 @@ def assign_concepts(turns: list[dict], meta: dict) -> tuple[list[dict], list[lis
         c = info[cid]
         c["count"] = len(c["mentions"])
         c["speakers"] = sorted(c["speakers"])
+        c["shared"] = len(c["speakers"]) > 1
 
-    # Edges: the order ideas were spoken in, within a turn and from one reply to the next.
-    edges = set()
+    # Edges: speaking order + semantic relation type (seq, contrast, bridge).
+    edge_types: dict[tuple[str, str], str] = {}
+
+    def add_edge(a: str, b2: str, rel: str = "seq") -> None:
+        if a == b2 or a not in info or b2 not in info:
+            return
+        pair = tuple(sorted((a, b2)))
+        rank = {"seq": 0, "bridge": 1, "contrast": 2}
+        if pair not in edge_types or rank.get(rel, 0) > rank.get(edge_types[pair], 0):
+            edge_types[pair] = rel
+
     prev_last = None
     for ti, t in enumerate(turns):
         seq = []
         for b in t["blocks"]:
+            block_concepts = []
             for w in b["words"]:
+                if w["concept"] and (not block_concepts or block_concepts[-1] != w["concept"]):
+                    block_concepts.append(w["concept"])
                 if w["concept"] and (not seq or seq[-1] != w["concept"]):
                     seq.append(w["concept"])
+            plain = " ".join(w["text"] for w in b["words"])
+            if len(block_concepts) >= 2 and CONTRAST_RE.search(plain):
+                for a, b2 in zip(block_concepts, block_concepts[1:]):
+                    add_edge(a, b2, "contrast")
         if not seq:
             continue
         if prev_last and prev_last != seq[0]:
-            edges.add(tuple(sorted((prev_last, seq[0]))))
+            add_edge(prev_last, seq[0], "contrast" if t["tension"] >= 0.65 else "seq")
         for a, b2 in zip(seq, seq[1:]):
-            if a != b2:
-                edges.add(tuple(sorted((a, b2))))
+            add_edge(a, b2, "seq")
         prev_last = seq[-1]
-    for a, b2 in meta.get("links") or []:
-        a, b2 = str(a).lower(), str(b2).lower()
-        if a in info and b2 in info and a != b2:
-            edges.add(tuple(sorted((a, b2))))
+
+    for entry in meta.get("links") or []:
+        if len(entry) >= 2:
+            a, b2 = str(entry[0]).lower(), str(entry[1]).lower()
+            rel = str(entry[2]).lower() if len(entry) >= 3 else "bridge"
+            add_edge(a, b2, rel)
 
     index = {cid: i for i, cid in enumerate(order)}
     concepts = [info[cid] for cid in order]
-    edge_list = sorted([index[a], index[b]] for a, b in edges)
+    edge_list = sorted([index[a], index[b], rel] for (a, b), rel in edge_types.items())
     return concepts, edge_list
 
 
@@ -715,16 +842,32 @@ def encode_mp3(audio: np.ndarray, dest: Path) -> None:
         os.unlink(tmp)
 
 
+def block_speed(base_speed: float, b: dict) -> float:
+    """Gentle micro-prosody: slow slightly on pivots/questions, lift slightly on research caveats."""
+    beats = set(b.get("beats") or [])
+    mult = 1.0
+    if "pivot" in beats:
+        mult *= 0.94
+    elif "question" in beats and len(b.get("words") or []) <= 14:
+        mult *= 0.96
+    elif "uncertain" in beats and len(b.get("words") or []) > 20:
+        mult *= 1.02
+    return round(max(0.75, min(1.18, base_speed * mult)), 3)
+
+
 def render_turn(voice: Voice, turn: dict, spk: dict, respell: dict, cache_dir: Path) -> dict:
     """Synthesize and align one turn, reusing the cache when nothing changed."""
     plan = []
+    speeds = []
     for b in turn["blocks"]:
         if b["kind"] == "code" or not b["words"]:
             plan.append(None)
+            speeds.append(spk["speed"])
             continue
         plan.append(spoken_segments(b["words"], b["pauses"], respell, b["kind"]))
+        speeds.append(block_speed(spk["speed"], b))
     key_src = json.dumps(
-        {"v": BUILD_VERSION, "voice": spk["voice"], "speed": spk["speed"], "plan": [[s[:2] for s in p] if p else None for p in plan], "kinds": [b["kind"] for b in turn["blocks"]]},
+        {"v": BUILD_VERSION, "voice": spk["voice"], "speeds": speeds, "plan": [[s[:2] for s in p] if p else None for p in plan], "kinds": [b["kind"] for b in turn["blocks"]]},
         sort_keys=True,
     )
     key = hashlib.sha1(key_src.encode()).hexdigest()[:16]
@@ -740,7 +883,7 @@ def render_turn(voice: Voice, turn: dict, spk: dict, respell: dict, cache_dir: P
     blocks_out = []
     scores = []
     prev_kind = None
-    for b, segs in zip(turn["blocks"], plan):
+    for b, segs, spd in zip(turn["blocks"], plan, speeds):
         if segs is None:
             blocks_out.append({"start": round(t, 3), "end": round(t, 3), "times": []})
             continue
@@ -751,7 +894,7 @@ def render_turn(voice: Voice, turn: dict, spk: dict, respell: dict, cache_dir: P
         block_start = t
         times: list[list[float]] = [None] * len(b["words"])  # type: ignore
         for text, pause_after, w0, w1 in segs:
-            audio = voice.speak(text, spk["voice"], spk["speed"])
+            audio = voice.speak(text, spk["voice"], spd)
             heard = voice.words(audio) if len(audio) > 0.5 * SR else []
             seg_words = b["words"][w0:w1]
             seg_times, score = align(seg_words, heard, speech_bounds(audio))
@@ -807,7 +950,9 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
                 continue
             b["words"], b["pauses"], b["marks"] = tokenize_block(b["md"])
 
+    classify_blocks(turns)
     concepts, edges = assign_concepts(turns, meta)
+    notes = resolve_notes(turns, meta)
     cindex = {c["id"]: i for i, c in enumerate(concepts)}
 
     out_dir = SITE / "episodes" / slug
@@ -844,14 +989,20 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
                 flags = (1 if w["em"] else 0) | (2 if w["strong"] else 0)
                 words.append([w["text"], tm[0], tm[1], cindex.get(w["concept"], -1), flags])
             blk = {"ref": ref, "kind": b["kind"], "start": rb["start"], "end": rb["end"], "words": words, "screens": screens_for(b["words"])}
+            if b.get("beats"):
+                blk["beats"] = b["beats"]
+            if b.get("listGroup"):
+                blk["listGroup"] = b["listGroup"]
             if b["kind"] == "li":
                 blk["marker"] = b.get("marker", "•")
             if b["kind"] == "code":
                 blk["code"] = b["md"]
             blocks.append(blk)
-        turns_out.append(
-            {"n": ti + 1, "speaker": t["speaker"], "section": t["section"], "tension": t["tension"], "audio": f"audio/{name}", "duration": r["duration"], "blocks": blocks}
-        )
+        plain_turn = " ".join(w["text"] for b in t["blocks"] for w in b["words"]).strip()
+        turn_obj = {"n": ti + 1, "speaker": t["speaker"], "section": t["section"], "tension": t["tension"], "audio": f"audio/{name}", "duration": r["duration"], "blocks": blocks}
+        if t["speaker"] == "human" and plain_turn:
+            turn_obj["prompt"] = plain_turn[:160] + ("…" if len(plain_turn) > 160 else "")
+        turns_out.append(turn_obj)
 
     sections_out = []
     for si, s in enumerate(sections):
@@ -860,7 +1011,7 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
 
     word_count = sum(1 for t in turns_out for b in t["blocks"] for w in b["words"] if norm(w[0]))
     episode = {
-        "format": 1,
+        "format": 2,
         "slug": slug,
         "number": number,
         "series": meta.get("series") or "Barycenter",
@@ -873,10 +1024,22 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
         "sections": sections_out,
         "turns": turns_out,
         "concepts": [
-            {"id": c["id"], "label": c["label"], "count": c["count"], "mentions": c["mentions"], "speakers": c["speakers"]} for c in concepts
+            {
+                "id": c["id"],
+                "label": c["label"],
+                "count": c["count"],
+                "mentions": c["mentions"],
+                "speakers": c["speakers"],
+                "shared": c["shared"],
+                "firstSection": c["firstSection"],
+            }
+            for c in concepts
         ],
         "edges": edges,
+        "notes": notes,
     }
+    if meta.get("pairWith"):
+        episode["pairWith"] = str(meta["pairWith"])
     (out_dir / "episode.json").write_text(json.dumps(episode, ensure_ascii=False, separators=(",", ":")))
     print(
         f"  → {out_dir.relative_to(ROOT)}  {len(turns_out)} turns, {word_count} words, "
@@ -903,8 +1066,12 @@ def write_index() -> None:
                 "date": e["date"],
                 "audioDuration": e["audioDuration"],
                 "turns": len(e["turns"]),
+                "sections": len(e["sections"]),
                 "wordCount": e["wordCount"],
                 "concepts": len(e["concepts"]),
+                "tensions": [t["tension"] for t in e["turns"]],
+                "speakers": {r: s["label"] for r, s in e["speakers"].items()},
+                **({"pairWith": e["pairWith"]} if e.get("pairWith") else {}),
             }
         )
     eps.sort(key=lambda e: (e["number"], e["date"]), reverse=True)

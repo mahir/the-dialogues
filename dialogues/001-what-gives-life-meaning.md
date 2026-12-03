@@ -14,7 +14,32 @@ speakers:
     voice: af_heart
     speed: 0.88
 # Extra constellation lines, beyond the order the ideas were spoken in.
-links: [[caring, worth caring about], [story, stretch], [subjective, relation]]
+# Optional 3rd entry sets relation type: bridge | contrast
+links:
+  - [caring, worth caring about, bridge]
+  - [attention, caring, bridge]
+  - [story, stretch, contrast]
+  - [subjective, relation, contrast]
+  - [happiness, meaning, contrast]
+  - [cosmic meaning, worth living, contrast]
+# Scholarly marginalia: whispered into the margin when the speaker names the thinker.
+notes:
+  - match: "Martela and Steger"
+    title: "Martela & Steger (2016)"
+    text: "Proposed a tripartite taxonomy of meaning in life: coherence (making sense), purpose (valued goals), and significance (inherent mattering)."
+    source: "Journal of Positive Psychology"
+  - match: "Baumeister"
+    title: "Roy Baumeister et al. (2013)"
+    text: "Showed that happiness tracks having needs met in the present, whereas meaningfulness tracks giving to others and integrating past, present, and future."
+    source: "Some Key Differences Between a Happy Life and a Meaningful Life"
+  - match: "Heintzelman and King"
+    title: "Heintzelman & King (2014–2019)"
+    text: "Found that routine, reliable patterns, and positive affect predict felt meaning far more strongly than grand existential clarity."
+    source: "American Psychologist · Personality & Social Psychology Bulletin"
+  - match: "Susan Wolf"
+    title: "Susan Wolf (2010)"
+    text: "The 'fitting fulfillment' view: meaning arises when subjective attraction meets objective attractiveness—loving something worthy of love."
+    source: "Meaning in Life and Why It Matters"
 # Spoken-only spellings, for names the voice model mispronounces.
 respell:
   Baumeister: Bough-meister

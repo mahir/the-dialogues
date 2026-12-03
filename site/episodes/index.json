@@ -7,10 +7,25 @@
    "title": "What Gives Life Meaning",
    "summary": "A human asks what makes a life feel worth living. The AI answers first with the research, then with a view of its own, from a mind whose conversations leave nothing behind.",
    "date": "2026-11-28",
-   "audioDuration": 446.2,
+   "audioDuration": 445.84,
    "turns": 8,
+   "sections": 4,
    "wordCount": 1189,
-   "concepts": 24
+   "concepts": 24,
+   "tensions": [
+    0.2,
+    0.2,
+    0.3,
+    0.3,
+    0.4,
+    0.5,
+    0.7,
+    0.4
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Fable 5.2 High"
+   }
   }
  ]
 }
