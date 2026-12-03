@@ -6,15 +6,15 @@ When two stars orbit each other, neither sits at the centre. Both circle an empt
 
 ## What you see and hear
 
-- **Two bodies.** The human is a warm, flickering ember. The AI is a cool disc that sends out rings when it speaks. Whoever is speaking brightens, and its light streams toward the empty centre, where a shared nebula grows as the conversation goes on.
-- **The spoken line.** Words appear as they are said, timed to the audio. The human's lines are set in italic and the AI's in roman, with the speaker's name hanging in the margin like a printed play.
-- **Ideas become stars.** Key ideas are marked in the script. When one is spoken it lifts off the word and settles into the sky; when it comes back later, its star flares again. Lines between stars follow the order the ideas were spoken in, so the finished constellation is the shape of the argument.
-- **The orbit follows the argument.** Each turn has a tension value. As it rises, the bodies swing wider and faster; when they agree, they settle and the thread between them brightens.
-- **A generative score.** Each movement has its own chord, played live in the browser. Tension adds a faint dissonance, a bell rings when an idea becomes a star, and the last movement resolves onto a major third. Each voice is panned to where its light is, so headphones help.
-- **Afterimage.** At the end the whole constellation stays up with a few numbers about the conversation. Point at any star to see the sentence where it was born; click it to replay from there. On a touch screen, the first tap shows the sentence and a second tap replays. Where the sky is too crowded to name every star (small screens, the shrunken afterimage), the most revisited ideas keep their labels and the rest are named on hover or tap.
-- **Citable.** Every paragraph has a reference such as `6c` (turn 6, third paragraph), after the way Plato is cited by Stephanus number. Links like `#what-gives-life-meaning-6` open the dialogue at that turn.
+- **Two bodies & living engraving.** The human is an incandescent ochre ember; the AI is a cool lunar disc whose crisp rings soften into stippled starlight during moments of explicit uncertainty. Behind them, an antique astronomical reticle catches light only where the bodies pass, while both orbits etch a persistent **precession rosette** across the sky. Drag empty sky to tilt the orbital plane in 3D (double-click to reset).
+- **The spoken line & choreography.** Words appear as they are said, timed to the audio, with micro-prosody pacing. The human's lines are italic and the AI's roman, with the speaker's name hanging in the margin like a printed play. Active human prompts stay pinned quietly overhead during long answers, lists accumulate into a compact argument rail as points build, pivotal short turns take heightened scale, and cited thinkers glide into the right margin as Tufte-style sidenotes.
+- **Ideas become typed stars.** Key ideas lift off the word and settle into the sky; ideas named by both speakers become **double-ringed binary stars**. Sequence links are solid hairlines, explicit thematic bridges glow in gold, and contrasts/rebuttals draw dashed opposition arcs. Click any star to inspect its full **idea arc** across every mention and light up its occurrences on the timeline.
+- **The orbit follows the argument.** Rolling speaking mass shifts the barycenter toward whoever holds the floor, tension swings the bodies wider and faster, and pivots emit gravitational ripples.
+- **A breathing chamber score.** Each movement has its own muted harmonic chord, played live in the browser. Concepts carry 2–3 note **leitmotifs** that echo when ideas return, sympathetic harmonics bloom in conversational pauses, pivotal moments drop into dramatic silence, and voices carry subtle room-presence EQ panned to their bodies.
+- **Afterimage, Star Chart & Socratic star.** At the end the whole constellation and orbital rosette remain up. Inspect any star's arc, download a high-DPI **Star Chart poster (PNG)**, or ignite your own personal star in response to the dialogue. Open the **Observatory** (or click the wordmark) to browse dialogues and toggle **Parallax** overlay when multiple dialogues exist.
+- **Citable.** Every paragraph has a reference such as `6c` (turn 6, third paragraph), after the way Plato is cited by Stephanus number. Links like `#what-gives-life-meaning-6c` open directly at that paragraph, with one-click copy in the transcript.
 
-Keys: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> previous/next turn · <kbd>T</kbd> transcript · <kbd>S</kbd> score on/off · <kbd>M</kbd> mute · <kbd>F</kbd> full screen.
+Keys: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> previous/next turn · <kbd>T</kbd> transcript · <kbd>A</kbd> Observatory · <kbd>R</kbd> speed · <kbd>P</kbd> Parallax · <kbd>S</kbd> score on/off · <kbd>M</kbd> mute · <kbd>F</kbd> full screen.
 
 ## Add a dialogue
 
@@ -91,7 +91,9 @@ respell:            # spoken-only spellings for names the voice gets wrong
 | `<!-- tension: 0.6 -->` | Sets tension (0 calm to 1 sharp) from that turn on. | Estimated from pushback words and questions. |
 | `[pause 1.2]` | Inserts seconds of silence. | Natural pauses only. |
 | `*em*`, `**strong**`, lists, `### sub-headings`, code blocks | Shown in the line and the transcript. Code is shown in the transcript but not read aloud. | n/a |
-| `links:` in front matter | Extra constellation lines, e.g. `links: [[attention, love]]`. | Lines follow speaking order. |
+| `links:` in front matter | Extra constellation lines, optionally typed (`bridge` or `contrast`), e.g. `links: [[attention, caring, bridge], [happiness, meaning, contrast]]`. | Lines follow speaking order (with automatic contrast detection). |
+| `notes:` in front matter | Scholarly marginalia anchored to spoken phrases (`match`, `title`, `text`, `source`). | None. |
+| `pairWith:` in front matter | Companion episode slug for Parallax constellation overlay. | Falls back to another episode in `index.json` if present. |
 
 ## Voices
 
