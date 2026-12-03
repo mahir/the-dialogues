@@ -1357,138 +1357,88 @@ const world = {
   },
 };
 
-// ------------------------------------------------------------------ WebGL scene: celestial engraving & binary bodies
+// ------------------------------------------------------------------ stage themes (shared across WebGL, 2D canvas, CSS, poster)
+const STAGES = {
+  orbit: {
+    name: 'Celestial Orbit',
+    void: '#04050a', bg0: [0.008, 0.009, 0.017], bg1: [0.015, 0.017, 0.029],
+    human: [232, 168, 107], humanHot: [255, 234, 198],
+    ai: [164, 196, 232], aiHot: [236, 246, 255],
+    shared: [223, 202, 160],
+  },
+  waves: {
+    name: 'Wave Interference',
+    void: '#04090c', bg0: [0.006, 0.015, 0.020], bg1: [0.012, 0.024, 0.032],
+    human: [234, 152, 122], humanHot: [255, 224, 206],
+    ai: [136, 212, 204], aiHot: [224, 252, 248],
+    shared: [226, 212, 174],
+  },
+  prism: {
+    name: 'Optical Refraction',
+    void: '#07060b', bg0: [0.014, 0.011, 0.020], bg1: [0.022, 0.018, 0.032],
+    human: [240, 190, 115], humanHot: [255, 242, 208],
+    ai: [196, 176, 242], aiHot: [242, 236, 255],
+    shared: [244, 232, 210],
+  },
+};
+function currentStage() { return STAGES[(S.ep && S.ep.stage) || 'orbit'] || STAGES.orbit; }
+function applyStageTheme(stageKey) {
+  const st = STAGES[stageKey] || STAGES.orbit;
+  const r = document.documentElement.style;
+  const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  r.setProperty('--void', st.void);
+  r.setProperty('--human', rgb(st.human));
+  r.setProperty('--human-glow', rgba(st.human, 0.55));
+  r.setProperty('--ai', rgb(st.ai));
+  r.setProperty('--ai-glow', rgba(st.ai, 0.52));
+  r.setProperty('--shared', rgb(st.shared));
+  r.setProperty('--shared-glow', rgba(st.shared, 0.6));
+  document.body.dataset.stage = stageKey || 'orbit';
+}
+
+// ------------------------------------------------------------------ WebGL scene: ultra-light soft atmospheric nebula & ambient glow
+// All crisp hairlines, rings, bodies, stars, and diagrams are drawn at full native Retina DPR on #fx.
 const scene = (() => {
   const cv = $('#gl');
   const gl = cv.getContext('webgl', { antialias: false, alpha: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'low-power' });
   if (!gl) return { ok: false, resize() {}, draw() {} };
   const VS = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
   const FS = `
-precision highp float;
+precision mediump float;
 uniform vec2 uRes; uniform float uTime; uniform vec2 uC;
-uniform vec4 uH; uniform vec4 uA; uniform vec4 uE; uniform vec4 uF; uniform vec2 uPh;
-uniform vec4 uG; // x: orbitR_px, y: squash, z: uncertainty, w: syzygy
-const vec3 HUM = vec3(0.94, 0.60, 0.34);       // incandescent ochre / candlelight
-const vec3 HUM_HOT = vec3(1.0, 0.91, 0.76);
-const vec3 AIC = vec3(0.56, 0.73, 0.92);       // lunar silver-celadon / starlight prism
-const vec3 AI_HOT = vec3(0.92, 0.96, 1.0);
-const vec3 BRASS = vec3(0.84, 0.75, 0.58);     // celestial engraving brass
+uniform vec4 uH; uniform vec4 uA; uniform vec4 uE; uniform vec4 uF;
+uniform vec3 uBg0; uniform vec3 uBg1; uniform vec3 uColH; uniform vec3 uColA;
 float hash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
 float noise(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y); }
-float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + vec2(1.7, 9.2); a *= 0.5; } return v; }
-
-// Antique astronomical reticle that only catches light where the two bodies pass near it.
-vec3 engraving(vec2 fc, float s, float t) {
-  vec2 d = fc - uC;
-  float R = max(uG.x, 40.0);
-  if (length(d) > R * 1.68) return vec3(0.0);
-  float sq = max(uG.y, 0.16);
-  // Elliptical orbital coordinate
-  vec2 de = vec2(d.x, d.y / sq);
-  float re = length(de) / R;
-  if (re > 1.65) return vec3(0.0);
-  float ang = atan(de.y, de.x);
-  // Fine orbital ellipses at 0.52, 1.0, 1.55 of base orbit
-  float px = 1.25 / R;
-  float rings = smoothstep(px * 1.4, 0.0, abs(re - 0.52)) * 0.55
-              + smoothstep(px * 1.6, 0.0, abs(re - 1.00)) * 0.85
-              + smoothstep(px * 1.4, 0.0, abs(re - 1.55)) * 0.45;
-  // Degree ticks along the main orbital ring (24 divisions)
-  float tickBand = smoothstep(0.045, 0.0, abs(re - 1.00));
-  float ticks = tickBand > 0.001 ? pow(abs(cos(ang * 12.0)), 64.0) * tickBand * 0.7 : 0.0;
-  // Faint crosshair & apsidal meridian through the empty barycenter
-  float cr = length(d) / R;
-  float crossH = smoothstep(1.2, 0.0, abs(d.y)) * smoothstep(0.32, 0.04, cr) * smoothstep(0.015, 0.045, cr);
-  float crossV = smoothstep(1.2, 0.0, abs(d.x)) * smoothstep(0.24, 0.03, cr) * smoothstep(0.015, 0.045, cr);
-  float centerDot = smoothstep(1.6, 0.0, abs(length(d) - 4.5));
-  float line = rings + ticks + (crossH + crossV) * 0.45 + centerDot * 0.55;
-  if (line < 0.002) return vec3(0.0);
-  // Illumination from the two bodies — dark brass wakes up only where light reaches it
-  float dH = length(fc - uH.xy) / s;
-  float dA = length(fc - uA.xy) / s;
-  float litH = exp(-dH * 4.2) * (0.45 + 0.9 * uE.x + 0.35 * uE.z);
-  float litA = exp(-dA * 4.2) * (0.45 + 0.9 * uE.y + 0.35 * uE.w);
-  float base = 0.045 + 0.03 * uF.y;
-  vec3 tint = (BRASS * base + HUM * litH * 0.42 + AIC * litA * 0.42 + BRASS * (litH + litA) * 0.16);
-  return tint * line * 0.55;
-}
-
-vec3 human(vec2 fc, float s, float t) {
-  vec2 d = (fc - uH.xy) / s; float R = uH.z / s; float r = length(d); float k = r / R;
-  float e = uE.x; float pr = uE.z;
-  vec3 c = HUM * (1.0 / (k * k * 0.95 + 0.36)) * (0.028 + 0.055 * pr + 0.14 * e);
-  if (k < 8.5) {
-    vec2 dir = d / max(r, 1e-5);
-    float f = fbm(d / R * 0.85 - dir * (uPh.x * 1.25 + t * 0.14));
-    float g = fbm(d / R * 2.2 + vec2(t * 0.1, -t * 0.06));
-    float reach = 0.16 + (0.46 + 1.6 * e) * f * f;
-    float flame = exp(-max(k - 1.0, 0.0) / reach) * smoothstep(0.72, 1.0, k);
-    c += mix(HUM, HUM_HOT, 0.28) * flame * (0.42 + 0.88 * e) * (0.55 + 0.8 * g);
-    c += HUM_HOT * smoothstep(1.0, 0.74, k) * (1.08 + 0.35 * e) * (0.84 + 0.28 * g);
-  }
-  return c * (0.86 + 0.14 * uH.w);
-}
-
-vec3 ai(vec2 fc, float s, float t) {
-  vec2 d = (fc - uA.xy) / s; float R = uA.z / s; float r = length(d); float k = r / R;
-  float e = uE.y; float pr = uE.w; float unc = uG.z;
-  vec3 c = AIC * (1.0 / (k * k * 0.85 + 0.32)) * (0.04 + 0.065 * pr + 0.14 * e);
-  if (k < 11.0) {
-    float outer = step(1.0, k);
-    // Epistemic uncertainty softly stipples the crisp AI disc into contemplative grain
-    float grain = mix(1.0, 0.55 + 0.9 * hash(floor(fc * 0.5) + floor(t * 6.0)), unc * 0.65);
-    float inner = 0.86 + 0.14 * cos(k * 24.0 - t * 0.6);
-    float edgeSoft = mix(0.955, 0.76, unc);
-    c += AI_HOT * smoothstep(1.0, edgeSoft, k) * inner * (1.3 + 0.85 * (1.0 - k) + 0.3 * e) * grain;
-    float ph = k * 0.8 - uPh.y * 0.9 - t * 0.04;
-    float ring = pow(0.5 + 0.5 * cos(ph * 6.2831853), mix(34.0, 12.0, unc));
-    c += AIC * ring * exp(-(k - 1.0) / (0.85 + 2.1 * e)) * outer * (0.03 + 0.55 * e) * (1.0 - 0.55 * unc);
-    float a = atan(d.y, d.x + 1e-6);
-    c += mix(AIC, BRASS, 0.2) * pow(abs(cos(a * 6.0 + t * 0.02)), 160.0) * exp(-(k - 1.0) / 1.5) * outer * (0.04 + 0.28 * e) * (1.0 - 0.5 * unc);
-    c += AIC * exp(-abs(k - 1.42) * mix(9.0, 4.0, unc)) * 0.095 * (0.6 + 0.75 * e);
-  }
-  return c * (0.86 + 0.14 * uA.w);
-}
+float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 3; i++) { v += a * noise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p + vec2(1.7, 9.2); a *= 0.5; } return v; }
 
 void main() {
   vec2 fc = gl_FragCoord.xy; float s = min(uRes.x, uRes.y); float t = uTime;
   vec2 uv = fc / uRes; vec2 p = (fc - uC) / s;
-  vec3 col = mix(vec3(0.008, 0.009, 0.016), vec3(0.015, 0.016, 0.026), uv.y);
-  // Early-out domain-warped nebula outside its falloff envelope (skips ~70% of pixels)
+  vec3 col = mix(uBg0, uBg1, uv.y);
+  // Soft atmospheric nebula with strict envelope early-out
   float neb = uF.y;
-  vec2 pe = p * vec2(0.82, 1.65);
-  float env = exp(-dot(pe, pe) / mix(0.014, 0.28, neb));
-  if (env > 0.006) {
-    vec2 q = p * 2.3;
-    vec2 w = vec2(fbm(q + vec2(0.0, t * 0.018)), fbm(q + vec2(5.2, 1.3) - vec2(t * 0.015)));
-    float n = fbm(q + 2.3 * w);
-    float cloud = smoothstep(0.38, 0.96, n) * env;
-    float m = clamp(0.5 + (uF.z - 0.5) * 1.4 + (w.x - 0.5) * 1.4, 0.0, 1.0);
-    col += mix(AIC * vec3(0.75, 0.82, 0.95), HUM * vec3(0.98, 0.84, 0.74), m) * cloud * (0.035 + 0.34 * neb);
+  vec2 pe = p * vec2(0.84, 1.58);
+  float env = exp(-dot(pe, pe) / mix(0.022, 0.30, neb));
+  if (env > 0.008) {
+    vec2 q = p * 2.15;
+    vec2 w = vec2(fbm(q + vec2(0.0, t * 0.016)), fbm(q + vec2(5.2, 1.3) - vec2(t * 0.014)));
+    float n = fbm(q + 2.1 * w);
+    float cloud = smoothstep(0.36, 0.96, n) * env;
+    float m = clamp(0.5 + (uF.z - 0.5) * 1.4 + (w.x - 0.5) * 1.3, 0.0, 1.0);
+    col += mix(uColA * 0.85, uColH * 0.92, m) * cloud * (0.04 + 0.34 * neb);
   }
-  // Illuminated celestial engraving lines
-  col += engraving(fc, s, t);
-  // Gravitational tether between bodies
-  vec2 ab = uA.xy - uH.xy; vec2 ap = fc - uH.xy;
-  float h = clamp(dot(ap, ab) / max(dot(ab, ab), 1.0), 0.0, 1.0);
-  float dl = length(ap - ab * h) / s;
-  if (dl < 0.014) {
-    float pulse = 0.5 + 0.5 * sin(h * 26.0 - (uPh.x - uPh.y) * 3.0 - t * 0.4);
-    float tether = exp(-dl / 0.0014) * smoothstep(0.0, 0.14, h) * smoothstep(1.0, 0.86, h);
-    col += mix(HUM, AIC, h) * tether * (0.02 + 0.075 * (1.0 - uF.x)) * (0.5 + 0.5 * pulse);
-  }
-  // Syzygy eclipse corona when the two bodies align along the line of sight
-  if (uG.w > 0.01) {
-    vec2 mid = (uH.xy + uA.xy) * 0.5;
-    float dm = length(fc - mid) / max(uH.z, 10.0);
-    float corona = exp(-abs(dm - 1.35) * 3.2) * uG.w * 0.45;
-    col += BRASS * corona;
-  }
-  col += human(fc, s, t);
-  col += ai(fc, s, t);
+  // Wide soft ambient bloom around both active bodies (crisp cores live on Retina #fx)
+  vec2 dH = (fc - uH.xy) / s;
+  float kH = length(dH) / max(uH.z / s, 0.005);
+  col += uColH * (1.0 / (kH * kH * 0.85 + 0.65)) * (0.026 + 0.048 * uE.z + 0.13 * uE.x);
+  vec2 dA = (fc - uA.xy) / s;
+  float kA = length(dA) / max(uA.z / s, 0.005);
+  col += uColA * (1.0 / (kA * kA * 0.85 + 0.65)) * (0.032 + 0.055 * uE.w + 0.13 * uE.y);
   col *= uF.w;
-  col = 1.0 - exp(-col * 1.28);
+  col = 1.0 - exp(-col * 1.24);
   col += (hash(fc + fract(t * 7.0) * 13.0) - 0.5) / 255.0;
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -1504,24 +1454,17 @@ void main() {
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const ap = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; for (const n of ['uRes', 'uTime', 'uC', 'uH', 'uA', 'uE', 'uF', 'uPh', 'uG']) U[n] = gl.getUniformLocation(prog, n);
-  let scale = 1, quality = 1, slow = 0, H = 1, W = 1;
+  const U = {}; for (const n of ['uRes', 'uTime', 'uC', 'uH', 'uA', 'uE', 'uF', 'uBg0', 'uBg1', 'uColH', 'uColA']) U[n] = gl.getUniformLocation(prog, n);
+  let scale = 1, H = 1, W = 1;
   function resize(w, h) {
     W = w; H = h;
-    const dpr = R ? (window.devicePixelRatio || 1) : Math.min(window.devicePixelRatio || 1, 1.25);
-    // Soft atmospheric WebGL layer needs far fewer pixels than Retina; crisp vectors live on #fx
-    scale = R ? dpr : Math.max(0.45, Math.min(dpr, 1) * 0.72 * quality);
-    cv.width = Math.round(w * scale); cv.height = Math.round(h * scale);
+    // Soft ambient nebula needs only ~0.55x scale live (ultra-cool GPU); full res in video export
+    scale = R ? (window.devicePixelRatio || 1) : 0.55;
+    cv.width = Math.max(1, Math.round(w * scale)); cv.height = Math.max(1, Math.round(h * scale));
     gl.viewport(0, 0, cv.width, cv.height);
   }
-  function perf(dt) {
-    if (R) return;
-    slow = ease(slow, dt > 0.045 ? 1 : 0, 0.5, dt);
-    if (slow > 0.7 && quality > 0.55) { quality -= 0.15; slow = 0; resize(W, H); }
-  }
-  function draw(t, dt) {
-    perf(dt);
-    const w = world, k = scale;
+  function draw(t) {
+    const w = world, k = scale, st = currentStage();
     gl.uniform2f(U.uRes, cv.width, cv.height);
     gl.uniform1f(U.uTime, t);
     gl.uniform2f(U.uC, w.cx * k, (H - w.cy) * k);
@@ -1529,22 +1472,26 @@ void main() {
     gl.uniform4f(U.uA, w.Ab.x * k, (H - w.Ab.y) * k, w.Ab.r * k, w.Ab.z);
     gl.uniform4f(U.uE, w.eH, w.eA, w.pH, w.pA);
     gl.uniform4f(U.uF, w.tension, w.nebula, w.warmth, w.fade);
-    gl.uniform2f(U.uPh, w.phH, w.phA);
-    gl.uniform4f(U.uG, w.orbitR * k, w.squash, w.uncertainty, w.syzygy);
+    gl.uniform3fv(U.uBg0, st.bg0);
+    gl.uniform3fv(U.uBg1, st.bg1);
+    gl.uniform3f(U.uColH, st.human[0] / 255, st.human[1] / 255, st.human[2] / 255);
+    gl.uniform3f(U.uColA, st.ai[0] / 255, st.ai[1] / 255, st.ai[2] / 255);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   return { ok: true, resize, draw };
 })();
 
-// ------------------------------------------------------------------ 2D layer: sky, orbital rosette, ideas, particles
+// ------------------------------------------------------------------ 2D Retina vector layer: crisp reticle, bodies, trails, ideas
 const fx = (() => {
   const cv = $('#fx'), g = cv.getContext('2d');
   let W = 1, H = 1, dpr = 1, dust = null, tw = [];
   const parts = [], sparks = [], waves = [];
-  const COL = { human: [232, 168, 107], ai: [164, 196, 232], shared: [223, 202, 160] };
+  const colOf = (key) => { const st = currentStage(); return key === 'human' ? st.human : key === 'ai' ? st.ai : st.shared; };
   let hover = -1, labelCache = new Map();
   function resize(w, h) {
-    W = w; H = h; dpr = R ? (window.devicePixelRatio || 1) : Math.min(window.devicePixelRatio || 1, 1.5);
+    W = w; H = h;
+    // Full native Retina sharpness (up to 2x) on all vector lines, rings, bodies, stars, and labels
+    dpr = R ? (window.devicePixelRatio || 1) : Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     labelCache.clear();
@@ -1552,12 +1499,12 @@ const fx = (() => {
     const d = dust.getContext('2d'); d.setTransform(dpr, 0, 0, dpr, 0, 0);
     const r = rng(11), n = Math.round(w * h / 2600);
     for (let i = 0; i < n; i++) {
-      const x = r() * w, y = r() * h, s = Math.pow(r(), 3) * 1.3 + 0.25, a = 0.15 + r() * 0.5;
+      const x = r() * w, y = r() * h, s = Math.pow(r(), 3) * 1.2 + 0.25, a = 0.14 + r() * 0.45;
       const warm = r();
       d.fillStyle = warm < 0.15 ? `rgba(248,214,178,${a})` : warm > 0.8 ? `rgba(192,214,242,${a})` : `rgba(235,232,226,${a})`;
       d.beginPath(); d.arc(x, y, s, 0, Math.PI * 2); d.fill();
     }
-    tw = Array.from({ length: 46 }, () => ({ x: r() * w, y: r() * h * 0.85, p: r() * 6.28, f: 0.3 + r() * 0.9, s: 0.7 + r() * 0.9 }));
+    tw = Array.from({ length: 42 }, () => ({ x: r() * w, y: r() * h * 0.85, p: r() * 6.28, f: 0.3 + r() * 0.9, s: 0.65 + r() * 0.85 }));
   }
   function starXY(ci) {
     const p = S.layout[ci], sky = world.sky, L = S.layoutBox;
@@ -1569,11 +1516,153 @@ const fx = (() => {
   }
   function spark(x, y, ci, first) {
     if (REDUCED) return;
-    sparks.push({ x, y, ci, first, t0: nowMs(), dur: (first ? SPARK : ECHO) * 1000, col: S.cShared[ci] ? COL.shared : COL[S.cColor[ci]] });
+    sparks.push({ x, y, ci, first, t0: nowMs(), dur: (first ? SPARK : ECHO) * 1000, col: colOf(S.cShared[ci] ? 'shared' : S.cColor[ci]) });
   }
   function wave(x, y, colKey, radius, dur = 2.6, dashed = false) {
     if (REDUCED) return;
-    waves.push({ x, y, col: COL[colKey] || COL.shared, rMax: radius, t0: nowMs(), dur: dur * 1000, dashed });
+    waves.push({ x, y, col: colOf(colKey), rMax: radius, t0: nowMs(), dur: dur * 1000, dashed });
+  }
+  // Retina-sharp astronomical reticle & speaker bodies for the `orbit` stage
+  function drawOrbitStage(v, tt) {
+    const cx = world.cx, cy = world.cy, R0 = world.orbitR, sq = world.squash;
+    const st = currentStage(), br = st.shared, hC = st.human, aC = st.ai;
+    const fade = world.fade;
+    // 1. Crisp astronomical reticle (ellipses + 24 degree ticks + barycenter crosshair)
+    g.save();
+    for (const [mult, al] of [[0.52, 0.085], [1.0, 0.14], [1.55, 0.075]]) {
+      g.strokeStyle = `rgba(${br[0]},${br[1]},${br[2]},${al * fade})`;
+      g.lineWidth = mult === 1.0 ? 0.85 : 0.65;
+      g.beginPath(); g.ellipse(cx, cy, R0 * mult, R0 * mult * sq, 0, 0, Math.PI * 2); g.stroke();
+    }
+    // 24 subtle degree ticks along main orbital ellipse
+    g.strokeStyle = `rgba(${br[0]},${br[1]},${br[2]},${0.18 * fade})`;
+    g.lineWidth = 0.75;
+    g.beginPath();
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2 + view.tx * 0.5;
+      const ca = Math.cos(a), sa = Math.sin(a), len = i % 6 === 0 ? 0.055 : 0.028;
+      g.moveTo(cx + ca * R0 * (1 - len), cy + sa * R0 * (1 - len) * sq);
+      g.lineTo(cx + ca * R0 * (1 + len), cy + sa * R0 * (1 + len) * sq);
+    }
+    g.stroke();
+    // Barycenter crosshair & empty center ring
+    g.strokeStyle = `rgba(${br[0]},${br[1]},${br[2]},${0.22 * fade})`;
+    g.lineWidth = 0.7;
+    g.beginPath();
+    g.moveTo(cx - R0 * 0.2, cy); g.lineTo(cx - 8, cy);
+    g.moveTo(cx + 8, cy); g.lineTo(cx + R0 * 0.2, cy);
+    g.moveTo(cx, cy - R0 * 0.12); g.lineTo(cx, cy - 8);
+    g.moveTo(cx, cy + 8); g.lineTo(cx, cy + R0 * 0.12);
+    g.stroke();
+    g.beginPath(); g.arc(cx, cy, 3.8, 0, Math.PI * 2); g.stroke();
+
+    // 2. Persistent orbital precession rosette
+    drawRosette(v);
+
+    // 3. Gravitational tether between bodies
+    const H = world.Hb, A = world.Ab;
+    const grT = g.createLinearGradient(H.x, H.y, A.x, A.y);
+    const tAl = (0.14 + 0.24 * (1 - world.tension)) * fade;
+    grT.addColorStop(0, `rgba(${hC[0]},${hC[1]},${hC[2]},0)`);
+    grT.addColorStop(0.18, `rgba(${hC[0]},${hC[1]},${hC[2]},${tAl})`);
+    grT.addColorStop(0.82, `rgba(${aC[0]},${aC[1]},${aC[2]},${tAl})`);
+    grT.addColorStop(1, `rgba(${aC[0]},${aC[1]},${aC[2]},0)`);
+    g.strokeStyle = grT; g.lineWidth = 1.0;
+    g.beginPath(); g.moveTo(H.x, H.y); g.lineTo(A.x, A.y); g.stroke();
+
+    // 4. Syzygy eclipse corona when bodies align
+    if (world.syzygy > 0.04) {
+      const mx = (H.x + A.x) * 0.5, my = (H.y + A.y) * 0.5;
+      g.strokeStyle = `rgba(${br[0]},${br[1]},${br[2]},${world.syzygy * 0.45 * fade})`;
+      g.lineWidth = 1.1;
+      g.beginPath(); g.arc(mx, my, Math.max(H.r, A.r) * 1.45, 0, Math.PI * 2); g.stroke();
+    }
+
+    // 5. Crisp Retina speaker bodies (sorted back-to-front by Z)
+    const bodies = [
+      { kind: 'human', b: H, z: H.z },
+      { kind: 'ai', b: A, z: A.z },
+    ].sort((x, y) => x.z - y.z);
+    for (const item of bodies) {
+      if (item.kind === 'human') drawHumanBody(item.b, tt, fade);
+      else drawAiBody(item.b, tt, fade);
+    }
+    g.restore();
+  }
+  function drawHumanBody(b, tt, fade) {
+    const st = currentStage(), c = st.human, hot = st.humanHot;
+    const e = world.eH, pr = world.pH, r = b.r;
+    // Soft ember corona
+    const gr = g.createRadialGradient(b.x, b.y, r * 0.15, b.x, b.y, r * (3.6 + 2.4 * e));
+    gr.addColorStop(0, `rgba(${hot[0]},${hot[1]},${hot[2]},${(0.92 + 0.08 * e) * fade})`);
+    gr.addColorStop(0.28, `rgba(${c[0]},${c[1]},${c[2]},${(0.52 + 0.35 * e) * fade})`);
+    gr.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+    g.fillStyle = gr; g.beginPath(); g.arc(b.x, b.y, r * (3.6 + 2.4 * e), 0, Math.PI * 2); g.fill();
+    // Subtle flickering organic flame wisps
+    const petals = 7;
+    g.strokeStyle = `rgba(${hot[0]},${hot[1]},${hot[2]},${(0.18 + 0.36 * e) * fade})`;
+    g.lineWidth = 0.9;
+    for (let i = 0; i < petals; i++) {
+      const a = (i / petals) * Math.PI * 2 + tt * 0.35 + Math.sin(tt * 1.7 + i * 2.1) * 0.2;
+      const reach = r * (1.25 + 0.85 * e + 0.35 * Math.sin(world.phH * 2.4 + i * 1.9));
+      g.beginPath(); g.moveTo(b.x + Math.cos(a) * r * 0.6, b.y + Math.sin(a) * r * 0.6);
+      g.lineTo(b.x + Math.cos(a) * reach, b.y + Math.sin(a) * reach); g.stroke();
+    }
+    // Luminous crisp ember core
+    const core = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+    core.addColorStop(0, `rgba(255,252,245,${(0.95) * fade})`);
+    core.addColorStop(0.68, `rgba(${hot[0]},${hot[1]},${hot[2]},${(0.9 + 0.1 * pr) * fade})`);
+    core.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+    g.fillStyle = core; g.beginPath(); g.arc(b.x, b.y, r, 0, Math.PI * 2); g.fill();
+  }
+  function drawAiBody(b, tt, fade) {
+    const st = currentStage(), c = st.ai, hot = st.aiHot, br = st.shared;
+    const e = world.eA, pr = world.pA, unc = world.uncertainty, r = b.r;
+    // Expanding crisp acoustic diffraction rings when AI speaks
+    const ringCount = 3;
+    for (let i = 0; i < ringCount; i++) {
+      const ph = ((world.phA * 0.38 + i / ringCount) % 1);
+      const rad = r * (1.1 + ph * (2.6 + 3.4 * e));
+      const al = Math.pow(1 - ph, 1.8) * (0.08 + 0.45 * e) * (1 - 0.55 * unc) * fade;
+      if (al > 0.01) {
+        g.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${al})`;
+        g.lineWidth = 0.85;
+        g.beginPath(); g.arc(b.x, b.y, rad, 0, Math.PI * 2); g.stroke();
+      }
+    }
+    // Delicate static instrument ring around AI disc (softens/dashes on epistemic uncertainty)
+    g.save();
+    if (unc > 0.2) g.setLineDash([2, 3 + unc * 3]);
+    g.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(0.24 + 0.32 * e) * fade})`;
+    g.lineWidth = 0.85;
+    g.beginPath(); g.arc(b.x, b.y, r * 1.44, 0, Math.PI * 2); g.stroke();
+    g.restore();
+    // Fine 6-fold starlight diffraction rays
+    if (unc < 0.75) {
+      g.strokeStyle = `rgba(${br[0]},${br[1]},${br[2]},${(0.12 + 0.25 * e) * (1 - unc) * fade})`;
+      g.lineWidth = 0.7;
+      const rl = r * (1.7 + 1.1 * e);
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI + tt * 0.03;
+        g.beginPath(); g.moveTo(b.x - Math.cos(a) * rl, b.y - Math.sin(a) * rl);
+        g.lineTo(b.x + Math.cos(a) * rl, b.y + Math.sin(a) * rl); g.stroke();
+      }
+    }
+    // Crisp lunar disc core (stippled gently during uncertainty)
+    const core = g.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+    core.addColorStop(0, `rgba(250,253,255,${(0.95 - 0.25 * unc) * fade})`);
+    core.addColorStop(0.84, `rgba(${hot[0]},${hot[1]},${hot[2]},${(0.88 - 0.3 * unc) * fade})`);
+    core.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+    g.fillStyle = core; g.beginPath(); g.arc(b.x, b.y, r, 0, Math.PI * 2); g.fill();
+    if (unc > 0.15) {
+      // Epistemic stipple dust orbiting the AI rim
+      g.fillStyle = `rgba(${hot[0]},${hot[1]},${hot[2]},${0.55 * unc * fade})`;
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2 + tt * (0.4 + (i % 3) * 0.18);
+        const rr = r * (0.55 + ((i * 37) % 10) * 0.11);
+        g.fillRect(b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr, 1.2, 1.2);
+      }
+    }
   }
   function drawRosette(v) {
     const tr = S.orbitTrack;
@@ -1584,7 +1673,7 @@ const fx = (() => {
     const fin = world.finale;
     const step = maxI > 600 ? 2 : 1;
     for (const side of ['human', 'ai']) {
-      const col = COL[side];
+      const col = colOf(side);
       g.beginPath();
       for (let i = 0; i <= maxI; i += step) {
         const pt = tr[i];
@@ -1630,8 +1719,8 @@ const fx = (() => {
     const tt = nowMs / 1000;
     for (const s of tw) { const a = (0.25 + 0.35 * Math.sin(tt * s.f + s.p)) * world.fade; if (a > 0.02) { g.fillStyle = `rgba(240,236,228,${a})`; g.fillRect(s.x, s.y, s.s, s.s); } }
 
-    // persistent orbital rosette signature behind particles & stars
-    drawRosette(v);
+    // stage centerpiece (orbit / waves / prism) rendered at full Retina sharpness
+    drawOrbitStage(v, tt);
 
     // expanding gravitational ripples (pivots & open questions)
     for (let i = waves.length - 1; i >= 0; i--) {
@@ -1651,8 +1740,8 @@ const fx = (() => {
     }
 
     // particles drift from whoever speaks toward the empty centre
-    emit(world.Hb, world.eH, COL.human, dt);
-    emit(world.Ab, world.eA, COL.ai, dt);
+    emit(world.Hb, world.eH, colOf('human'), dt);
+    emit(world.Ab, world.eA, colOf('ai'), dt);
     const cx = world.cx, cy = world.cy;
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
@@ -1678,7 +1767,8 @@ const fx = (() => {
       const prog = clamp((v - sgNow.start) / Math.max(1, sgNow.end - sgNow.start), 0, 1);
       const qRad = world.orbitR * 0.24;
       g.save();
-      g.strokeStyle = `rgba(${COL.human[0]},${COL.human[1]},${COL.human[2]},${(0.18 + 0.14 * (1 - prog)) * world.fade})`;
+      const hCol = colOf('human');
+      g.strokeStyle = `rgba(${hCol[0]},${hCol[1]},${hCol[2]},${(0.18 + 0.14 * (1 - prog)) * world.fade})`;
       g.lineWidth = 0.85;
       g.beginPath();
       g.ellipse(world.cx, world.cy, qRad, qRad * world.squash, 0, -Math.PI * 0.85, -Math.PI * 0.85 + Math.PI * (0.45 + 1.55 * prog));
@@ -1708,8 +1798,8 @@ const fx = (() => {
       const focusStar = S.pinnedStar >= 0 ? S.pinnedStar : hover;
       const isFocus = focusStar === a || focusStar === b;
       const al = (baseAl + 0.32 * boost + 0.11 * fin + (isFocus ? 0.48 : 0)) * (focusStar >= 0 && !isFocus ? 0.45 : 1) * world.fade;
-      const c1 = rel === 'bridge' ? COL.shared : (S.cShared[first] ? COL.shared : COL[S.cColor[first]]);
-      const c2 = rel === 'bridge' ? COL.shared : (S.cShared[second] ? COL.shared : COL[S.cColor[second]]);
+      const c1 = colOf(rel === 'bridge' || S.cShared[first] ? 'shared' : S.cColor[first]);
+      const c2 = colOf(rel === 'bridge' || S.cShared[second] ? 'shared' : S.cColor[second]);
       const gr = g.createLinearGradient(x1, y1, x2, y2);
       gr.addColorStop(0, `rgba(${c1[0]},${c1[1]},${c1[2]},${al})`); gr.addColorStop(1, `rgba(${c2[0]},${c2[1]},${c2[2]},${al})`);
       g.save();
@@ -1725,7 +1815,8 @@ const fx = (() => {
         const dx = x2 - x1, dy = y2 - y1, dl = Math.hypot(dx, dy) || 1;
         const nx = -dy / dl * 3.5, ny = dx / dl * 3.5;
         g.setLineDash([]);
-        g.strokeStyle = `rgba(${COL.shared[0]},${COL.shared[1]},${COL.shared[2]},${al * 0.9})`;
+        const shC = colOf('shared');
+        g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${al * 0.9})`;
         g.beginPath(); g.moveTo(mx - nx, my - ny); g.lineTo(mx + nx, my + ny); g.stroke();
       }
       g.restore();
@@ -1737,7 +1828,7 @@ const fx = (() => {
       if (!lit(ci)) return;
       const [x, y] = starXY(ci);
       const shared = S.cShared[ci];
-      const col = shared ? COL.shared : COL[S.cColor[ci]];
+      const col = colOf(shared ? 'shared' : S.cColor[ci]);
       const age = v - S.ignite[ci];
       const flash = Math.exp(-age * 1.6);
       const pulse = Math.max(recent(ci), hover === ci || S.pinnedStar === ci ? 1 : 0);
@@ -1750,7 +1841,8 @@ const fx = (() => {
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, glow, 0, Math.PI * 2); g.fill();
       // Shared synthesis ideas (spoken by both human and AI) wear a delicate binary orbital ring
       if (shared) {
-        g.strokeStyle = `rgba(${COL.shared[0]},${COL.shared[1]},${COL.shared[2]},${(0.32 + 0.45 * pulse) * world.fade})`;
+        const shC = colOf('shared');
+        g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${(0.32 + 0.45 * pulse) * world.fade})`;
         g.lineWidth = 0.75;
         g.beginPath(); g.arc(x, y, core + 3.6 + pulse * 1.5, 0, Math.PI * 2); g.stroke();
       }
