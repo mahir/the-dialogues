@@ -1367,6 +1367,17 @@ const world = {
       const ang = lerp(0.08, 0.34, this.tension) + view.ty * 0.22;
       ph = { x: this.cx - spread, y: this.cy + Math.sin(this.theta) * 8, z: 0.2 };
       pa = { x: this.cx + spread * Math.cos(ang), y: this.cy + Math.sin(ang) * spread * 0.52, z: -0.2 };
+    } else if (stageKey === 'fulcrum') {
+      // A counterweight balance: beam tilts with speaking gravity + tension pushback
+      const arm = R0 * lerp(0.84, 1.02, this.tension);
+      const tilt = clamp((this.mass - 0.5) * 0.85 + (this.eH - this.eA) * 0.14 + Math.sin(this.theta) * 0.04 + view.ty * 0.28, -0.34, 0.34);
+      const drop = R0 * 0.24;
+      const hx = this.cx - Math.cos(tilt) * arm, hy = this.cy - Math.sin(tilt) * arm + drop;
+      const ax = this.cx + Math.cos(tilt) * arm, ay = this.cy + Math.sin(tilt) * arm + drop;
+      ph = { x: hx, y: hy, z: 0.2 };
+      pa = { x: ax, y: ay, z: -0.2 };
+      this.beamTilt = tilt;
+      this.beamArm = arm;
     } else {
       ph = this.projectPoint(this.theta, rad, this.mass, 'human', R0, this.squash, view.tx);
       pa = this.projectPoint(this.theta, rad, this.mass, 'ai', R0, this.squash, view.tx);
@@ -1410,6 +1421,13 @@ const STAGES = {
     human: [240, 190, 115], humanHot: [255, 242, 208],
     ai: [196, 176, 242], aiHot: [242, 236, 255],
     shared: [244, 232, 210],
+  },
+  fulcrum: {
+    name: 'The Balance',
+    void: '#070709', bg0: [0.014, 0.012, 0.015], bg1: [0.023, 0.020, 0.024],
+    human: [230, 155, 108], humanHot: [255, 230, 204],
+    ai: [150, 200, 216], aiHot: [228, 246, 252],
+    shared: [223, 208, 168],
   },
 };
 function currentStage() { return STAGES[(S.ep && S.ep.stage) || 'orbit'] || STAGES.orbit; }
@@ -1880,6 +1898,101 @@ const fx = (() => {
     drawAiBody(A, tt, fade);
     g.restore();
   }
+
+  // Stage 4: The Balance (`fulcrum`) — counterweight beam & surveyor's calibration arc (stakes vs. range, control vs. trust)
+  function drawFulcrumStage(v, tt) {
+    const cx = world.cx, cy = world.cy, R0 = world.orbitR, fade = world.fade;
+    const st = currentStage(), hC = st.human, aC = st.ai, shC = st.shared;
+    const H = world.Hb, A = world.Ab, ten = world.tension, unc = world.uncertainty;
+    const tilt = world.beamTilt || 0, arm = world.beamArm || R0 * 0.9;
+    const lx = cx - Math.cos(tilt) * arm, ly = cy - Math.sin(tilt) * arm;
+    const rx = cx + Math.cos(tilt) * arm, ry = cy + Math.sin(tilt) * arm;
+    const arcR = R0 * 0.62;
+
+    g.save();
+    // 1. Semicircular brass calibration protractor below the fulcrum
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.16 * fade})`;
+    g.lineWidth = 0.85;
+    g.beginPath(); g.arc(cx, cy, arcR, Math.PI * 0.14, Math.PI * 0.86); g.stroke();
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.09 * fade})`;
+    g.lineWidth = 0.65;
+    g.beginPath(); g.arc(cx, cy, arcR * 1.32, Math.PI * 0.18, Math.PI * 0.82); g.stroke();
+    // Degree ticks along the protractor
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.22 * fade})`;
+    g.lineWidth = 0.75;
+    g.beginPath();
+    for (let i = -10; i <= 10; i++) {
+      const a = Math.PI * 0.5 + i * 0.108;
+      const len = i === 0 ? 11 : i % 5 === 0 ? 7 : 3.5;
+      g.moveTo(cx + Math.cos(a) * (arcR - len), cy + Math.sin(a) * (arcR - len));
+      g.lineTo(cx + Math.cos(a) * (arcR + len * 0.5), cy + Math.sin(a) * (arcR + len * 0.5));
+    }
+    g.stroke();
+
+    // 2. Persistent equilibrium history notches etched along the arc for each completed turn
+    if (S.started && S.ep) {
+      const curTi = Math.max(0, turnAt(v));
+      for (let ti = 0; ti <= curTi; ti++) {
+        const tr = S.ep.turns[ti];
+        const side = tr.speaker === 'human' ? -1 : 1;
+        const a = Math.PI * 0.5 + side * (0.12 + tr.tension * 0.82) * (0.7 + (ti % 3) * 0.14);
+        const col = tr.speaker === 'human' ? hC : aC;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.18 + 0.25 * world.finale) * fade})`;
+        g.lineWidth = 0.9;
+        g.beginPath();
+        g.moveTo(cx + Math.cos(a) * (arcR - 14), cy + Math.sin(a) * (arcR - 14));
+        g.lineTo(cx + Math.cos(a) * (arcR + 10), cy + Math.sin(a) * (arcR + 10));
+        g.stroke();
+      }
+    }
+
+    // 3. Delicate plumb-needle hanging from the fulcrum pointing onto the calibration arc
+    const needleA = Math.PI * 0.5 + tilt * 1.75;
+    const nx = cx + Math.cos(needleA) * (arcR + 4), ny = cy + Math.sin(needleA) * (arcR + 4);
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${(0.32 + 0.25 * ten) * fade})`;
+    g.lineWidth = 0.85;
+    g.beginPath(); g.moveTo(cx, cy + 8); g.lineTo(nx, ny); g.stroke();
+    g.fillStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.85 * fade})`;
+    g.beginPath(); g.arc(nx, ny, 2.2, 0, Math.PI * 2); g.fill();
+
+    // 4. Main horizontal counterweight beam (gradient from warm stakes to cool range)
+    const bGr = g.createLinearGradient(lx, ly, rx, ry);
+    bGr.addColorStop(0, `rgba(${hC[0]},${hC[1]},${hC[2]},${(0.55 + 0.35 * world.eH) * fade})`);
+    bGr.addColorStop(0.5, `rgba(${shC[0]},${shC[1]},${shC[2]},${0.65 * fade})`);
+    bGr.addColorStop(1, `rgba(${aC[0]},${aC[1]},${aC[2]},${(0.55 + 0.35 * world.eA) * fade})`);
+    g.strokeStyle = bGr; g.lineWidth = 1.45;
+    g.beginPath(); g.moveTo(lx, ly); g.lineTo(rx, ry); g.stroke();
+    // Fine parallel tension wire above the beam (stretches as tension rises)
+    const apexY = cy - (18 + 18 * ten);
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${(0.14 + 0.16 * ten) * fade})`;
+    g.lineWidth = 0.7;
+    if (unc > 0.25) g.setLineDash([3, 4]);
+    g.beginPath(); g.moveTo(lx, ly); g.lineTo(cx, apexY); g.lineTo(rx, ry); g.stroke();
+    g.setLineDash([]);
+
+    // 5. Central fulcrum triangle & pivot jewel
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.65 * fade})`;
+    g.lineWidth = 1.05;
+    g.beginPath(); g.moveTo(cx, cy - 3); g.lineTo(cx - 10, cy + 15); g.lineTo(cx + 10, cy + 15); g.closePath(); g.stroke();
+    g.fillStyle = `rgba(255,250,242,${0.9 * fade})`;
+    g.beginPath(); g.arc(cx, cy, 2.4, 0, Math.PI * 2); g.fill();
+
+    // 6. Suspension filaments & opposing pans ("You have stakes. I have range.")
+    // Left (Human): deep vertical plumb filament + warm gravity pan
+    g.strokeStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${(0.32 + 0.35 * world.eH) * fade})`;
+    g.lineWidth = 0.85;
+    g.beginPath(); g.moveTo(lx, ly); g.lineTo(H.x, H.y); g.stroke();
+    g.beginPath(); g.arc(H.x, H.y, H.r * 2.1, Math.PI * 0.15, Math.PI * 0.85); g.stroke();
+    // Right (AI): crisp horizontal range span + suspended filament
+    g.strokeStyle = `rgba(${aC[0]},${aC[1]},${aC[2]},${(0.32 + 0.35 * world.eA) * fade})`;
+    g.beginPath(); g.moveTo(rx, ry); g.lineTo(A.x, A.y); g.stroke();
+    const span = A.r * (2.6 + 2.2 * world.eA);
+    g.beginPath(); g.moveTo(A.x - span, A.y + A.r * 1.45); g.lineTo(A.x + span, A.y + A.r * 1.45); g.stroke();
+
+    drawHumanBody(H, tt, fade);
+    drawAiBody(A, tt, fade);
+    g.restore();
+  }
   function drawRosette(v) {
     const tr = S.orbitTrack;
     if (!tr.length || !S.started) return;
@@ -1935,10 +2048,11 @@ const fx = (() => {
     const tt = nowMs / 1000;
     for (const s of tw) { const a = (0.25 + 0.35 * Math.sin(tt * s.f + s.p)) * world.fade; if (a > 0.02) { g.fillStyle = `rgba(240,236,228,${a})`; g.fillRect(s.x, s.y, s.s, s.s); } }
 
-    // stage centerpiece (orbit / waves / prism) rendered at full Retina sharpness
+    // stage centerpiece (orbit / waves / prism / fulcrum) rendered at full Retina sharpness
     const stageKey = (S.ep && S.ep.stage) || 'orbit';
     if (stageKey === 'waves') drawWavesStage(v, tt);
     else if (stageKey === 'prism') drawPrismStage(v, tt);
+    else if (stageKey === 'fulcrum') drawFulcrumStage(v, tt);
     else drawOrbitStage(v, tt);
 
     // expanding gravitational ripples (pivots & open questions)
@@ -2070,6 +2184,13 @@ const fx = (() => {
         // Faceted optical refraction diamond
         const d = core * 1.45;
         g.beginPath(); g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); g.fill();
+      } else if (stageKey === 'fulcrum') {
+        // Calibrated surveyor's cross-mark + crisp core
+        g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
+        const cr = core + 3.8 + pulse * 2.5;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.35 + 0.45 * pulse) * world.fade})`;
+        g.lineWidth = 0.7;
+        g.beginPath(); g.moveTo(x - cr, y); g.lineTo(x + cr, y); g.moveTo(x, y - cr); g.lineTo(x, y + cr); g.stroke();
       } else {
         g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
         if (stageKey === 'waves') {
@@ -2686,6 +2807,17 @@ function miniStageSvg(ep) {
       <line x1="51" y1="24" x2="80" y2="33" stroke="${aRgb}" stroke-width="0.9"/>
     </svg>`;
   }
+  if (stage === 'fulcrum') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <path d="M22 30 A24 24 0 0 0 66 30" fill="none" stroke="${sRgb}" stroke-width="0.7" opacity="0.55"/>
+      <line x1="16" y1="16" x2="72" y2="22" stroke="${sRgb}" stroke-width="1.1"/>
+      <polygon points="44,19 39,28 49,28" fill="none" stroke="${sRgb}" stroke-width="1"/>
+      <line x1="16" y1="16" x2="16" y2="28" stroke="${hRgb}" stroke-width="0.8"/>
+      <circle cx="16" cy="29" r="2.6" fill="${hRgb}"/>
+      <line x1="72" y1="22" x2="72" y2="31" stroke="${aRgb}" stroke-width="0.8"/>
+      <circle cx="72" cy="32" r="2.6" fill="${aRgb}"/>
+    </svg>`;
+  }
   const ts = (ep.tensions && ep.tensions.length) ? ep.tensions : [0.25, 0.35, 0.55, 0.4];
   let d1 = '', d2 = '';
   const steps = 64;
@@ -2812,6 +2944,17 @@ function exportStarChart() {
     }
     g.strokeStyle = `rgba(${sRgb},0.65)`; g.lineWidth = 2.2;
     g.beginPath(); g.moveTo(vs[0][0], vs[0][1]); g.lineTo(vs[1][0], vs[1][1]); g.lineTo(vs[2][0], vs[2][1]); g.closePath(); g.stroke();
+  } else if (stageKey === 'fulcrum') {
+    g.strokeStyle = `rgba(${sRgb},0.28)`; g.lineWidth = 1.6;
+    g.beginPath(); g.arc(cx, cy, 240, Math.PI * 0.14, Math.PI * 0.86); g.stroke();
+    g.strokeStyle = `rgba(${sRgb},0.55)`; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(cx - 330, cy - 18); g.lineTo(cx + 330, cy + 18); g.stroke();
+    g.strokeStyle = `rgba(${sRgb},0.7)`; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(cx, cy - 4); g.lineTo(cx - 24, cy + 36); g.lineTo(cx + 24, cy + 36); g.closePath(); g.stroke();
+    g.strokeStyle = `rgba(${hRgb},0.55)`; g.lineWidth = 1.6;
+    g.beginPath(); g.moveTo(cx - 330, cy - 18); g.lineTo(cx - 330, cy + 90); g.stroke();
+    g.strokeStyle = `rgba(${aRgb},0.55)`;
+    g.beginPath(); g.moveTo(cx + 330, cy + 18); g.lineTo(cx + 330, cy + 126); g.stroke();
   } else {
     g.strokeStyle = `rgba(${sRgb},0.12)`; g.lineWidth = 1;
     for (const mult of [0.52, 1.0, 1.55]) {
