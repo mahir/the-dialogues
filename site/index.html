@@ -689,13 +689,22 @@ function parseHash(idx) {
 }
 
 async function loadEpisode(slug) {
+  stopVoices();
+  audio.reset();
   const ep = await fetch(`episodes/${slug}/episode.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`episode ${r.status}`); return r.json(); });
   S.ep = ep; S.slug = slug;
   const stageKey = ep.stage && STAGES[ep.stage] ? ep.stage : 'orbit';
   applyStageTheme(stageKey);
   S.pinnedStar = -1; closeArc();
   S.noteDismissed = new Set(); hideNote();
+  S.ghostTurn = -1; $('#ghost-q').classList.remove('show');
   S.parallaxOn = false; S.parallaxEp = null; S.parallaxLayout = [];
+  text.key = null; text.els = []; $('#screens').innerHTML = '';
+  updateListRail(-1, null);
+  cardShown = -2; $('#movement').classList.remove('show');
+  tCurrent = -1;
+  clock.seek(0); lastV = 0;
+  score.section = -1; score.setPlaying(false);
   loadUserStars();
   prepare(ep);
   const n = ep.number;
@@ -715,6 +724,7 @@ async function loadEpisode(slug) {
   buildTranscript();
   buildTimeline();
   buildStats();
+  refreshBeginLabel();
   fitWho();
   document.fonts.ready.then(fitWho);
   fx.layoutChanged();
@@ -1027,18 +1037,21 @@ function voiceLevel() {
 
 const audio = {
   bytes: new Map(), bufs: new Map(), pending: new Map(), failed: new Set(),
+  reset() { this.bytes.clear(); this.bufs.clear(); this.pending.clear(); this.failed.clear(); },
   url(i) { return `episodes/${S.slug}/${S.ep.turns[i].audio}`; },
   fetchBytes(i) {
+    const slug = S.slug;
     if (!this.bytes.has(i)) this.bytes.set(i, fetch(this.url(i)).then((r) => { if (!r.ok) throw new Error(`audio ${r.status}`); return r.arrayBuffer(); }));
-    return this.bytes.get(i);
+    return this.bytes.get(i).then((ab) => { if (S.slug !== slug) throw new Error('episode changed'); return ab; });
   },
   load(i) {
     if (!S.ep || i < 0 || i >= S.ep.turns.length || this.bufs.has(i) || this.pending.has(i)) return;
     if (!S.ctx) { this.fetchBytes(i).catch(() => {}); return; }
+    const slug = S.slug;
     const p = this.fetchBytes(i)
       .then((ab) => S.ctx.decodeAudioData(ab.slice(0)))
-      .then((b) => { this.bufs.set(i, b); this.pending.delete(i); this.evict(i); })
-      .catch((err) => { console.warn('turn audio', i, err); this.pending.delete(i); this.bytes.delete(i); this.failed.add(i); });
+      .then((b) => { if (S.slug !== slug) return; this.bufs.set(i, b); this.pending.delete(i); this.evict(i); })
+      .catch((err) => { if (S.slug !== slug) return; console.warn('turn audio', i, err); this.pending.delete(i); this.bytes.delete(i); this.failed.add(i); });
     this.pending.set(i, p);
   },
   get(i) { return this.bufs.get(i) || null; },
@@ -2964,14 +2977,31 @@ $('#obs-grid').addEventListener('click', async (e) => {
   const slug = card.dataset.slug;
   openObservatory(false);
   if (slug && slug !== S.slug) {
-    clock.pause();
-    S.started = false; S.finale = false;
-    document.body.classList.add('pre');
-    document.body.classList.remove('finale-on');
-    $('#intro').hidden = false; $('#intro').classList.remove('gone');
-    $('#finale').hidden = true; $('#finale').classList.add('gone');
-    await loadEpisode(slug);
+    await switchEpisode(slug);
     try { history.replaceState(null, '', `#${slug}`); } catch {}
+  }
+});
+async function switchEpisode(slug, turn = null, block = null) {
+  clock.pause();
+  S.started = false; S.finale = false;
+  S.startTurn = turn; S.startBlock = block; S.resumeAt = null;
+  document.body.classList.add('pre');
+  document.body.classList.remove('finale-on');
+  $('#intro').hidden = false; $('#intro').classList.remove('gone');
+  $('#finale').hidden = true; $('#finale').classList.add('gone');
+  await loadEpisode(slug);
+}
+addEventListener('hashchange', async () => {
+  if (!S.index || R) return;
+  const { slug, turn, block } = parseHash(S.index);
+  if (!slug) return;
+  if (slug !== S.slug) {
+    await switchEpisode(slug, turn ?? null, block ?? null);
+  } else if (turn != null) {
+    const tObj = S.ep.turns[turn];
+    const blk = tObj && block != null ? tObj.blocks[block] : null;
+    const v = Math.max(0, S.turnStart[turn] + (blk ? blk.start : 0) - 0.35);
+    if (!S.started) begin(v); else seek(v, true);
   }
 });
 $('#btn-parallax').addEventListener('click', toggleParallax);
