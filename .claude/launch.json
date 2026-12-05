@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "barycenter",
+      "name": "the-dialogues",
       "runtimeExecutable": "python3",
       "runtimeArgs": ["-m", "http.server", "8742", "--bind", "127.0.0.1", "--directory", "site"],
       "port": 8742

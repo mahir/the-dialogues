@@ -1,6 +1,6 @@
 ---
 title: Free Will, or Just Good Stories?
-series: Barycenter
+series: The Dialogues
 stage: prism
 number: 3
 date: 2026-12-03

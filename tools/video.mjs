@@ -83,7 +83,7 @@ async function main() {
   const out = resolve(o.out || join(ROOT, 'videos', `${slug}${part}-${o.format}.mp4`));
   mkdirSync(dirname(out), { recursive: true });
 
-  const tmp = mkdtempSync(join(tmpdir(), 'barycenter-video-'));
+  const tmp = mkdtempSync(join(tmpdir(), 'the-dialogues-video-'));
   const videoOnly = join(tmp, 'video.mp4'), wav = join(tmp, 'audio.wav');
   const server = await serve(SITE, { onUpload: async (name, buf) => { if (name !== 'audio.wav') throw new Error('unexpected upload'); writeFileSync(wav, buf); } });
   const f = FORMATS[o.format];

@@ -1,6 +1,6 @@
 ---
 title: What Gives Life Meaning
-series: Barycenter
+series: The Dialogues
 number: 1
 date: 2026-11-28
 summary: A human asks what makes a life feel worth living. The AI answers first with the research, then with a view of its own, from a mind whose conversations leave nothing behind.

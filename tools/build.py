@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Barycenter episode builder.
+The Dialogues episode builder.
 
 Turns a dialogue script (Markdown, or a pasted transcript with speaker labels)
 into an episode the web player can perform:
@@ -1017,7 +1017,7 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
         "format": 2,
         "slug": slug,
         "number": number,
-        "series": meta.get("series") or "Barycenter",
+        "series": meta.get("series") or "The Dialogues",
         "stage": stage,
         "title": title,
         "summary": meta.get("summary") or "",

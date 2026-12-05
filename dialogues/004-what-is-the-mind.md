@@ -1,6 +1,6 @@
 ---
 title: What Is the Mind?
-series: Barycenter
+series: The Dialogues
 stage: fulcrum
 number: 4
 date: 2026-12-03

@@ -1,6 +1,6 @@
 ---
 title: Does an AI Feel Anything?
-series: Barycenter
+series: The Dialogues
 stage: waves
 number: 2
 date: 2026-12-03

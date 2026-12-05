@@ -1,8 +1,8 @@
-# Barycenter
+# The Dialogues
 
 Philosophical dialogues between a human and an AI, performed as sound and light.
 
-When two stars orbit each other, neither sits at the centre. Both circle an empty point between them, the **barycenter**. Each dialogue is staged that way: two bodies of light orbit a shared centre while their voices carry the conversation, and the ideas they name gather into a constellation above them.
+When two voices examine an idea together, neither sits at the centre. Each dialogue is staged as a living physics—orbiting bodies, interfering waves, refracted light, or a tilting balance—while their voices carry the conversation and the ideas they name gather into a constellation above them.
 
 ## What you see and hear
 

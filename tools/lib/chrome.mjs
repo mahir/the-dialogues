@@ -20,7 +20,7 @@ export function findChrome() {
 }
 
 export async function launch({ width, height, extraArgs = [] } = {}) {
-  const profile = mkdtempSync(join(tmpdir(), 'barycenter-chrome-'));
+  const profile = mkdtempSync(join(tmpdir(), 'the-dialogues-chrome-'));
   const args = [
     '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio',
