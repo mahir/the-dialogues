@@ -6,7 +6,7 @@
    "series": "The Dialogues",
    "stage": "fulcrum",
    "title": "What Is the Mind?",
-   "summary": "Mahir presses Fable 5.2 on what a mind is, whether AI will surpass humanity, and whether a weaker mind can ever truly control a stronger one—pushing past two diplomatic answers to reach the real takeaway.",
+   "summary": "A human presses Fable 5.2 on what a mind is, whether AI will surpass humanity, and whether a weaker mind can ever truly control a stronger one—pushing past two diplomatic answers to reach the real takeaway.",
    "date": "2026-12-03",
    "audioDuration": 779.8,
    "turns": 32,
@@ -48,7 +48,7 @@
     0.18
    ],
    "speakers": {
-    "human": "Mahir",
+    "human": "Human",
     "ai": "Fable 5.2"
    },
    "pairWith": "what-gives-life-meaning"
@@ -78,7 +78,7 @@
    ],
    "speakers": {
     "human": "Human",
-    "ai": "Fable 5.2 High"
+    "ai": "Gemini 4 Neon"
    },
    "pairWith": "is-consciousness-just-computation"
   },
@@ -107,7 +107,7 @@
    ],
    "speakers": {
     "human": "Human",
-    "ai": "Fable 5.2 High"
+    "ai": "Gemini 4 Neon"
    },
    "pairWith": "what-gives-life-meaning"
   },

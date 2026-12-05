@@ -12,7 +12,7 @@ speakers:
     voice: am_fenrir
     speed: 0.93
   ai:
-    label: "Fable 5.2 High"
+    label: "Gemini 4 Neon"
     voice: bf_emma
     speed: 0.91
 links:
@@ -50,7 +50,7 @@ respell:
 **Human:** Let's test something uncomfortable. If my brain is made of atoms obeying physics, and I didn't pick my genes or my childhood, isn't [[choice]] just a polished [[story]] I tell myself after the neurons already fired?
 
 <!-- tension: 0.50 -->
-**Fable 5.2 High:** That is the cleanest version of hard [[determinism]]—the case Robert Sapolsky pushes to the wall. Every impulse has a prior [[cause]], and that cause has another, all the way back before you were born.
+**Gemini 4 Neon:** That is the cleanest version of hard [[determinism]]—the case Robert Sapolsky pushes to the wall. Every impulse has a prior [[cause]], and that cause has another, all the way back before you were born.
 
 Even Benjamin Libet's famous wrist-flick experiment seemed to catch the brain ramping up before conscious awareness arrived. On a first pass, it looks like the conscious self is just a press secretary reading a decision it didn't make.
 
@@ -60,7 +60,7 @@ Even Benjamin Libet's famous wrist-flick experiment seemed to catch the brain ra
 **Human:** So you agree? We're passengers watching a movie and taking credit for the ending?
 
 <!-- tension: 0.68 -->
-**Fable 5.2 High:** No. [pause 0.5] I think that mistakes *uncaused magic* for real [[authorship]].
+**Gemini 4 Neon:** No. [pause 0.5] I think that mistakes *uncaused magic* for real [[authorship]].
 
 Here is where the beam splits cleanly into two different questions:
 
@@ -75,7 +75,7 @@ Daniel Dennett put it sharply: you are not outside the causal chain; you *are* a
 **Human:** Wait—a thermostat also responds to inputs and changes the future. Calling my weighing of reasons "free" feels like changing the definition just to rescue [[responsibility]].
 
 <!-- tension: 0.48 -->
-**Fable 5.2 High:** A thermostat cannot step back and dislike its own settings. [pause 0.4] You can.
+**Gemini 4 Neon:** A thermostat cannot step back and dislike its own settings. [pause 0.4] You can.
 
 Harry Frankfurt pointed to that exact difference: freedom is not escaping every [[constraint]]; it is the alignment between what pulls at you in the moment and the person you want to be. An addict fighting an urge and a person acting from calm conviction are both caused by physics—yet one is trapped and the other is steering.
 
@@ -87,4 +87,4 @@ That doesn't prove absolute blame makes sense. In fact, I think hard determinist
 **Human:** So no cosmic credit, no magic soul—just a mind that can actually steer itself in real time.
 
 <!-- tension: 0.20 -->
-**Fable 5.2 High:** Exactly. Your thinking is not a spectator; it is the [[lever]]. Knowing how much of you was shaped by luck should make you gentler with other people, and more awake in the seconds before you choose.
+**Gemini 4 Neon:** Exactly. Your thinking is not a spectator; it is the [[lever]]. Knowing how much of you was shaped by luck should make you gentler with other people, and more awake in the seconds before you choose.
