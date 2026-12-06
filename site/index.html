@@ -735,7 +735,7 @@ const S = {
   index: null, ep: null, slug: null, segs: [], T: 0, turnStart: [], screens: [], events: [],
   ignite: [], mentionT: [], layout: [], cColor: [], cShared: [], cOrigin: [], cDepth: [], wordsH: [], wordsA: [],
   orbitTrack: [], orbitStep: 0.35, blockMeta: [], noteEvents: [], activeNote: -1, noteDismissed: new Set(), noteUntil: 0, noteHover: false, ghostTurn: -1,
-  pinnedStar: -1, userStars: [], parallaxOn: false, parallaxEp: null, parallaxLayout: [],
+  pinnedStar: -1, userStars: [], parallaxOn: false, parallaxEp: null, parallaxLayout: [], stageOverride: null,
   ctx: null, started: false, finale: false, finaleAt: 0, startTurn: null, startBlock: null, resumeAt: null,
   muted: store.get('bary.muted') === '1', scoreOn: store.get('bary.score') !== '0',
 };
@@ -781,7 +781,7 @@ async function loadEpisode(slug) {
   audio.reset();
   const ep = await fetch(`episodes/${slug}/episode.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`episode ${r.status}`); return r.json(); });
   S.ep = ep; S.slug = slug;
-  const stageKey = ep.stage && STAGES[ep.stage] ? ep.stage : 'orbit';
+  const stageKey = S.stageOverride || (ep.stage && STAGES[ep.stage] ? ep.stage : 'orbit');
   applyStageTheme(stageKey);
   S.pinnedStar = -1; closeArc();
   S.noteDismissed = new Set(); hideNote();
@@ -1455,7 +1455,7 @@ const world = {
       this.theta += dt * (Math.PI * 2) / period;
       this.mass = 0.5;
     }
-    const stageKey = (ep && ep.stage) || 'orbit';
+    const stageKey = activeStageKey();
     let ph, pa;
     if (stageKey === 'waves') {
       const sep = R0 * lerp(0.55, 0.96, this.tension);
@@ -1479,6 +1479,17 @@ const world = {
       pa = { x: ax, y: ay, z: -0.2 };
       this.beamTilt = tilt;
       this.beamArm = arm;
+    } else if (stageKey === 'score' || stageKey === 'arch') {
+      const f = S.T > 0 ? clamp(v / S.T, 0, 1) : 0.5;
+      const sx = lerp(this.sky.l + 40, this.sky.r - 40, S.started ? f : 0.5);
+      const syH = stageKey === 'score' ? this.cy - (this.sky.b - this.sky.t) * 0.22 : this.cy - 34;
+      const syA = stageKey === 'score' ? this.cy + (this.sky.b - this.sky.t) * 0.22 : this.cy + 34;
+      ph = { x: sx, y: syH, z: 0.2 };
+      pa = { x: sx, y: syA, z: -0.2 };
+    } else if (stageKey === 'topo') {
+      const sep = R0 * 0.65;
+      ph = { x: this.cx + Math.cos(this.theta) * sep, y: this.cy + Math.sin(this.theta) * sep * 0.45, z: 0.2 };
+      pa = { x: this.cx - Math.cos(this.theta) * sep, y: this.cy - Math.sin(this.theta) * sep * 0.45, z: -0.2 };
     } else {
       ph = this.projectPoint(this.theta, rad, this.mass, 'human', R0, this.squash, view.tx);
       pa = this.projectPoint(this.theta, rad, this.mass, 'ai', R0, this.squash, view.tx);
@@ -1530,8 +1541,34 @@ const STAGES = {
     ai: [150, 200, 216], aiHot: [228, 246, 252],
     shared: [223, 208, 168],
   },
+  score: {
+    name: 'Graphic Score',
+    void: '#07080b', bg0: [0.013, 0.015, 0.021], bg1: [0.021, 0.023, 0.032],
+    human: [236, 174, 104], humanHot: [255, 236, 198],
+    ai: [122, 204, 194], aiHot: [216, 250, 244],
+    shared: [160, 186, 242],
+  },
+  topo: {
+    name: 'Topographic Relief',
+    void: '#060908', bg0: [0.010, 0.017, 0.015], bg1: [0.017, 0.026, 0.022],
+    human: [228, 148, 108], humanHot: [255, 224, 198],
+    ai: [148, 198, 214], aiHot: [226, 246, 252],
+    shared: [226, 208, 156],
+  },
+  arch: {
+    name: 'Architecture',
+    void: '#08080a', bg0: [0.016, 0.016, 0.020], bg1: [0.024, 0.024, 0.030],
+    human: [238, 166, 98], humanHot: [255, 234, 196],
+    ai: [134, 174, 232], aiHot: [224, 238, 255],
+    shared: [232, 222, 196],
+  },
 };
-function currentStage() { return STAGES[(S.ep && S.ep.stage) || 'orbit'] || STAGES.orbit; }
+const STAGE_ORDER = ['orbit', 'waves', 'prism', 'fulcrum', 'score', 'topo', 'arch'];
+function activeStageKey() {
+  const k = S.stageOverride || (S.ep && S.ep.stage) || 'orbit';
+  return STAGES[k] ? k : 'orbit';
+}
+function currentStage() { return STAGES[activeStageKey()] || STAGES.orbit; }
 function applyStageTheme(stageKey) {
   const st = STAGES[stageKey] || STAGES.orbit;
   const r = document.documentElement.style;
@@ -2094,6 +2131,343 @@ const fx = (() => {
     drawAiBody(A, tt, fade);
     g.restore();
   }
+
+  // Shared horizontal layout helper for `score` and `arch` time-axis stages
+  function linearLayout() {
+    const sky = world.sky;
+    const padX = Math.max(24, Math.min(72, (sky.r - sky.l) * 0.07));
+    const x0 = sky.l + padX, x1 = sky.r - padX;
+    const h = Math.max(120, sky.b - sky.t);
+    return { x0, x1, w: Math.max(60, x1 - x0), top: sky.t + 12, bot: sky.b - 12, cy: (sky.t + sky.b) * 0.5, h };
+  }
+  function turnX(ti, L) {
+    if (!S.ep || !S.ep.turns.length) return L.x0;
+    const n = S.ep.turns.length;
+    if (n === 1) return (L.x0 + L.x1) * 0.5;
+    // Blend evenly-spaced turn index with true timeline position so dense exchanges never collide
+    const fIdx = ti / (n - 1);
+    const fTime = S.T > 0 ? clamp((S.turnStart[ti] + S.ep.turns[ti].duration * 0.35) / S.T, 0, 1) : fIdx;
+    return L.x0 + lerp(fIdx, fTime, 0.35) * L.w;
+  }
+
+  // Stage 5: Polyphonic Graphic Score / Loom (`score`)
+  function drawScoreStage(v, tt) {
+    if (!S.ep) return;
+    const ep = S.ep, L = linearLayout(), fade = world.fade;
+    const st = currentStage(), hC = st.human, aC = st.ai, shC = st.shared;
+    const yH = L.cy - L.h * 0.22, yMid = L.cy, yA = L.cy + L.h * 0.22;
+    const curTi = S.started ? Math.max(0, turnAt(v)) : -1;
+    const activeTurn = curTi >= 0 ? ep.turns[curTi] : null;
+    const progX = S.started && S.T > 0 ? L.x0 + clamp(v / S.T, 0, 1) * L.w : -1;
+
+    g.save();
+    // 1. Two parallel 3-line musical staves + dashed horizon
+    g.strokeStyle = `rgba(236,230,218,${0.10 * fade})`; g.lineWidth = 0.7;
+    for (const dy of [-14, 0, 14]) {
+      g.beginPath(); g.moveTo(L.x0 - 12, yH + dy); g.lineTo(L.x1 + 12, yH + dy); g.stroke();
+      g.beginPath(); g.moveTo(L.x0 - 12, yA + dy); g.lineTo(L.x1 + 12, yA + dy); g.stroke();
+    }
+    g.setLineDash([2, 5]);
+    g.strokeStyle = `rgba(236,230,218,${0.16 * fade})`;
+    g.beginPath(); g.moveTo(L.x0 - 12, yMid); g.lineTo(L.x1 + 12, yMid); g.stroke();
+    g.setLineDash([]);
+
+    // Staff speaker labels on left margin
+    g.font = '9.5px "Fragment Mono", monospace'; g.textBaseline = 'middle'; g.textAlign = 'left';
+    g.fillStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${0.62 * fade})`;
+    g.fillText(ep.speakers.human.label.toUpperCase(), L.x0 - 10, yH - 25);
+    g.fillStyle = `rgba(${aC[0]},${aC[1]},${aC[2]},${0.62 * fade})`;
+    g.fillText(ep.speakers.ai.label.toUpperCase(), L.x0 - 10, yA + 26);
+
+    // 2. Movement barlines & Roman numerals
+    g.textAlign = 'center';
+    ep.sections.forEach((sec) => {
+      const sx = turnX(sec.first, L);
+      g.strokeStyle = `rgba(236,230,218,${0.11 * fade})`; g.lineWidth = 0.75;
+      g.beginPath(); g.moveTo(sx, L.top + 14); g.lineTo(sx, L.bot - 14); g.stroke();
+      g.fillStyle = `rgba(236,230,218,${0.44 * fade})`;
+      g.fillText(sec.numeral, sx, L.top + 4);
+    });
+
+    // 3. Woven concept ligature arcs tying recurring ideas across turns
+    const focusC = S.pinnedStar >= 0 ? S.pinnedStar : hover;
+    ep.concepts.forEach((c, ci) => {
+      const mTimes = S.mentionT[ci];
+      if (!mTimes || mTimes.length < 2) return;
+      // Distinct turn indices where this concept appears
+      const tIdxs = [];
+      c.mentions.forEach(([ti]) => { if (!tIdxs.length || tIdxs[tIdxs.length - 1] !== ti) tIdxs.push(ti); });
+      if (tIdxs.length < 2) return;
+      const isFocus = focusC === ci;
+      const col = S.cShared[ci] ? shC : colOf(S.cColor[ci]);
+      for (let m = 0; m < tIdxs.length - 1; m++) {
+        const a = tIdxs[m], b = tIdxs[m + 1];
+        const unlocked = !S.started || S.finale || S.turnStart[b] <= v + 0.5;
+        if (!unlocked && !isFocus) continue;
+        const x1 = turnX(a, L), x2 = turnX(b, L);
+        const y1 = ep.turns[a].speaker === 'human' ? yH : yA;
+        const y2 = ep.turns[b].speaker === 'human' ? yH : yA;
+        const mx = (x1 + x2) * 0.5;
+        const lift = ((ci + m) % 2 === 0 ? -1 : 1) * clamp(20 + Math.abs(x2 - x1) * 0.16, 18, L.h * 0.36);
+        const al = (isFocus ? 0.78 : (S.started ? 0.19 : 0.14)) * (focusC >= 0 && !isFocus ? 0.22 : 1) * fade;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+        g.lineWidth = isFocus ? 1.5 : 0.85;
+        g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(mx, yMid + lift, x2, y2); g.stroke();
+      }
+    });
+
+    // 4. Flowing live harmonic wave ribbon along the AI staff
+    g.strokeStyle = `rgba(${aC[0]},${aC[1]},${aC[2]},${(0.32 + 0.35 * world.eA) * fade})`;
+    g.lineWidth = 1.3;
+    g.beginPath();
+    const nT = ep.turns.length;
+    for (let px = L.x0; px <= L.x1; px += 4) {
+      const f = clamp((px - L.x0) / L.w, 0, 1);
+      const ti = Math.min(nT - 1, Math.floor(f * nT));
+      const ten = ep.turns[ti].tension;
+      const amp = (4 + ten * 16) * (0.7 + 0.5 * world.eA);
+      const y = yA + Math.sin(px * 0.04 - tt * (1.2 + world.eA * 2.2)) * amp;
+      if (px === L.x0) g.moveTo(px, y); else g.lineTo(px, y);
+    }
+    g.stroke();
+
+    // 5. Turn beats, uncertainty rings, and diagonal pushback fracture seams
+    ep.turns.forEach((tr, ti) => {
+      const x = turnX(ti, L), y = tr.speaker === 'human' ? yH : yA;
+      const col = tr.speaker === 'human' ? hC : aC;
+      const reached = !S.started || S.finale || S.turnStart[ti] <= v + 0.2;
+      const isCur = ti === curTi;
+      const isPush = tr.tension >= 0.7 || tr.blocks.some((b) => b.beats && b.beats.includes('pivot'));
+      const isUnc = tr.blocks.some((b) => b.beats && b.beats.includes('uncertain'));
+      const al = (isCur ? 1 : reached ? 0.78 : 0.24) * fade;
+
+      // Diagonal fracture seam for sharp pushbacks
+      if (isPush && tr.speaker === 'human') {
+        g.strokeStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${(isCur ? 0.85 : reached ? 0.34 : 0.14) * fade})`;
+        g.lineWidth = isCur ? 1.35 : 0.9;
+        g.beginPath(); g.moveTo(x - 6, L.top + 18); g.lineTo(x + 6, L.bot - 18); g.stroke();
+      }
+
+      // Vertical tension resonance stem
+      const stem = (10 + tr.tension * 26) * (isCur ? 1.25 + 0.35 * (tr.speaker === 'human' ? world.eH : world.eA) : 1);
+      g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+      g.lineWidth = isCur ? 2.6 : 1.5;
+      g.beginPath(); g.moveTo(x, y - stem * 0.5); g.lineTo(x, y + stem * 0.5); g.stroke();
+
+      // Note head: diamond for pushback, dashed hollow circle for uncertainty, solid disc otherwise
+      if (isPush) {
+        const d = isCur ? 6.5 : 4.2;
+        g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+        g.beginPath(); g.moveTo(x, y - d); g.lineTo(x + d, y); g.lineTo(x, y + d); g.lineTo(x - d, y); g.closePath(); g.fill();
+      } else if (isUnc) {
+        g.save(); g.setLineDash([2, 2]);
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`; g.lineWidth = 1.4;
+        g.beginPath(); g.arc(x, y, isCur ? 6.5 : 4.5, 0, Math.PI * 2); g.stroke();
+        g.restore();
+      } else {
+        g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+        g.beginPath(); g.arc(x, y, isCur ? 5 : 3, 0, Math.PI * 2); g.fill();
+      }
+
+      if (isCur) {
+        g.fillStyle = `rgba(236,230,218,${0.92 * fade})`;
+        g.font = '10px "Fragment Mono", monospace'; g.textAlign = 'center';
+        g.fillText(`${tr.n}`, x, y + (tr.speaker === 'human' ? -stem * 0.5 - 10 : stem * 0.5 + 12));
+      }
+    });
+
+    // 6. Live glowing playhead needle
+    if (progX >= L.x0 && S.started) {
+      g.strokeStyle = `rgba(236,230,218,${0.65 * fade})`; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(progX, L.top + 12); g.lineTo(progX, L.bot - 12); g.stroke();
+    }
+
+    // 7. Active / recent concept callout pill along bottom of score
+    if (S.started) {
+      const litIds = ep.concepts.map((c, ci) => ({ ci, t: S.mentionT[ci][bsearch(S.mentionT[ci], v, (q) => q)] }))
+        .filter((o) => o.t != null && o.t <= v).sort((a, b) => b.t - a.t).slice(0, 4);
+      g.font = '9.5px "Fragment Mono", monospace'; g.textAlign = 'center';
+      litIds.forEach((o, k) => {
+        const c = ep.concepts[o.ci], col = S.cShared[o.ci] ? shC : colOf(S.cColor[o.ci]);
+        const cx = lerp(L.x0 + 60, L.x1 - 60, (k + 0.5) / Math.max(1, litIds.length));
+        const age = Math.exp(-(v - o.t) * 0.25);
+        g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(0.38 + 0.55 * age) * fade})`;
+        g.fillText(c.label.toUpperCase(), cx, L.bot - 2);
+      });
+    }
+    g.restore();
+  }
+
+  // Stage 6: Topographic Relief Map (`topo`) — Swiss alpine elevation contours around concept peaks
+  function drawTopoStage(v, tt) {
+    if (!S.ep) return;
+    const sky = world.sky, fade = world.fade, st = currentStage();
+    const hC = st.human, aC = st.ai, shC = st.shared;
+    g.save();
+    // 1. Cartographic lat/lon grid hairlines
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.075 * fade})`; g.lineWidth = 0.65;
+    const cols = 6, rows = 4;
+    for (let i = 1; i < cols; i++) {
+      const x = lerp(sky.l, sky.r, i / cols);
+      g.beginPath(); g.moveTo(x, sky.t); g.lineTo(x, sky.b); g.stroke();
+    }
+    for (let j = 1; j < rows; j++) {
+      const y = lerp(sky.t, sky.b, j / rows);
+      g.beginPath(); g.moveTo(sky.l, y); g.lineTo(sky.r, y); g.stroke();
+    }
+
+    // 2. Concentric organic elevation contour rings around every lit concept summit
+    const lit = (ci) => (!S.started && ci < 5) || v >= S.ignite[ci];
+    const recent = (ci) => {
+      const ts = S.mentionT[ci]; const k = bsearch(ts, v, (x) => x);
+      if (k < 0) return 0;
+      return Math.exp(-Math.max(0, v - ts[k]) * 0.6);
+    };
+    const focusStar = S.pinnedStar >= 0 ? S.pinnedStar : hover;
+    const trail = [];
+    S.ep.concepts.forEach((c, ci) => {
+      if (!lit(ci)) return;
+      const [px, py] = starXY(ci);
+      if (S.started && v >= S.ignite[ci]) trail.push({ ci, x: px, y: py, t: S.ignite[ci] });
+      const shared = S.cShared[ci];
+      const col = colOf(shared ? 'shared' : S.cColor[ci]);
+      const n = S.started ? Math.max(1, bsearch(S.mentionT[ci], v, (q) => q) + 1) : Math.min(3, c.count);
+      const pulse = Math.max(recent(ci), focusStar === ci ? 1 : 0);
+      const rings = Math.min(7, 2 + n + (shared ? 1 : 0));
+      const dim = focusStar >= 0 && focusStar !== ci ? 0.35 : 1;
+      for (let r = 1; r <= rings; r++) {
+        const rad = r * 11.5 + pulse * 2.5;
+        const al = clamp((0.34 - r * 0.036 + 0.32 * pulse + 0.08 * world.finale), 0.05, 0.82) * dim * fade;
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+        g.lineWidth = r === 1 ? 1.15 : 0.72;
+        g.beginPath();
+        const segs = 36;
+        for (let a = 0; a <= segs; a++) {
+          const th = (a / segs) * Math.PI * 2;
+          const wob = 1 + 0.13 * Math.sin(th * 3 + ci * 1.9) + 0.06 * Math.cos(th * 5 - ci * 1.1);
+          const x = px + Math.cos(th) * rad * wob * 1.25;
+          const y = py + Math.sin(th) * rad * wob * 0.82;
+          if (a === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath(); g.stroke();
+      }
+    });
+
+    // 3. Surveyor's trek path linking summits in discovery order
+    if (trail.length > 1) {
+      trail.sort((a, b) => a.t - b.t);
+      g.strokeStyle = `rgba(236,230,218,${(0.22 + 0.15 * world.finale) * fade})`;
+      g.lineWidth = 0.9;
+      g.beginPath();
+      trail.forEach((pt, i) => { if (i === 0) g.moveTo(pt.x, pt.y); else g.lineTo(pt.x, pt.y); });
+      g.stroke();
+    }
+
+    // Subtle moving surveyor beacons for active speaker
+    if (world.eH > 0.04) drawHumanBody(world.Hb, tt, fade * 0.55);
+    if (world.eA > 0.04) drawAiBody(world.Ab, tt, fade * 0.55);
+    g.restore();
+  }
+
+  // Stage 7: Typographic Architecture / Seismic Monument (`arch`)
+  function drawArchStage(v, tt) {
+    if (!S.ep) return;
+    const ep = S.ep, L = linearLayout(), fade = world.fade;
+    const st = currentStage(), hC = st.human, aC = st.ai, shC = st.shared;
+    const n = ep.turns.length;
+    const gap = Math.max(3, Math.min(8, L.w / Math.max(12, n * 3.5)));
+    const colW = Math.max(5, (L.w - gap * (n - 1)) / Math.max(1, n));
+    const datumY = L.cy + L.h * 0.02;
+    const maxUp = L.h * 0.40, maxDn = L.h * 0.42;
+    const maxDur = Math.max(10, ...ep.turns.map((t) => t.duration));
+    const curTi = S.started ? Math.max(0, turnAt(v)) : -1;
+
+    g.save();
+    // 1. Datum baseline & architectural elevation marks
+    g.strokeStyle = `rgba(${shC[0]},${shC[1]},${shC[2]},${0.32 * fade})`; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(L.x0 - 12, datumY); g.lineTo(L.x1 + 12, datumY); g.stroke();
+    g.font = '9px "Fragment Mono", monospace'; g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${0.55 * fade})`;
+    g.fillText(`↑ ${ep.speakers.human.label.toUpperCase()}`, L.x0, L.top + 4);
+    g.fillStyle = `rgba(${aC[0]},${aC[1]},${aC[2]},${0.55 * fade})`;
+    g.fillText(`↓ ${ep.speakers.ai.label.toUpperCase()}`, L.x0, L.bot - 4);
+
+    // Movement section hairline dividers
+    ep.sections.forEach((sec) => {
+      const sx = L.x0 + sec.first * (colW + gap) - gap * 0.5;
+      g.strokeStyle = `rgba(236,230,218,${0.12 * fade})`; g.lineWidth = 0.7;
+      g.beginPath(); g.moveTo(sx, L.top + 14); g.lineTo(sx, L.bot - 14); g.stroke();
+      g.fillStyle = `rgba(236,230,218,${0.44 * fade})`; g.textAlign = 'left';
+      g.fillText(sec.numeral, sx + 4, L.top + 18);
+    });
+
+    // 2. Columns: Human rises UPWARD (questions & pushbacks); AI builds DOWNWARD (depth & answers)
+    ep.turns.forEach((tr, ti) => {
+      const x = L.x0 + ti * (colW + gap);
+      const isHuman = tr.speaker === 'human';
+      const col = isHuman ? hC : aC;
+      const isCur = ti === curTi;
+      const reached = !S.started || S.finale || S.turnStart[ti] <= v + 0.1;
+      const isPush = tr.tension >= 0.7 || tr.blocks.some((b) => b.beats && b.beats.includes('pivot'));
+      const isUnc = tr.blocks.some((b) => b.beats && b.beats.includes('uncertain'));
+      const durNorm = Math.sqrt(clamp(tr.duration / maxDur, 0.05, 1));
+      const baseH = isHuman
+        ? lerp(22, maxUp * 0.92, clamp(0.25 + tr.tension * 0.65 + durNorm * 0.25, 0, 1))
+        : lerp(28, maxDn * 0.94, clamp(0.2 + durNorm * 0.75 + tr.tension * 0.15, 0, 1));
+      const liveBoost = isCur ? 1 + 0.12 * (isHuman ? world.eH : world.eA) : 1;
+      const h = baseH * liveBoost;
+      const y = isHuman ? datumY - h : datumY;
+
+      if (reached) {
+        g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${(isCur ? 0.88 : 0.42 + 0.16 * world.finale) * fade})`;
+        g.fillRect(x, y, colW, h);
+      } else {
+        g.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.22 * fade})`;
+        g.lineWidth = 0.75;
+        g.strokeRect(x + 0.5, y + 0.5, Math.max(1, colW - 1), Math.max(1, h - 1));
+      }
+
+      // Architectural hatching inside uncertain monoliths
+      if (isUnc && reached) {
+        g.strokeStyle = `rgba(236,230,218,${0.32 * fade})`; g.lineWidth = 0.6;
+        g.beginPath();
+        for (let hy = y + 5; hy < y + h - 3; hy += 5) { g.moveTo(x + 1, hy); g.lineTo(x + colW - 1, hy); }
+        g.stroke();
+      }
+
+      // Tension spire crowning pushback columns
+      if (isPush && isHuman) {
+        const mx = x + colW * 0.5;
+        g.strokeStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${(isCur ? 0.95 : reached ? 0.55 : 0.2) * fade})`;
+        g.lineWidth = 1.1;
+        g.beginPath(); g.moveTo(mx, y); g.lineTo(mx, L.top + 18); g.stroke();
+        g.fillStyle = `rgba(${hC[0]},${hC[1]},${hC[2]},${(isCur ? 1 : 0.7) * fade})`;
+        g.beginPath(); g.arc(mx, L.top + 18, isCur ? 3.2 : 2, 0, Math.PI * 2); g.fill();
+      }
+
+      // Active column drafting frame + turn numeral
+      if (isCur) {
+        g.strokeStyle = `rgba(236,230,218,${0.92 * fade})`; g.lineWidth = 1.2;
+        g.strokeRect(x - 1, y - 1, colW + 2, h + 2);
+        g.fillStyle = `rgba(236,230,218,${0.9 * fade})`; g.textAlign = 'center';
+        g.fillText(`${tr.n}`, x + colW * 0.5, isHuman ? y - 9 : y + h + 10);
+      }
+    });
+
+    // 3. Orthogonal drafting callouts for active concepts
+    if (S.started) {
+      const litIds = ep.concepts.map((c, ci) => ({ ci, t: S.mentionT[ci][bsearch(S.mentionT[ci], v, (q) => q)] }))
+        .filter((o) => o.t != null && o.t <= v).sort((a, b) => b.t - a.t).slice(0, 3);
+      g.font = '9.5px "Fragment Mono", monospace'; g.textAlign = 'center';
+      litIds.forEach((o, k) => {
+        const c = ep.concepts[o.ci], col = S.cShared[o.ci] ? shC : colOf(S.cColor[o.ci]);
+        const cx = lerp(L.x0 + 70, L.x1 - 70, (k + 0.5) / Math.max(1, litIds.length));
+        g.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.82 * fade})`;
+        g.fillText(c.label.toUpperCase(), cx, L.bot - 4);
+      });
+    }
+    g.restore();
+  }
   function drawRosette(v) {
     const tr = S.orbitTrack;
     if (!tr.length || !S.started) return;
@@ -2149,12 +2523,21 @@ const fx = (() => {
     const tt = nowMs / 1000;
     for (const s of tw) { const a = (0.25 + 0.35 * Math.sin(tt * s.f + s.p)) * world.fade; if (a > 0.02) { g.fillStyle = `rgba(240,236,228,${a})`; g.fillRect(s.x, s.y, s.s, s.s); } }
 
-    // stage centerpiece (orbit / waves / prism / fulcrum) rendered at full Retina sharpness
-    const stageKey = (S.ep && S.ep.stage) || 'orbit';
+    // stage centerpiece (orbit / waves / prism / fulcrum / score / topo / arch) rendered at full Retina sharpness
+    const stageKey = activeStageKey();
     if (stageKey === 'waves') drawWavesStage(v, tt);
     else if (stageKey === 'prism') drawPrismStage(v, tt);
     else if (stageKey === 'fulcrum') drawFulcrumStage(v, tt);
+    else if (stageKey === 'score') drawScoreStage(v, tt);
+    else if (stageKey === 'topo') drawTopoStage(v, tt);
+    else if (stageKey === 'arch') drawArchStage(v, tt);
     else drawOrbitStage(v, tt);
+
+    // Linear time-axis stages (`score`, `arch`) own the full stage cleanly without radial star clutter
+    if (stageKey === 'score' || stageKey === 'arch') {
+      g.globalCompositeOperation = 'source-over';
+      return;
+    }
 
     // expanding gravitational ripples (pivots & open questions)
     for (let i = waves.length - 1; i >= 0; i--) {
@@ -2173,9 +2556,11 @@ const fx = (() => {
       g.restore();
     }
 
-    // particles drift from whoever speaks toward the empty centre
-    emit(world.Hb, world.eH, colOf('human'), dt);
-    emit(world.Ab, world.eA, colOf('ai'), dt);
+    // particles drift from whoever speaks toward the empty centre (subtle on topo)
+    if (stageKey !== 'topo') {
+      emit(world.Hb, world.eH, colOf('human'), dt);
+      emit(world.Ab, world.eA, colOf('ai'), dt);
+    }
     const cx = world.cx, cy = world.cy;
     for (let i = parts.length - 1; i >= 0; i--) {
       const p = parts[i];
@@ -2197,7 +2582,7 @@ const fx = (() => {
     const fin = world.finale;
     // Open question arc around the barycenter while the AI is answering a human prompt
     const sgNow = segAt(v);
-    if (S.started && !S.finale && sgNow.type === 'turn' && S.ep.turns[sgNow.turn].speaker === 'ai' && sgNow.turn > 0 && S.ep.turns[sgNow.turn - 1].speaker === 'human') {
+    if (stageKey !== 'topo' && S.started && !S.finale && sgNow.type === 'turn' && S.ep.turns[sgNow.turn].speaker === 'ai' && sgNow.turn > 0 && S.ep.turns[sgNow.turn - 1].speaker === 'human') {
       const prog = clamp((v - sgNow.start) / Math.max(1, sgNow.end - sgNow.start), 0, 1);
       const qRad = world.orbitR * 0.24;
       g.save();
@@ -2395,11 +2780,33 @@ const fx = (() => {
   function easeInOut(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
   function hit(x, y, v) {
     if (!S.ep) return -1;
+    const sk = activeStageKey();
+    if (sk === 'score' || sk === 'arch') return -1;
     let best = -1, bd = 18;
     S.ep.concepts.forEach((c, ci) => { if (v < S.ignite[ci]) return; const [sx, sy] = starXY(ci); const d = Math.hypot(sx - x, sy - y); if (d < bd) { bd = d; best = ci; } });
     return best;
   }
-  return { resize, draw, spark, wave, starXY, hit, setHover(i) { hover = i; }, layoutChanged() { labelCache.clear(); }, clear() { sparks.length = 0; waves.length = 0; } };
+  function hitTurn(x, y) {
+    if (!S.ep) return -1;
+    const sk = activeStageKey();
+    if (sk !== 'score' && sk !== 'arch') return -1;
+    const L = linearLayout();
+    if (y < L.top || y > L.bot || x < L.x0 - 14 || x > L.x1 + 14) return -1;
+    const n = S.ep.turns.length;
+    if (sk === 'arch') {
+      const gap = Math.max(3, Math.min(8, L.w / Math.max(12, n * 3.5)));
+      const colW = Math.max(5, (L.w - gap * (n - 1)) / Math.max(1, n));
+      const ti = Math.floor((x - L.x0) / (colW + gap));
+      return ti >= 0 && ti < n ? ti : -1;
+    }
+    let best = -1, bd = 20;
+    for (let ti = 0; ti < n; ti++) {
+      const d = Math.abs(turnX(ti, L) - x);
+      if (d < bd) { bd = d; best = ti; }
+    }
+    return best;
+  }
+  return { resize, draw, spark, wave, starXY, hit, hitTurn, setHover(i) { hover = i; }, layoutChanged() { labelCache.clear(); }, clear() { sparks.length = 0; waves.length = 0; } };
 })();
 
 // ------------------------------------------------------------------ the spoken text
@@ -2819,6 +3226,18 @@ addEventListener('pointermove', (e) => {
     return;
   }
   const onStage = t === document.body || t.id === 'fx' || t.id === 'gl' || t.closest?.('.speech, .movement');
+  if (onStage && (activeStageKey() === 'score' || activeStageKey() === 'arch')) {
+    const hti = fx.hitTurn(e.clientX, e.clientY);
+    if (hti >= 0) {
+      const turn = S.ep.turns[hti], first = turn.blocks.find((b) => b.words.length);
+      const words = first ? first.words.slice(0, 12).map((w) => w[0]).join(' ') : '';
+      tip.innerHTML = `<div class="k"><b>${hti + 1}</b> · ${esc(S.ep.speakers[turn.speaker].label)} · ${esc(S.ep.sections[turn.section].numeral)}</div><div class="q">${esc(words)}${first && first.words.length > 12 ? '…' : ''}</div>`;
+      placeTip(e.clientX, e.clientY - 14, true);
+      document.body.style.cursor = 'pointer';
+      return;
+    }
+    tip.hidden = true; document.body.style.cursor = ''; return;
+  }
   const ci = onStage ? fx.hit(e.clientX, e.clientY, clock.now()) : -1;
   if (e.pointerType !== 'mouse' && armed >= 0) return;   // a tapped star keeps its card until the next tap
   starTip(ci, e.clientX, e.clientY);
@@ -2922,6 +3341,31 @@ function miniStageSvg(ep) {
       <circle cx="72" cy="32" r="2.6" fill="${aRgb}"/>
     </svg>`;
   }
+  if (stage === 'score') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <line x1="8" y1="14" x2="80" y2="14" stroke="${sRgb}" stroke-width="0.5" opacity="0.4"/>
+      <line x1="8" y1="30" x2="80" y2="30" stroke="${sRgb}" stroke-width="0.5" opacity="0.4"/>
+      <path d="M10 30 Q26 22 42 30 T78 30" fill="none" stroke="${aRgb}" stroke-width="1"/>
+      <path d="M20 14 Q44 38 64 14" fill="none" stroke="${sRgb}" stroke-width="0.8" opacity="0.7"/>
+      <circle cx="20" cy="14" r="2.3" fill="${hRgb}"/><circle cx="64" cy="14" r="2.3" fill="${hRgb}"/>
+    </svg>`;
+  }
+  if (stage === 'topo') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <ellipse cx="32" cy="22" rx="18" ry="12" fill="none" stroke="${hRgb}" stroke-width="0.7" opacity="0.5"/>
+      <ellipse cx="32" cy="22" rx="10" ry="6.5" fill="none" stroke="${hRgb}" stroke-width="0.9"/>
+      <ellipse cx="58" cy="22" rx="16" ry="11" fill="none" stroke="${aRgb}" stroke-width="0.7" opacity="0.5"/>
+      <ellipse cx="58" cy="22" rx="8.5" ry="5.5" fill="none" stroke="${aRgb}" stroke-width="0.9"/>
+    </svg>`;
+  }
+  if (stage === 'arch') {
+    return `<svg width="88" height="44" viewBox="0 0 88 44" aria-hidden="true">
+      <line x1="8" y1="22" x2="80" y2="22" stroke="${sRgb}" stroke-width="0.7" opacity="0.6"/>
+      <rect x="14" y="10" width="6" height="12" fill="${hRgb}"/><rect x="24" y="22" width="6" height="14" fill="${aRgb}"/>
+      <rect x="34" y="7" width="6" height="15" fill="${hRgb}"/><rect x="44" y="22" width="6" height="17" fill="${aRgb}"/>
+      <rect x="54" y="12" width="6" height="10" fill="${hRgb}"/><rect x="64" y="22" width="6" height="13" fill="${aRgb}"/>
+    </svg>`;
+  }
   const ts = (ep.tensions && ep.tensions.length) ? ep.tensions : [0.25, 0.35, 0.55, 0.4];
   let d1 = '', d2 = '';
   const steps = 64;
@@ -3022,10 +3466,64 @@ function exportStarChart() {
   g.fillText(`${ep.speakers.human.label}  &  ${ep.speakers.ai.label}`, W / 2, 326);
 
   // Chart center & stage-specific centerpiece
-  const st = currentStage(), stageKey = ep.stage || 'orbit';
+  const st = currentStage(), stageKey = activeStageKey();
   const hRgb = st.human.join(','), aRgb = st.ai.join(','), sRgb = st.shared.join(',');
   const cx = W / 2, cy = 1140, hw = 740, hh = 560, R0 = 330;
-  if (stageKey === 'waves') {
+  const skipRadialConstellation = stageKey === 'score' || stageKey === 'arch';
+  if (stageKey === 'score') {
+    const x0 = 180, x1 = W - 180, w = x1 - x0, yH = cy - 180, yA = cy + 180;
+    g.strokeStyle = `rgba(${sRgb},0.16)`; g.lineWidth = 1.4;
+    for (const dy of [-32, 0, 32]) {
+      g.beginPath(); g.moveTo(x0, yH + dy); g.lineTo(x1, yH + dy); g.stroke();
+      g.beginPath(); g.moveTo(x0, yA + dy); g.lineTo(x1, yA + dy); g.stroke();
+    }
+    const nT = ep.turns.length;
+    const tx = (i) => x0 + (i / Math.max(1, nT - 1)) * w;
+    ep.concepts.forEach((c, ci) => {
+      const ts = []; c.mentions.forEach(([ti]) => { if (!ts.length || ts[ts.length - 1] !== ti) ts.push(ti); });
+      for (let m = 0; m < ts.length - 1; m++) {
+        const xA = tx(ts[m]), xB = tx(ts[m + 1]);
+        const y1 = ep.turns[ts[m]].speaker === 'human' ? yH : yA;
+        const y2 = ep.turns[ts[m + 1]].speaker === 'human' ? yH : yA;
+        g.strokeStyle = `rgba(${sRgb},0.28)`; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(xA, y1); g.quadraticCurveTo((xA + xB) / 2, cy + ((ci + m) % 2 ? -180 : 180), xB, y2); g.stroke();
+      }
+    });
+    ep.turns.forEach((tr, ti) => {
+      const x = tx(ti), y = tr.speaker === 'human' ? yH : yA, rgb = tr.speaker === 'human' ? hRgb : aRgb;
+      const stem = 30 + tr.tension * 75;
+      g.strokeStyle = `rgba(${rgb},0.85)`; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(x, y - stem / 2); g.lineTo(x, y + stem / 2); g.stroke();
+      g.fillStyle = `rgba(${rgb},1)`; g.beginPath(); g.arc(x, y, 8, 0, Math.PI * 2); g.fill();
+    });
+  } else if (stageKey === 'arch') {
+    const x0 = 180, x1 = W - 180, w = x1 - x0, nT = ep.turns.length, gap = 14;
+    const cw = Math.max(10, (w - gap * (nT - 1)) / Math.max(1, nT));
+    const maxD = Math.max(10, ...ep.turns.map((t) => t.duration));
+    g.strokeStyle = `rgba(${sRgb},0.45)`; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(x0, cy); g.lineTo(x1, cy); g.stroke();
+    ep.turns.forEach((tr, ti) => {
+      const x = x0 + ti * (cw + gap), isH = tr.speaker === 'human', rgb = isH ? hRgb : aRgb;
+      const h = (70 + Math.sqrt(tr.duration / maxD) * 280) * (0.7 + tr.tension * 0.45);
+      g.fillStyle = `rgba(${rgb},0.72)`;
+      g.fillRect(x, isH ? cy - h : cy, cw, h);
+    });
+  } else if (stageKey === 'topo') {
+    const pxyT = (ci) => [cx + S.layout[ci].x * hw, cy + S.layout[ci].y * hh];
+    ep.concepts.forEach((c, ci) => {
+      const [px, py] = pxyT(ci), rgb = S.cShared[ci] ? sRgb : (S.cColor[ci] === 'human' ? hRgb : aRgb);
+      for (let r = 1; r <= Math.min(7, 2 + c.count); r++) {
+        g.strokeStyle = `rgba(${rgb},${Math.max(0.08, 0.48 - r * 0.055)})`; g.lineWidth = 1.6;
+        g.beginPath();
+        for (let a = 0; a <= 48; a++) {
+          const th = (a / 48) * Math.PI * 2, wob = 1 + 0.13 * Math.sin(th * 3 + ci * 1.9);
+          const x = px + Math.cos(th) * r * 28 * wob * 1.25, y = py + Math.sin(th) * r * 28 * wob * 0.82;
+          if (a === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath(); g.stroke();
+      }
+    });
+  } else if (stageKey === 'waves') {
     for (let i = 1; i <= 10; i++) {
       const r1 = i * 42;
       g.strokeStyle = `rgba(${hRgb},0.16)`; g.lineWidth = 1.2;
@@ -3080,9 +3578,10 @@ function exportStarChart() {
     }
   }
 
-  // Constellation edges & stars
+  // Constellation edges & stars (for radial & topo stages)
   const COLP = { human: hRgb, ai: aRgb, shared: sRgb };
   const pxy = (ci) => [cx + S.layout[ci].x * hw, cy + S.layout[ci].y * hh];
+  if (!skipRadialConstellation) {
   for (const edge of ep.edges) {
     const [a, b, rel = 'seq'] = edge;
     const [x1, y1] = pxy(a), [x2, y2] = pxy(b);
@@ -3110,6 +3609,7 @@ function exportStarChart() {
     g.fillStyle = 'rgba(236,230,218,0.88)';
     g.fillText(c.label.toUpperCase(), x + (right ? rad + 12 : -(rad + 12)), y);
   });
+  }
   // Include listener's own Socratic stars if any
   S.userStars.forEach((us) => {
     const x = cx + us.nx * hw * 0.86, y = cy + us.ny * hh * 0.86;
@@ -3175,6 +3675,13 @@ addEventListener('click', (e) => {
   const t = e.target;
   const onStage = t === document.body || t.id === 'fx' || t.id === 'gl' || t.closest?.('.speech, .movement');
   if (!onStage) { if (armed >= 0) { armed = -1; starTip(-1); } return; }
+  const hti = fx.hitTurn(e.clientX, e.clientY);
+  if (hti >= 0) {
+    const v = Math.max(0, S.turnStart[hti] - 0.3);
+    $('#tip').hidden = true;
+    if (!S.started) begin(v); else seek(v, true);
+    return;
+  }
   const ci = fx.hit(e.clientX, e.clientY, clock.now());
   if (lastPointer !== 'mouse') {
     if (ci < 0 || ci !== armed) { armed = ci; starTip(ci, e.clientX, e.clientY); return; }

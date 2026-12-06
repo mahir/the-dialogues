@@ -1011,7 +1011,7 @@ def build(path: Path, force: bool = False, voice: Voice | None = None) -> dict:
 
     word_count = sum(1 for t in turns_out for b in t["blocks"] for w in b["words"] if norm(w[0]))
     stage = str(meta.get("stage") or "orbit").strip().lower()
-    if stage not in ("orbit", "waves", "prism", "fulcrum"):
+    if stage not in ("orbit", "waves", "prism", "fulcrum", "score", "topo", "arch"):
         stage = "orbit"
     episode = {
         "format": 2,
