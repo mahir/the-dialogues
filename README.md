@@ -6,7 +6,7 @@ When two voices examine an idea together, neither sits at the centre. Each dialo
 
 ## What you see and hear
 
-- **Four visual worlds (`stage`).** Each dialogue chooses a visual metaphor that fits its subject: **`orbit`** (Celestial Orbit — binary bodies, brass reticle, and precession rosette), **`waves`** (Wave Interference — two acoustic emitters radiating live standing interference curves across dark ink-water), **`prism`** (Optical Refraction — an incident beam splitting through a central glass prism into spectral rays whose angle widens with tension), or **`fulcrum`** (The Balance — a counterweight beam & calibration protractor tilting live with speaking gravity and pushback). Soft nebulae run on a low-power WebGL layer while all rings, waves, prisms, beams, stars, and trails render at full native Retina resolution.
+- **Seven visual lenses (`stage` + live switcher).** Each dialogue opens in a signature visual world—and listeners can switch live between all seven via the **Lens** menu (or <kbd>V</kbd>) without interrupting audio: **`score`** (Graphic Score — John Cage / Anni Albers polyphonic staff, woven concept ligatures, diagonal pushback seams), **`topo`** (Topographic Relief — Swiss elevation contour peaks around recurring ideas), **`arch`** (Architecture — Bauhaus upward/downward turn columns & tension spires), **`fulcrum`** (The Balance — counterweight beam & calibration protractor), **`prism`** (Optical Refraction — glass prism splitting spectral rays by tension), **`waves`** (Wave Interference — concentric ripples & standing nodal curves), or **`orbit`** (Celestial Orbit — binary bodies, brass reticle, precession rosette). Soft nebulae run on a low-power WebGL layer while all geometry renders at full native Retina resolution.
 - **The spoken line & choreography.** Words appear as they are said, timed to the audio, with micro-prosody pacing. The human's lines are italic and the AI's roman, with the speaker's name hanging in the margin like a printed play. Active human prompts stay pinned quietly overhead during long answers, lists accumulate into a compact argument rail as points build, pivotal short turns take heightened scale, and cited thinkers glide into the right margin as Tufte-style sidenotes.
 - **Ideas become typed stars.** Key ideas lift off the word and settle into the sky; ideas named by both speakers become **double-ringed binary stars**. Sequence links are solid hairlines, explicit thematic bridges glow in gold, and contrasts/rebuttals draw dashed opposition arcs. Click any star to inspect its full **idea arc** across every mention and light up its occurrences on the timeline.
 - **The orbit follows the argument.** Rolling speaking mass shifts the barycenter toward whoever holds the floor, tension swings the bodies wider and faster, and pivots emit gravitational ripples.
@@ -14,7 +14,7 @@ When two voices examine an idea together, neither sits at the centre. Each dialo
 - **Afterimage, Star Chart & Socratic star.** At the end the whole constellation and orbital rosette remain up. Inspect any star's arc, download a high-DPI **Star Chart poster (PNG)**, or ignite your own personal star in response to the dialogue. Open the **Observatory** (or click the wordmark) to browse dialogues and toggle **Parallax** overlay when multiple dialogues exist.
 - **Citable.** Every paragraph has a reference such as `6c` (turn 6, third paragraph), after the way Plato is cited by Stephanus number. Links like `#what-gives-life-meaning-6c` open directly at that paragraph, with one-click copy in the transcript.
 
-Keys: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> previous/next turn · <kbd>T</kbd> transcript · <kbd>A</kbd> Observatory · <kbd>R</kbd> speed · <kbd>P</kbd> Parallax · <kbd>S</kbd> score on/off · <kbd>M</kbd> mute · <kbd>F</kbd> full screen.
+Keys: <kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> previous/next turn · <kbd>T</kbd> transcript · <kbd>A</kbd> Archive · <kbd>V</kbd> visual lens · <kbd>R</kbd> speed · <kbd>P</kbd> Parallax · <kbd>S</kbd> score on/off · <kbd>M</kbd> mute · <kbd>F</kbd> full screen.
 
 ## Add a dialogue
 
@@ -91,7 +91,7 @@ respell:            # spoken-only spellings for names the voice gets wrong
 | `<!-- tension: 0.6 -->` | Sets tension (0 calm to 1 sharp) from that turn on. | Estimated from pushback words and questions. |
 | `[pause 1.2]` | Inserts seconds of silence. | Natural pauses only. |
 | `*em*`, `**strong**`, lists, `### sub-headings`, code blocks | Shown in the line and the transcript. Code is shown in the transcript but not read aloud. | n/a |
-| `stage:` in front matter | Visual world for this dialogue: `orbit`, `waves`, `prism`, or `fulcrum`. | `orbit` |
+| `stage:` in front matter | Default visual lens: `orbit`, `waves`, `prism`, `fulcrum`, `score`, `topo`, or `arch`. | `orbit` |
 | `links:` in front matter | Extra constellation lines, optionally typed (`bridge` or `contrast`), e.g. `links: [[attention, caring, bridge], [happiness, meaning, contrast]]`. | Lines follow speaking order (with automatic contrast detection). |
 | `notes:` in front matter | Scholarly marginalia anchored to spoken phrases (`match`, `title`, `text`, `source`). | None. |
 | `pairWith:` in front matter | Companion episode slug for Parallax constellation overlay. | Falls back to another episode in `index.json` if present. |

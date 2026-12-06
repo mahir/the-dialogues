@@ -355,6 +355,30 @@ body.who-top .speech-col { min-height: 7.2em; }
 .arc-item .ai-dot.ai { background: var(--ai); }
 .arc-item .ai-q { margin-top: 4px; font: italic 13px/1.42 var(--text); color: var(--ink); }
 
+/* ---- visual lens popover ---- */
+.lens-menu {
+  position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); top: calc(env(safe-area-inset-top, 0px) + 56px);
+  z-index: 10; width: min(268px, calc(100vw - 28px));
+  background: var(--panel); border: 1px solid rgba(223, 202, 160, 0.28); border-radius: 8px;
+  padding: 6px; display: grid; gap: 3px;
+  box-shadow: 0 18px 48px rgba(0,0,0,.58);
+}
+.lens-head {
+  padding: 6px 8px 6px; border-bottom: 1px solid var(--hair); margin-bottom: 3px;
+  font: 10px/1.2 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.lens-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 7px 9px; border-radius: 5px; border: 1px solid transparent; text-align: left;
+  transition: background .2s, border-color .2s;
+}
+.lens-opt:hover { background: rgba(236,230,218,.06); border-color: var(--hair); }
+.lens-opt.on { background: rgba(236,230,218,.08); border-color: rgba(223,202,160,.45); }
+.lens-opt .lo-name { font: 12px/1.2 var(--mono); letter-spacing: .06em; color: var(--ink); display: block; }
+.lens-opt .lo-tag { font: 9.5px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-top: 2px; display: block; }
+.lens-opt svg { width: 48px; height: 24px; flex: none; }
+
 /* ---- observatory archive overlay ---- */
 .observatory {
   position: fixed; inset: 0; z-index: 12;
@@ -408,7 +432,7 @@ body.who-top .speech-col { min-height: 7.2em; }
   position: fixed; left: 50%; bottom: calc(var(--dock) + 18px); z-index: 20;
   transform: translate(-50%, 8px); padding: 8px 14px; border-radius: 999px;
   background: var(--panel); border: 1px solid rgba(223,202,160,.35);
-  font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--ink);
+  font: 11px/1 var(--mono); letter-spacing: .12em; color: var(--ink); white-space: nowrap;
   opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -431,7 +455,7 @@ body.finale-on .speech, body.finale-on .ghost-q, body.finale-on .sidenote { opac
 /* video export: no controls, no pointer, a black veil for the fades */
 body.render { cursor: none; }
 body.render .tools, body.render .transport, body.render .clock-wrap, body.render #tip, body.render #err,
-body.render #arc-card, body.render #observatory, body.render #toast,
+body.render #arc-card, body.render #lens-menu, body.render #observatory, body.render #toast,
 body.render .intro .actions, body.render .hint, body.render .finale .actions, body.render .finale .summary, body.render .socratic-box { display: none !important; }
 body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tl"; }
 #veil { position: fixed; inset: 0; z-index: 50; background: #000; pointer-events: none; }
@@ -444,10 +468,10 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
     padding-left: max(16px, env(safe-area-inset-left, 0px));
     padding-right: max(12px, env(safe-area-inset-right, 0px));
   }
-  .wordmark { font-size: 11.5px; letter-spacing: .18em; white-space: nowrap; }
+  .wordmark { font-size: 11px; letter-spacing: .15em; white-space: nowrap; }
   .ep-line { display: none; }
-  .tools { gap: 2px; flex-wrap: nowrap; flex-shrink: 0; }
-  .tool { padding: 7px 7px; letter-spacing: .08em; font-size: 10px; white-space: nowrap; }
+  .tools { gap: 1px; flex-wrap: nowrap; flex-shrink: 0; }
+  .tool { padding: 7px 5.5px; letter-spacing: .06em; font-size: 9.5px; white-space: nowrap; }
   .hide-narrow { display: none; }
 
   .overlay-col {
@@ -565,7 +589,8 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
     <span class="ep-line" id="ep-line">Dialogues between a human and an AI</span>
   </div>
   <nav class="tools" aria-label="View">
-    <button class="tool" id="btn-archive" type="button" title="Observatory archive (A)">Archive</button>
+    <button class="tool" id="btn-archive" type="button" title="Archive of dialogues (A)">Archive</button>
+    <button class="tool" id="btn-lens" type="button" aria-expanded="false" aria-controls="lens-menu" title="Switch visual lens (V)">Lens</button>
     <button class="tool hide-narrow" id="btn-parallax" type="button" aria-pressed="false" hidden title="Overlay companion perspective (P)">Parallax</button>
     <button class="tool" id="btn-transcript" type="button" aria-controls="transcript" aria-expanded="false">Transcript</button>
     <button class="tool hide-narrow" id="btn-score" type="button" aria-pressed="true" title="Ambient score (S)">Score</button>
@@ -573,6 +598,8 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
     <button class="tool hide-narrow" id="btn-full" type="button" title="Full screen (F)">Full screen</button>
   </nav>
 </header>
+
+<div class="lens-menu" id="lens-menu" role="menu" aria-label="Visual lens" hidden></div>
 
 <div class="movement" id="movement" aria-live="polite"><span class="num" id="mv-num"></span><span class="title" id="mv-title"></span></div>
 
@@ -779,6 +806,8 @@ function parseHash(idx) {
 async function loadEpisode(slug) {
   stopVoices();
   audio.reset();
+  S.stageOverride = null;
+  closeLensMenu();
   const ep = await fetch(`episodes/${slug}/episode.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`episode ${r.status}`); return r.json(); });
   S.ep = ep; S.slug = slug;
   const stageKey = S.stageOverride || (ep.stage && STAGES[ep.stage] ? ep.stage : 'orbit');
@@ -814,6 +843,7 @@ async function loadEpisode(slug) {
   buildTranscript();
   buildTimeline();
   buildStats();
+  buildLensMenu();
   refreshBeginLabel();
   fitWho();
   document.fonts.ready.then(fitWho);
@@ -2237,7 +2267,7 @@ const fx = (() => {
       const col = tr.speaker === 'human' ? hC : aC;
       const reached = !S.started || S.finale || S.turnStart[ti] <= v + 0.2;
       const isCur = ti === curTi;
-      const isPush = tr.tension >= 0.7 || tr.blocks.some((b) => b.beats && b.beats.includes('pivot'));
+      const isPush = tr.tension >= 0.68;
       const isUnc = tr.blocks.some((b) => b.beats && b.beats.includes('uncertain'));
       const al = (isCur ? 1 : reached ? 0.78 : 0.24) * fade;
 
@@ -2408,7 +2438,7 @@ const fx = (() => {
       const col = isHuman ? hC : aC;
       const isCur = ti === curTi;
       const reached = !S.started || S.finale || S.turnStart[ti] <= v + 0.1;
-      const isPush = tr.tension >= 0.7 || tr.blocks.some((b) => b.beats && b.beats.includes('pivot'));
+      const isPush = tr.tension >= 0.68;
       const isUnc = tr.blocks.some((b) => b.beats && b.beats.includes('uncertain'));
       const durNorm = Math.sqrt(clamp(tr.duration / maxDur, 0.05, 1));
       const baseH = isHuman
@@ -3199,7 +3229,7 @@ function wake() {
   document.body.classList.remove('idle');
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => {
-    if (clock.playing && !$('#transcript').classList.contains('open') && !$('#observatory').classList.contains('open') && $('#arc-card').hidden && !document.activeElement?.closest?.('.dock, .top, .socratic-box')) document.body.classList.add('idle');
+    if (clock.playing && !$('#transcript').classList.contains('open') && !$('#observatory').classList.contains('open') && $('#arc-card').hidden && $('#lens-menu').hidden && !document.activeElement?.closest?.('.dock, .top, .socratic-box')) document.body.classList.add('idle');
   }, 3200);
 }
 addEventListener('pointermove', (e) => {
@@ -3398,6 +3428,57 @@ function buildObservatory() {
     </button>`;
   }).join('');
 }
+function buildLensMenu() {
+  const menu = $('#lens-menu');
+  if (!menu) return;
+  const active = activeStageKey();
+  const defKey = (S.ep && S.ep.stage) || 'orbit';
+  const tags = {
+    score: 'polyphonic staff',
+    topo: 'contour relief',
+    arch: 'seismic columns',
+    fulcrum: 'counterweight',
+    prism: 'spectral beam',
+    waves: 'interference',
+    orbit: 'binary sky',
+  };
+  const order = ['score', 'topo', 'arch', 'fulcrum', 'prism', 'waves', 'orbit'];
+  menu.innerHTML = `<div class="lens-head"><span>Visual Lens</span><span>Key V</span></div>` + order.map((k) => {
+    const st = STAGES[k];
+    const isDef = k === defKey ? ' · default' : '';
+    return `<button class="lens-opt${k === active ? ' on' : ''}" type="button" role="menuitemradio" aria-checked="${k === active}" data-lens="${k}">
+      <span><span class="lo-name">${esc(st.name)}</span><span class="lo-tag">${esc(tags[k] || '')}${isDef}</span></span>
+      ${miniStageSvg({ stage: k })}
+    </button>`;
+  }).join('');
+}
+function openLensMenu(open) {
+  const menu = $('#lens-menu');
+  if (open) buildLensMenu();
+  menu.hidden = !open;
+  $('#btn-lens').setAttribute('aria-expanded', String(open));
+}
+function closeLensMenu() {
+  const menu = $('#lens-menu');
+  if (menu) menu.hidden = true;
+  const btn = $('#btn-lens');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+function setStageLens(key, announce = false) {
+  if (!STAGES[key]) return;
+  const defKey = (S.ep && S.ep.stage) || 'orbit';
+  S.stageOverride = key === defKey ? null : key;
+  applyStageTheme(activeStageKey());
+  closeArc();
+  fx.clear();
+  if (S.ep) {
+    const human = S.ep.speakers.human.label, ai = S.ep.speakers.ai.label;
+    $('#ep-facts').innerHTML = `<b>${esc(human)}</b> and <b>${esc(ai)}</b> · ${Math.max(1, Math.round(S.T / 60))} min · ${S.ep.sections.length} movements · ${S.ep.concepts.length} ideas · ${esc(STAGES[key].name)}`;
+  }
+  buildLensMenu();
+  if (announce) showToast(`Visual lens · ${STAGES[key].name}`);
+}
+
 function openObservatory(open) {
   const el = $('#observatory');
   if (open) buildObservatory();
@@ -3725,7 +3806,17 @@ $('#arc-list').addEventListener('click', (e) => {
   try { history.replaceState(null, '', `#${S.slug}-${btn.dataset.ref}`); } catch {}
 });
 $('#wordmark').addEventListener('click', () => openObservatory(true));
-$('#btn-archive').addEventListener('click', () => openObservatory(true));
+$('#btn-archive').addEventListener('click', () => { closeLensMenu(); openObservatory(true); });
+$('#btn-lens').addEventListener('click', (e) => { e.stopPropagation(); openLensMenu($('#lens-menu').hidden); });
+$('#lens-menu').addEventListener('click', (e) => {
+  const opt = e.target.closest('.lens-opt');
+  if (!opt) return;
+  setStageLens(opt.dataset.lens, true);
+  closeLensMenu();
+});
+addEventListener('click', (e) => {
+  if (!$('#lens-menu').hidden && !e.target.closest?.('#lens-menu, #btn-lens')) closeLensMenu();
+});
 $('#obs-close').addEventListener('click', () => openObservatory(false));
 $('#obs-grid').addEventListener('click', async (e) => {
   const card = e.target.closest('.obs-card');
@@ -3846,13 +3937,18 @@ addEventListener('keydown', (e) => {
   else if (k === 'ArrowRight') { e.preventDefault(); jumpTurn(1); }
   else if (k === 'ArrowLeft') { e.preventDefault(); jumpTurn(-1); }
   else if (k === 't') openTranscript(!$('#transcript').classList.contains('open'));
-  else if (k === 'a') openObservatory(!$('#observatory').classList.contains('open'));
+  else if (k === 'a') { closeLensMenu(); openObservatory(!$('#observatory').classList.contains('open')); }
+  else if (k === 'v') {
+    const order = ['score', 'topo', 'arch', 'fulcrum', 'prism', 'waves', 'orbit'];
+    const next = order[(order.indexOf(activeStageKey()) + 1) % order.length];
+    setStageLens(next, true);
+  }
   else if (k === 'r') { const idx = (RATES.indexOf(clock.rate) + 1) % RATES.length; clock.setRate(RATES[idx]); }
   else if (k === 'p' && !$('#btn-parallax').hidden) toggleParallax();
   else if (k === 'm') setMuted(!S.muted);
   else if (k === 's') setScore(!S.scoreOn);
   else if (k === 'f') fullscreen();
-  else if (k === 'Escape') { openTranscript(false); openObservatory(false); closeArc(); }
+  else if (k === 'Escape') { openTranscript(false); openObservatory(false); closeArc(); closeLensMenu(); }
   else return;
   wake();
 });
