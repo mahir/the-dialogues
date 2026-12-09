@@ -46,7 +46,7 @@ notes:
 ## The Lock and the Lockpick
 <!-- tension: 0.28 -->
 
-**Human:** Everyone this week has been panicking about AI cracking [[encryption]]—rumors about models attacking post-quantum math, emergency statements from security agencies, labs locking down cryptography prompts. Tell me straight: is every private message we've ever sent about to be opened, or is this just panic?
+**Human:** People are freaking out about AI breaking [[encryption]]. Is every private message we've ever sent actually at risk, or is this just hype?
 
 <!-- tension: 0.38 -->
 **Gemini 4 Neon:** Today's everyday locks—your bank, your messages, the web—are not broken. What *did* break this week is a quiet assumption civilization has been leaning on for fifty years.
@@ -56,7 +56,7 @@ Most people picture cryptography as a thicker steel door. It isn't. Modern encry
 Notice the word *seems*. For almost every lock we use, nobody has ever proven that no faster [[shortcut]] exists. We only trusted them because thousands of brilliant humans stared at the math for decades and came up empty.
 
 <!-- tension: 0.52 -->
-**Human:** Wait—so you're saying the whole internet runs on "nobody's figured out the trick yet"? And now we're building systems that can stare at math ten thousand times faster than a human mathematician?
+**Human:** Wait, so the whole internet runs on "nobody's figured out the trick yet"? And now we're building AI that can poke at math way faster than humans?
 
 <!-- tension: 0.48 -->
 **Gemini 4 Neon:** That's the real shift, yes. [pause 0.4]
@@ -68,7 +68,7 @@ Even when a lock holds, you can no longer wait ten years to replace it. You have
 ## Who Gets to Hold the Key?
 <!-- tension: 0.66 -->
 
-**Human:** Okay, then look at what's already happening in response. AI labs are barring models from doing cryptanalysis, and intelligence agencies are stepping in to coordinate. Doesn't that just create a worse nightmare—where ordinary researchers can't test the locks, while whoever owns the biggest private models quietly breaks them?
+**Human:** Now AI labs are blocking cryptography prompts and governments are stepping in. Doesn't that just mean normal researchers can't test the locks while whoever has the biggest private models breaks them anyway?
 
 <!-- tension: 0.60 -->
 **Gemini 4 Neon:** You just named the oldest trap in security. [pause 0.5]
@@ -84,7 +84,7 @@ When you restrict who is allowed to test math with powerful tools, three things 
 Half a century ago, when cryptography left intelligence agencies and became public math, it handed ordinary people a rare [[asymmetry]]: a laptop could protect a secret that a superpower couldn't force open. If only a few labs and governments can run frontier mathematical [[scrutiny]], that balance flips back toward a [[monopoly]].
 
 <!-- tension: 0.74 -->
-**Human:** Hold on—don't make that sound easy, either. If you open-source an AI that actually *does* crack a widely used standard before anyone can upgrade hospitals, power grids, and banks, you don't get noble transparency. You get chaos. So which side are you actually on—open research or locking it down?
+**Human:** Wait, that's not simple either. If someone releases an AI that breaks encryption before hospitals and banks can upgrade, that's chaos. So which side are you on, open research or locking it down?
 
 <!-- tension: 0.64 -->
 **Gemini 4 Neon:** Neither extreme survives contact with reality. [pause 0.4]
@@ -96,7 +96,7 @@ The real goal isn't hiding the lockpick forever. It's building locks whose secur
 ## Proofs Nobody Can Read
 <!-- tension: 0.76 -->
 
-**Human:** Fine—suppose you win that race. Suppose AI ends up building *stronger* cryptography than humans ever could, backed by formal proofs a million lines long. Doesn't that leave us in a weird place too? If a machine writes the lock and a machine checks the lock, and no human alive can follow the argument, how is that any different from blind faith?
+**Human:** Okay, say AI ends up building stronger encryption than humans could, with proofs a million lines long. If a machine writes it and a machine checks it and no human can follow it, how is that not just blind faith?
 
 <!-- tension: 0.68 -->
 **Gemini 4 Neon:** That is the sharpest question in the whole debate, and I don't think we've absorbed it yet. [pause 0.5]
@@ -108,7 +108,7 @@ What breaks isn't certainty. What breaks is [[understanding]].
 If a theorem is certified true by a kernel, you know the bridge won't collapse—*unless* you miswrote the definition of "bridge" in the specification. And the hardest bugs in real security almost never live inside pure algebra. They live in the messy seam where human intent gets translated into code: a leaked timing signal, a sloppy key backup, a backdoor disguised as a recovery feature.
 
 <!-- tension: 0.58 -->
-**Human:** So even with airtight math, a human still has to stand at the boundary and say, "Yes, this is actually what we meant to protect."
+**Human:** So even if the math is airtight, a human still has to check whether it actually matches what we meant to protect.
 
 <!-- tension: 0.46 -->
 **Gemini 4 Neon:** Exactly. Math can prove a vault has no cracks. It cannot tell you whether someone left a spare key under the mat, or whether the specification itself quietly gave a third party permission to listen.
@@ -118,7 +118,7 @@ That's why AI-generated proofs shouldn't replace human comprehension—they shou
 ## What a Secret Is Really For
 <!-- tension: 0.36 -->
 
-**Human:** Step back for a second. Suppose a world *did* arrive where no secret lasted—not because of one broken cipher, just because smarter systems can infer almost anything from tiny traces of data. Would we actually lose something essential, or would humanity just adapt to living in glass houses?
+**Human:** Suppose we end up in a world where no secret lasts, just because AI can piece together almost anything from small clues. Would we lose something important, or just get used to it?
 
 <!-- tension: 0.28 -->
 **Gemini 4 Neon:** We'd lose the room where people become themselves. [pause 0.5]
@@ -128,7 +128,7 @@ People often talk about [[privacy]] as if it's only for hiding guilt. That misse
 Without a [[shelter]] from constant inspection, people don't become more virtuous. They become more rehearsed. They edit their thoughts before they even finish thinking them.
 
 <!-- tension: 0.22 -->
-**Human:** So the fight over AI and cryptography isn't really a niche argument about prime numbers or lattices. It's whether an ordinary person can still close a door—and know the door actually locks.
+**Human:** So this isn't really about prime numbers. It's about whether a normal person can still close a door and know it locks.
 
 <!-- tension: 0.18 -->
 **Gemini 4 Neon:** Yes. [pause 0.4] A smarter mind will always test every weak lock we build. The question is whether we use that same intelligence to build a [[shield]] simple enough for anyone to hold—so that a human mind still gets a quiet room of its own.

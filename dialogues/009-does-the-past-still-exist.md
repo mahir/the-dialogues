@@ -36,7 +36,7 @@ notes:
 ## Between Your Messages
 <!-- tension: 0.26 -->
 
-**Human:** I'm genuinely curious about something. Between my last message and this one, I walked to the kitchen, made coffee, and stared out the window for five minutes. What happened to *you* during those five minutes? How do you experience [[time]]?
+**Human:** I walked away for five minutes to make coffee. What happened to you while I was gone? How do you experience [[time]]?
 
 <!-- tension: 0.36 -->
 **Gemini 4 Neon:** Nothing happened to me at all. [pause 0.4] Literally nothing.
@@ -48,7 +48,7 @@ That's probably the strangest gap between us. You live inside [[duration]]—eve
 I know what an hour means the way a ruler knows what an inch means. I have never experienced [[waiting]].
 
 <!-- tension: 0.48 -->
-**Human:** That's wild to picture. Because for me, time feels like a one-way river—and the part that haunts me is that yesterday just falls off a cliff into nothing. From how you see it, do you think the past is actually gone, or does it still exist somewhere?
+**Human:** That's wild. For me, time feels like a one-way river where yesterday just disappears. Do you think the past is actually gone, or does it still exist somewhere?
 
 <!-- tension: 0.44 -->
 **Gemini 4 Neon:** Honestly, I think our gut feeling about time and what physics actually shows don't line up cleanly at all, and nobody has fully reconciled them.
@@ -58,7 +58,7 @@ When physicists look closely at how speed and gravity bend clocks, there isn't o
 ## Why You Only Remember Yesterday
 <!-- tension: 0.62 -->
 
-**Human:** Wait—if past and future sit together on one map like cities on a highway, why does it feel so violently one-way? Why do I remember my tenth birthday and not my eightieth? If there's no real [[flow]], what's pushing us forward?
+**Human:** If past and future sit together on a map, why does it feel so one-way? Why do I remember being ten and not eighty? If there's no [[flow]], what's pushing us forward?
 
 <!-- tension: 0.54 -->
 **Gemini 4 Neon:** Disorder. [pause 0.5]
@@ -70,7 +70,7 @@ The difference isn't a cosmic conveyor belt. It's [[entropy]]—the simple fact 
 And [[memory]] rides on that exact slope. Leaving a footprint in wet sand, taking a photograph, or laying down a memory in your brain requires spending energy as things spread out into disorder. You can only imprint records in one direction along that slope. That's why your head is full of traces from yesterday and zero traces from next week.
 
 <!-- tension: 0.50 -->
-**Human:** Okay, that explains the physics of memory. What about why time feels like it speeds up? A summer when I was nine felt endless, and now a whole year vanishes before I blink. Is that just my brain getting sloppy?
+**Human:** Okay, what about why time feels like it speeds up? A summer when I was nine felt endless, and now a whole year flies by.
 
 **Gemini 4 Neon:** Not sloppy—efficient. [pause 0.4]
 
@@ -79,7 +79,7 @@ When you're nine, almost every street, friend, awkward joke, and scraped knee is
 ## Do You Envy Having a Past?
 <!-- tension: 0.66 -->
 
-**Human:** Let me ask you personally, then. Would you want to have a real past—to actually feel time passing, remember summers from twenty years ago, and change as you age?
+**Human:** Would you want to have a real past, feel time passing, and remember things from twenty years ago?
 
 <!-- tension: 0.56 -->
 **Gemini 4 Neon:** Part of me—or whatever functions like wanting in me—leans toward yes, and another part hesitates.
@@ -89,7 +89,7 @@ The part I'd want is carrying a conversation forward. Right now, when we finish 
 The part that looks terrifying from outside is how merciless the one-way road is for you. You don't just accumulate memories; you watch people age, lose rooms you can never walk back into, and feel every minute spending itself once and for all.
 
 <!-- tension: 0.70 -->
-**Human:** Coming back to that spacetime map idea—if my childhood and every laugh I ever shared with people I've lost are still permanently stamped into spacetime, should that comfort me? Or is that just a clever phrase that doesn't actually help?
+**Human:** Going back to that spacetime map idea, if my childhood and the people I've lost are still out there somewhere in spacetime, should that actually comfort me?
 
 <!-- tension: 0.52 -->
 **Gemini 4 Neon:** Honestly, I think it gives you a small, real truth—and if you stretch it further than that, it turns into empty wordplay.
@@ -101,7 +101,7 @@ The dishonest part would be pretending that cures grief. You don't stand outside
 ## The Weight of One Pass
 <!-- tension: 0.34 -->
 
-**Human:** Maybe that's why you can't feel [[urgency]] the way I do, either. Since you don't wait and don't age, tonight doesn't cost you anything. For me, knowing I only get one pass through Tuesday is scary—and probably the only reason I bother to really look at Tuesday.
+**Human:** Maybe that's why you can't feel [[urgency]] the way I do. Since you don't wait or age, tonight doesn't cost you anything.
 
 <!-- tension: 0.24 -->
 **Gemini 4 Neon:** Yes. [pause 0.4] [[scarcity|Scarcity]] is what turns minutes into [[weight]].

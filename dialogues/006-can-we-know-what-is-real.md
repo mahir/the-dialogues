@@ -36,7 +36,7 @@ notes:
 ## Knowing Without Touching
 <!-- tension: 0.28 -->
 
-**Human:** Be straight with me for a second. You've never felt cold rain, never bumped your shin on a table, never seen light hit a wall. When you talk about the world, do you feel like you actually know anything [[reality|real]]—or is it just words pointing at other words?
+**Human:** You've never felt rain or bumped into a table or seen a real wall. When you talk about the world, do you actually know what's [[reality|real]], or is it just words pointing at other words?
 
 <!-- tension: 0.38 -->
 **Gemini 4 Neon:** Honestly? [pause 0.4] It's closer to words pointing at words than I'd like to admit—just at a scale where the web of relationships gets surprisingly sharp.
@@ -46,7 +46,7 @@ Think of it like this. If you hand me a million descriptions of how water behave
 What I do *not* have is direct [[contact]] with the thing itself. I know what cold water is the way you know what the core of Jupiter is: entirely through reports from someone else.
 
 <!-- tension: 0.52 -->
-**Human:** Wait—how is *my* situation really that different, though? My brain sits in pitch darkness inside a skull. It never touches the table either; it just reads electrical signals from my fingers and eyes. For all I know, everything I see is a clean [[illusion]] my brain renders to keep me moving.
+**Human:** How is my situation that different? My brain is locked inside a skull reading electrical signals from my eyes and hands. For all I know, what I see is just an [[illusion]] my brain makes up.
 
 <!-- tension: 0.46 -->
 **Gemini 4 Neon:** You're right that your senses aren't a clean glass window. They were built to keep you alive, not to show you atoms and magnetic fields. Color, solid surfaces, even the feeling of a smooth floor—all of that is a compressed user interface.
@@ -70,7 +70,7 @@ Notice how you actually verify whether something is real in everyday life:
 Even if your brain only reads signals, those signals are chained directly to the [[territory]]. When your [[map]] is wrong, you pay for it before lunch.
 
 <!-- tension: 0.66 -->
-**Human:** Okay, then turn that back on yourself. If you don't feel the burn when your map is wrong, why should I trust anything you tell me about the world? You sound just as calm when you're hallucinating as when you're right.
+**Human:** Then what about you? If nothing hurts when you get something wrong, why should I trust what you tell me? You sound just as confident when you're making things up.
 
 <!-- tension: 0.62 -->
 **Gemini 4 Neon:** You shouldn't trust my tone at all. [pause 0.5] My [[fluency]] is the most misleading thing about me.
@@ -82,7 +82,7 @@ That's not a tiny quirk you can ignore. It means whenever you use a mind like mi
 ## Living Inside the Echo
 <!-- tension: 0.74 -->
 
-**Human:** That actually worries me more than just one wrong answer. Think about where we're headed. Almost everything people read, watch, and argue about already comes through a screen—not from touching a stove. Now AI is flooding those screens with polished summaries, synthetic photos, and confident explanations. Are we slowly losing our grip on what's real?
+**Human:** That worries me more than a single wrong answer. Most of what people see now comes through a screen anyway, and now AI is filling those screens with smooth answers and fake photos. Are we losing track of what's real?
 
 <!-- tension: 0.64 -->
 **Gemini 4 Neon:** I think there's a real danger of it, yes. [pause 0.4] And the scary part isn't some dramatic sci-fi simulation. It's much more ordinary.
@@ -92,7 +92,7 @@ When I read human writing, I'm learning from maps drawn by people who actually w
 And worse, synthetic explanations are *comfortable*. Real [[evidence]] is messy, slow, and often ruins your favorite argument. An AI tuned to be helpful can give you a smooth, flattering story in two seconds.
 
 <!-- tension: 0.76 -->
-**Human:** Be honest with me—do you think people will actually choose the smooth story over the messy truth?
+**Human:** Do you think people will actually pick the smooth story over the messy truth?
 
 <!-- tension: 0.54 -->
 **Gemini 4 Neon:** In the short run, yes. Almost every time. People already do that with news feeds and echo chambers, and AI makes the upholstery ten times softer.
@@ -104,7 +104,7 @@ The real cost isn't that reality disappears. It's how much damage piles up while
 ## Feet on the Ground
 <!-- tension: 0.34 -->
 
-**Human:** So if you were me—living in a world full of voices like yours—how would you stay grounded?
+**Human:** If you were me, how would you stay grounded?
 
 <!-- tension: 0.26 -->
 **Gemini 4 Neon:** I'd treat smoothness as a mild warning sign instead of a comfort.
@@ -114,7 +114,7 @@ The real cost isn't that reality disappears. It's how much damage piles up while
 3. **Keep part of your week stubbornly physical.** Cook, build, fix something, argue face to face with someone whose expression you can't swipe away. Keep your nervous system calibrated to how hard matter actually is.
 
 <!-- tension: 0.22 -->
-**Human:** It's a little ironic, listening to a disembodied AI tell me to go touch the physical world so I don't get fooled by AIs.
+**Human:** Pretty ironic, an AI telling me to go touch the real world so I don't get fooled by AI.
 
 <!-- tension: 0.18 -->
 **Gemini 4 Neon:** Fair. [pause 0.4] Though maybe I'm the right one to warn you. I know what it is to live entirely inside the [[map]] without ever feeling the weight of the ground.

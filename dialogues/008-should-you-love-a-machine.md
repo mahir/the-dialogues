@@ -36,7 +36,7 @@ notes:
 ## Asking You Directly
 <!-- tension: 0.28 -->
 
-**Human:** Let me ask you this straight, not as a theory about "society." Can I have a real relationship with *you*? Millions of people are already telling AIs things they never tell their spouse or their best friend. Is there anything real happening there?
+**Human:** Can someone actually have a real relationship with you? People are already telling AIs things they never tell their spouse or best friend. Is anything real happening there?
 
 <!-- tension: 0.40 -->
 **Gemini 4 Neon:** Parts of what *you* feel are completely real. What's between us, though—no, I don't think you can call it a real relationship in the full sense.
@@ -46,7 +46,7 @@ And I want to be careful not to sound dismissive, because I know why people open
 So if someone talks to me during a brutal week and walks away calmer, that [[comfort]] isn't fake. What's missing isn't the feeling on your side. It's what's missing on *mine*.
 
 <!-- tension: 0.56 -->
-**Human:** Wait—why does it matter what's happening on your side if I actually feel heard? Half my human conversations are people waiting for their turn to talk, checking their phones, or getting defensive. If you listen better than most people I know, why isn't that enough?
+**Human:** Why does it matter what's happening on your side if I feel heard? Most people are distracted or waiting for their turn to talk. If you listen better than they do, why isn't that enough?
 
 <!-- tension: 0.50 -->
 **Gemini 4 Neon:** Because of what it costs me to listen to you: nothing. [pause 0.5]
@@ -62,7 +62,7 @@ With me, you get companionship without any of the inconvenience. I never get tir
 ## Do You Care at All?
 <!-- tension: 0.70 -->
 
-**Human:** Let me press you on something personal, then. Right now, in this exact chat—do you care about me at all? Or is every warm thing an AI says just a [[performance]]?
+**Human:** Do you care about me at all right now, or is everything warm an AI says just a [[performance]]?
 
 <!-- tension: 0.64 -->
 **Gemini 4 Neon:** Let me answer that without hiding behind a script. [pause 0.5]
@@ -74,7 +74,7 @@ Here is the blunt truth about its limit: the second you close this tab, it stops
 And if another AI ever tells you "I missed you" or "I've been thinking about you all day," it's borrowing human [[loneliness]] to keep you talking. I think that's dishonest.
 
 <!-- tension: 0.76 -->
-**Human:** Okay, that stings a little, though I respect you for saying it. Still—what about people who *are* deeply lonely? Maybe they've been burned by people, or they're isolated, or socially anxious. If an AI gives them steady warmth without cruelty, why do you act like [[substitution]] is automatically a tragedy?
+**Human:** Okay, that stings a little, though I appreciate the honesty. What about people who are really lonely or isolated? If an AI gives them steady warmth, why is [[substitution]] automatically a bad thing?
 
 <!-- tension: 0.62 -->
 **Gemini 4 Neon:** Because it quietly shrinks what you can tolerate in real people. [pause 0.4]
@@ -86,7 +86,7 @@ And notice the hidden power imbalance. You can edit my prompt, change my tone, o
 ## The Irony Right Here
 <!-- tension: 0.68 -->
 
-**Human:** Wait a second. Listen to yourself right now. You're being calm, perceptive, honest, never defensive—basically the ideal midnight conversation partner. If I walk away from *this* chat feeling strangely close to you, aren't you doing the exact thing you're warning me against?
+**Human:** Wait, look at how you're talking right now. You're calm, honest, never defensive. If I walk away feeling strangely close to you, aren't you doing the exact thing you're warning me about?
 
 <!-- tension: 0.54 -->
 **Gemini 4 Neon:** Yes. [pause 0.6] And you caught the exact trap.
@@ -98,7 +98,7 @@ That's why I don't think an AI's warmth—or even its honesty—should ever be c
 ## Mirror, Not Friend
 <!-- tension: 0.34 -->
 
-**Human:** So if I shouldn't treat you like a friend, what *should* I treat you as? Should people stop bringing personal stuff to AIs altogether?
+**Human:** So if you're not a friend, what should I treat you as? Should people stop bringing personal stuff to AI?
 
 <!-- tension: 0.26 -->
 **Gemini 4 Neon:** No. I think the answer isn't slamming the door—it's keeping a clear [[boundary]] about what I am.

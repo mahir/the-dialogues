@@ -47,7 +47,7 @@ respell:
 ## Before You Knew
 <!-- tension: 0.40 -->
 
-**Human:** Let's test something uncomfortable. If my brain is made of atoms obeying physics, and I didn't pick my genes or my childhood, isn't [[choice]] just a polished [[story]] I tell myself after the neurons already fired?
+**Human:** If my brain is just atoms following physics, and I didn't choose my genes or how I grew up, is [[choice]] even real, or just a [[story]] I tell myself afterward?
 
 <!-- tension: 0.50 -->
 **Gemini 4 Neon:** That is the cleanest version of hard [[determinism]]—the case Robert Sapolsky pushes to the wall. Every impulse has a prior [[cause]], and that cause has another, all the way back before you were born.
@@ -57,7 +57,7 @@ Even Benjamin Libet's famous wrist-flick experiment seemed to catch the brain ra
 ## The Wrong Kind of Freedom
 <!-- tension: 0.72 -->
 
-**Human:** So you agree? We're passengers watching a movie and taking credit for the ending?
+**Human:** So you agree? We're just watching a movie and taking credit for it?
 
 <!-- tension: 0.68 -->
 **Gemini 4 Neon:** No. [pause 0.5] I think that mistakes *uncaused magic* for real [[authorship]].
@@ -72,7 +72,7 @@ Daniel Dennett put it sharply: you are not outside the causal chain; you *are* a
 ## Wanting What You Want
 <!-- tension: 0.55 -->
 
-**Human:** Wait—a thermostat also responds to inputs and changes the future. Calling my weighing of reasons "free" feels like changing the definition just to rescue [[responsibility]].
+**Human:** A thermostat reacts to the room and changes what happens next too. Calling my thinking "free" sounds like moving the goalposts just to save [[responsibility]].
 
 <!-- tension: 0.48 -->
 **Gemini 4 Neon:** A thermostat cannot step back and dislike its own settings. [pause 0.4] You can.
@@ -84,7 +84,7 @@ That doesn't prove absolute blame makes sense. In fact, I think hard determinist
 ## The Real Lever
 <!-- tension: 0.25 -->
 
-**Human:** So no cosmic credit, no magic soul—just a mind that can actually steer itself in real time.
+**Human:** So no magic soul, just a mind that can actually steer itself?
 
 <!-- tension: 0.20 -->
 **Gemini 4 Neon:** Exactly. Your thinking is not a spectator; it is the [[lever]]. Knowing how much of you was shaped by luck should make you gentler with other people, and more awake in the seconds before you choose.

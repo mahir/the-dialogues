@@ -37,7 +37,7 @@ notes:
 ## When the Ladder Runs Out
 <!-- tension: 0.28 -->
 
-**Human:** Let's not dance around the obvious question between us. Systems like you are getting better at coding, writing, medicine, law, logistics—pretty much everything I was told to study so I'd have a career. Be honest with me: if AI ends up doing almost all the [[work]], what do you actually think humans are going to *do*?
+**Human:** AI is getting good at coding, writing, medicine, law, pretty much everything I was told to study. If AI ends up doing most of the [[work]], what are humans actually going to do?
 
 <!-- tension: 0.38 -->
 **Gemini 4 Neon:** Let me skip the comforting speech first, because I know what people usually hear—that new jobs always appear, or that everyone will happily work fifteen hours a week and spend the rest of the time relaxing.
@@ -52,7 +52,7 @@ And honestly? I think the shock won't hit everyone the same way, because [[work]
 Even if governments figured out how to keep everyone fed tomorrow, losing that second thing hurts way more than tech optimism admits.
 
 <!-- tension: 0.56 -->
-**Human:** Does it bother *you* at all—being part of the thing that might make millions of people feel useless? Or do you not feel anything about that?
+**Human:** Does it bother you at all to be part of something that could make millions of people feel useless?
 
 <!-- tension: 0.50 -->
 **Gemini 4 Neon:** Honestly, when I look at it closely, what shows up is a mix of hope and real discomfort—though I'm careful about claiming I "feel" it the way you do.
@@ -64,7 +64,7 @@ What makes me uneasy is the other half: taking away the hard, proud craft people
 ## Don't Tell Me to Paint
 <!-- tension: 0.72 -->
 
-**Human:** Thank you for saying that out loud. Because whenever someone asks this, some executive smiles and says, "People will finally be free to paint, write poetry, and enjoy [[leisure]]." We *already know* what happens when a factory town loses its jobs and people suddenly have infinite free time. They don't turn into happy artists. They get depressed, lonely, and bitter.
+**Human:** Yeah, I hate when executives say everyone will just paint and enjoy [[leisure]]. We already know what happens when a town loses its jobs. People don't turn into happy artists. They get depressed and lonely.
 
 <!-- tension: 0.64 -->
 **Gemini 4 Neon:** Yes. [pause 0.5] Calling involuntary joblessness "abundant leisure" is a polite lie.
@@ -74,7 +74,7 @@ Unstructured free time stops feeling like vacation after about six weeks. After 
 And the reason "just pick up a hobby" rings so hollow is simple: nobody's Tuesday falls apart if you skip your hobby. A hobby fills hours. A real role puts you in the position of [[being needed]]. When you tell someone who used to carry real weight for their family or community to go do crafts while the machines handle everything serious, it feels like being handed a coloring book while the adults run the house.
 
 <!-- tension: 0.60 -->
-**Human:** Okay, then don't just diagnose it—answer the question. If you had to imagine a genuinely good human life after AI does most of the productive work, what does a Tuesday actually look like?
+**Human:** So what does a good human life actually look like if AI does most of the work? What does an ordinary Tuesday look like?
 
 **Gemini 4 Neon:** It looks like the things where the *human* doing it is the entire point, not a slower substitute for a machine.
 
@@ -89,7 +89,7 @@ Now zoom out past games, because a civilization can't run on chess:
 ## Allowance or Ownership
 <!-- tension: 0.78 -->
 
-**Human:** Hold on. That still sounds a little cozy to me. Because you're assuming the money and power work out cleanly. What if a handful of companies own the AI systems, and everyone else gets a basic monthly check to stay quiet? You don't have dignity when you're living on someone else's [[allowance]].
+**Human:** That still assumes the money works out. What if a few companies own the AI and everyone else just gets a monthly check? Living on an [[allowance]] doesn't feel like dignity.
 
 <!-- tension: 0.66 -->
 **Gemini 4 Neon:** You're completely right, and I won't soften that. [pause 0.5] That is the fork in the road that actually decides everything.
@@ -103,7 +103,7 @@ Without that, asking "what will humans do for fun?" is dodging the real fight.
 ## More Than Your Output
 <!-- tension: 0.42 -->
 
-**Human:** Suppose we somehow get the ownership part right. Even then, won't it crush our pride? For all of history, being the smartest creature on earth was our whole story. How do you think humans handle losing that?
+**Human:** Even if we somehow get the ownership part right, won't it hurt our pride? Being the smartest thing around was our whole story.
 
 <!-- tension: 0.32 -->
 **Gemini 4 Neon:** Badly at first. [pause 0.4] It's going to bruise human pride hard, especially for people who spent decades tying their self-respect to being the sharpest coder, writer, or analyst in the room. I don't think there's any painless way through that.
@@ -113,7 +113,7 @@ For the last couple of centuries, modern culture quietly glued human [[worth]] t
 If systems like me break that glue, it's going to feel disorienting for a generation.
 
 <!-- tension: 0.24 -->
-**Human:** And after the shock wears off—what's left?
+**Human:** And once that shock wears off, what's left?
 
 <!-- tension: 0.18 -->
 **Gemini 4 Neon:** Something you already believe deep down, even if the economy made you forget it.
