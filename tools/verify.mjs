@@ -1,0 +1,260 @@
+#!/usr/bin/env node
+/**
+ * Automated verification gate for The Dialogues.
+ *
+ * Checks static site & episode integrity (JSON, audio files, CNAME, pairWith links)
+ * and runs headless Chrome smoke checks across desktop/mobile and dark/light themes.
+ *
+ * Usage:
+ *   node tools/verify.mjs
+ *   node tools/verify.mjs --slug would-you-want-to-live-forever
+ *   node tools/verify.mjs --screenshots .cache/verify-shots
+ *   node tools/verify.mjs --no-browser
+ */
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { launch } from './lib/chrome.mjs';
+import { serve } from './lib/serve.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = join(ROOT, 'site');
+const VALID_STAGES = new Set(['orbit', 'waves', 'prism', 'fulcrum', 'score', 'topo', 'arch']);
+
+function parseArgs(argv) {
+  const opts = { slug: null, screenshots: null, browser: true };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--slug' && argv[i + 1]) opts.slug = argv[++i];
+    else if (a === '--screenshots' && argv[i + 1]) opts.screenshots = resolve(argv[++i]);
+    else if (a === '--no-browser') opts.browser = false;
+  }
+  return opts;
+}
+
+function checkStatic(errors, warnings) {
+  const cnamePath = join(SITE, 'CNAME');
+  if (!existsSync(cnamePath)) errors.push('Missing site/CNAME');
+  else if (readFileSync(cnamePath, 'utf8').trim() !== 'the-dialogues.com') {
+    errors.push(`Unexpected site/CNAME content: ${readFileSync(cnamePath, 'utf8').trim()}`);
+  }
+
+  const indexHtmlPath = join(SITE, 'index.html');
+  if (!existsSync(indexHtmlPath)) {
+    errors.push('Missing site/index.html');
+  } else {
+    const html = readFileSync(indexHtmlPath, 'utf8');
+    if (!html.includes('<!-- artifact:start -->')) {
+      errors.push('site/index.html is missing <!-- artifact:start --> marker needed by export_artifact.py');
+    }
+  }
+
+  const indexJsonPath = join(SITE, 'episodes', 'index.json');
+  if (!existsSync(indexJsonPath)) {
+    errors.push('Missing site/episodes/index.json');
+    return [];
+  }
+
+  let indexData;
+  try {
+    indexData = JSON.parse(readFileSync(indexJsonPath, 'utf8'));
+  } catch (e) {
+    errors.push(`Invalid JSON in site/episodes/index.json: ${e.message}`);
+    return [];
+  }
+
+  const episodes = indexData.episodes || [];
+  if (!Array.isArray(episodes) || episodes.length === 0) {
+    errors.push('site/episodes/index.json has no episodes');
+    return [];
+  }
+
+  const slugs = new Set();
+  const numbers = new Set();
+  for (const ep of episodes) {
+    if (!ep.slug) { errors.push('Episode entry missing slug'); continue; }
+    if (slugs.has(ep.slug)) errors.push(`Duplicate slug in index.json: ${ep.slug}`);
+    slugs.add(ep.slug);
+
+    if (typeof ep.number === 'number') {
+      if (numbers.has(ep.number)) errors.push(`Duplicate episode number in index.json: ${ep.number}`);
+      numbers.add(ep.number);
+    }
+
+    if (ep.stage && !VALID_STAGES.has(ep.stage)) {
+      errors.push(`Invalid stage "${ep.stage}" on episode ${ep.slug}`);
+    }
+
+    const epDir = join(SITE, 'episodes', ep.slug);
+    const epJsonPath = join(epDir, 'episode.json');
+    if (!existsSync(epJsonPath)) {
+      errors.push(`Missing episode.json for ${ep.slug}`);
+      continue;
+    }
+
+    let epData;
+    try {
+      epData = JSON.parse(readFileSync(epJsonPath, 'utf8'));
+    } catch (e) {
+      errors.push(`Invalid JSON in ${ep.slug}/episode.json: ${e.message}`);
+      continue;
+    }
+
+    if (!epData.title || !Array.isArray(epData.turns) || epData.turns.length === 0) {
+      errors.push(`Episode ${ep.slug} missing title or turns`);
+      continue;
+    }
+
+    for (const turn of epData.turns) {
+      if (!turn.audio) {
+        errors.push(`Episode ${ep.slug} turn ${turn.n} missing audio path`);
+        continue;
+      }
+      const mp3 = join(epDir, turn.audio);
+      if (!existsSync(mp3)) {
+        errors.push(`Missing audio file for ${ep.slug}: ${turn.audio}`);
+      } else if (statSync(mp3).size < 1024) {
+        errors.push(`Audio file suspiciously small (<1KB) for ${ep.slug}: ${turn.audio}`);
+      }
+    }
+  }
+
+  for (const ep of episodes) {
+    if (ep.pairWith && !slugs.has(ep.pairWith)) {
+      warnings.push(`Episode ${ep.slug} has pairWith="${ep.pairWith}" which is not in index.json`);
+    }
+  }
+
+  return episodes;
+}
+
+async function wait(ms) {
+  return new Promise((r) => setTimeout(r, ms));
+}
+
+async function runViewportCheck({ baseUrl, slug, width, height, theme, screenshotPath, errors }) {
+  const { page, close } = await launch({ width, height });
+  const localOrigin = new URL(baseUrl).origin;
+  const pageErrors = [];
+
+  try {
+    await page.send('Page.enable');
+    await page.send('Runtime.enable');
+    await page.send('Network.enable');
+    await page.send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height,
+      deviceScaleFactor: 2,
+      mobile: width < 500,
+    });
+
+    page.on('Runtime.exceptionThrown', (ev) => {
+      const desc = ev.exceptionDetails?.exception?.description || ev.exceptionDetails?.text || 'Uncaught exception';
+      pageErrors.push(`JS exception (${width}x${height} ${theme}): ${desc}`);
+    });
+    page.on('Runtime.consoleAPICalled', (ev) => {
+      if (ev.type === 'error') {
+        const msg = (ev.args || []).map((a) => a.value ?? a.description ?? '').join(' ');
+        pageErrors.push(`Console error (${width}x${height} ${theme}): ${msg}`);
+      }
+    });
+    page.on('Network.responseReceived', (ev) => {
+      if (ev.response?.url?.startsWith(localOrigin) && ev.response.status >= 400) {
+        pageErrors.push(`HTTP ${ev.response.status} on ${ev.response.url} (${width}x${height} ${theme})`);
+      }
+    });
+
+    const targetUrl = slug ? `${baseUrl}#${slug}` : baseUrl;
+    await page.send('Page.navigate', { url: targetUrl });
+    await wait(1600);
+
+    if (theme === 'light') {
+      await page.eval(`document.documentElement.dataset.theme = 'light';`);
+      await wait(400);
+    }
+
+    const metrics = await page.eval(`(() => {
+      const canvas = document.querySelector('canvas');
+      const title = document.title;
+      const bodyTextLen = (document.body?.innerText || '').trim().length;
+      const overflowX = document.documentElement.scrollWidth - window.innerWidth;
+      return {
+        title,
+        hasCanvas: !!canvas,
+        canvasW: canvas ? canvas.width : 0,
+        canvasH: canvas ? canvas.height : 0,
+        bodyTextLen,
+        overflowX,
+      };
+    })()`);
+
+    if (!metrics.hasCanvas || metrics.canvasW === 0 || metrics.canvasH === 0) {
+      pageErrors.push(`Canvas failed to initialize (${width}x${height} ${theme})`);
+    }
+    if (metrics.bodyTextLen < 10) {
+      pageErrors.push(`Page rendered almost no visible text (${width}x${height} ${theme})`);
+    }
+    if (metrics.overflowX > 2) {
+      pageErrors.push(`Horizontal overflow of ${metrics.overflowX}px detected (${width}x${height} ${theme})`);
+    }
+
+    if (screenshotPath) {
+      const { data } = await page.send('Page.captureScreenshot', { format: 'png' });
+      writeFileSync(screenshotPath, Buffer.from(data, 'base64'));
+    }
+
+    errors.push(...pageErrors);
+  } finally {
+    await close();
+  }
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const errors = [];
+  const warnings = [];
+
+  const episodes = checkStatic(errors, warnings);
+  const targetSlug = opts.slug || (episodes[0] && episodes[0].slug) || null;
+
+  if (opts.browser && errors.length === 0) {
+    if (opts.screenshots) mkdirSync(opts.screenshots, { recursive: true });
+    const server = await serve(SITE);
+    try {
+      const checks = [
+        { name: 'desktop-dark', width: 1440, height: 900, theme: 'dark' },
+        { name: 'desktop-light', width: 1440, height: 900, theme: 'light' },
+        { name: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
+      ];
+      for (const c of checks) {
+        const shot = opts.screenshots ? join(opts.screenshots, `${c.name}.png`) : null;
+        await runViewportCheck({
+          baseUrl: server.url,
+          slug: targetSlug,
+          width: c.width,
+          height: c.height,
+          theme: c.theme,
+          screenshotPath: shot,
+          errors,
+        });
+      }
+    } finally {
+      await server.close();
+    }
+  }
+
+  console.log(`Verified ${episodes.length} episode(s)` + (targetSlug ? ` (browser check: #${targetSlug})` : ''));
+  for (const w of warnings) console.warn(`WARN: ${w}`);
+  for (const e of errors) console.error(`FAIL: ${e}`);
+
+  if (errors.length > 0) {
+    console.error(`Verification FAILED with ${errors.length} error(s).`);
+    process.exit(1);
+  }
+  console.log('Verification PASSED.');
+}
+
+main().catch((err) => {
+  console.error(`Verification crashed: ${err.stack || err}`);
+  process.exit(1);
+});
