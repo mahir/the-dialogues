@@ -16,3 +16,10 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Live AI Topic:** Late-2026 AI & cryptography inflection point (frontier models probing post-quantum lattice math, accelerated PQC migration, lab restrictions on cryptanalysis vs. open scrutiny, and formal Lean proofs outgrowing human comprehension).
 - **Build & QA:** 16 turns, 1,169 words, 7.5 min audio, 12 concepts, 15 links, 3 marginalia notes. Whisper alignment 94–100% across all turns (zero flagged mismatches).
 - **Status:** Verified via `node tools/verify.mjs` and auto-merged via PR.
+
+## 2026-12-09 — Dialogue XII: Can You Trust a Mind You Cannot Read?
+- **Track:** Daily Episode
+- **Episode:** `012-can-you-trust-a-mind-you-cannot-read` (`stage: topo`, paired with `do-we-have-free-will`)
+- **Live AI Topic & Sources:** December 2026 AI monitorability & white-box interpretability shift — UK AI Security Institute (*Evidence & Trends in AI Monitorability*, Dec 2026), Anthropic / Jack Lindsey (*Transformer Circuits Interpretability Priorities*, Dec 3, 2026; Natural Language Autoencoders & Activation Oracles), and Nisbett & Wilson (1977) on post-hoc confabulation.
+- **Build & QA:** 16 turns, 1,163 words, 7.4 min audio (442.12s), 13 concepts, 22 links, 3 marginalia notes. Whisper alignment 98–100% across all turns (zero flagged mismatches).
+- **Status:** Verified via `node tools/verify.mjs` (0 errors across 12 episodes, desktop/mobile & dark/light browser checks) and auto-merged via PR.
