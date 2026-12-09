@@ -1,6 +1,6 @@
 // Serve a folder on 127.0.0.1 for the headless browser, plus an upload hook for results.
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.mp3': 'audio/mpeg', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.wav': 'audio/wav' };
@@ -20,6 +20,11 @@ export function serve(root, { onUpload } = {}) {
     const file = normalize(join(base, p));
     if (!file.startsWith(base)) { res.writeHead(403).end(); return; }
     try {
+      const st = await stat(file);
+      if (st.isDirectory()) {
+        res.writeHead(301, { location: `${url.pathname}/${url.search}` }).end();
+        return;
+      }
       const body = await readFile(file);
       res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(body);
     } catch { res.writeHead(404).end('not found'); }

@@ -1081,6 +1081,9 @@ def write_index() -> None:
         )
     eps.sort(key=lambda e: (e["number"], e["date"]), reverse=True)
     (SITE / "episodes" / "index.json").write_text(json.dumps({"episodes": eps}, ensure_ascii=False, indent=1))
+    from permalinks import write_permalinks
+
+    write_permalinks()
 
 
 def main() -> None:

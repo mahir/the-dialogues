@@ -92,6 +92,19 @@ function checkStatic(errors, warnings) {
       continue;
     }
 
+    const permalinkPath = join(SITE, ep.slug, 'index.html');
+    if (!existsSync(permalinkPath)) {
+      errors.push(`Missing permalink page site/${ep.slug}/index.html (run python3 tools/permalinks.py)`);
+    } else {
+      const phtml = readFileSync(permalinkPath, 'utf8');
+      if (!phtml.includes(`https://the-dialogues.com/${ep.slug}/`)) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing canonical URL`);
+      }
+      if (!phtml.includes('property="og:title"')) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing og:title metadata`);
+      }
+    }
+
     let epData;
     try {
       epData = JSON.parse(readFileSync(epJsonPath, 'utf8'));
@@ -164,7 +177,7 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
       }
     });
 
-    const targetUrl = slug ? `${baseUrl}#${slug}` : baseUrl;
+    const targetUrl = slug ? `${baseUrl}${slug}/` : baseUrl;
     await page.send('Page.navigate', { url: targetUrl });
     await wait(1600);
 
@@ -180,6 +193,8 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
       const overflowX = document.documentElement.scrollWidth - window.innerWidth;
       return {
         title,
+        pathname: location.pathname,
+        loadedSlug: window.__bary?.S?.slug || null,
         hasCanvas: !!canvas,
         canvasW: canvas ? canvas.width : 0,
         canvasH: canvas ? canvas.height : 0,
@@ -187,6 +202,13 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
         overflowX,
       };
     })()`);
+
+    if (slug && metrics.loadedSlug !== slug) {
+      pageErrors.push(`Expected permalink /${slug}/ to load slug "${slug}", got "${metrics.loadedSlug}" (${width}x${height} ${theme})`);
+    }
+    if (slug && metrics.pathname !== `/${slug}/`) {
+      pageErrors.push(`Expected clean permalink pathname "/${slug}/", got "${metrics.pathname}" (${width}x${height} ${theme})`);
+    }
 
     if (!metrics.hasCanvas || metrics.canvasW === 0 || metrics.canvasH === 0) {
       pageErrors.push(`Canvas failed to initialize (${width}x${height} ${theme})`);
