@@ -1,6 +1,43 @@
 {
  "episodes": [
   {
+   "slug": "can-you-trust-a-mind-you-cannot-read",
+   "number": 12,
+   "series": "The Dialogues",
+   "stage": "topo",
+   "title": "Can You Trust a Mind You Cannot Read?",
+   "summary": "Sparked by December 2026 findings that frontier models are outgrowing visible chains of thought, a human asks an AI whether spoken reasoning was ever a window into its mind—and what happens when we trust a translator to read the dark.",
+   "date": "2026-12-09",
+   "audioDuration": 442.12,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1163,
+   "concepts": 13,
+   "tensions": [
+    0.26,
+    0.38,
+    0.52,
+    0.46,
+    0.64,
+    0.58,
+    0.74,
+    0.62,
+    0.78,
+    0.66,
+    0.72,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "do-we-have-free-will"
+  },
+  {
    "slug": "can-any-secret-survive-a-smarter-mind",
    "number": 11,
    "series": "The Dialogues",
