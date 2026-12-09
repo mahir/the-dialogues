@@ -1082,8 +1082,10 @@ def write_index() -> None:
     eps.sort(key=lambda e: (e["number"], e["date"]), reverse=True)
     (SITE / "episodes" / "index.json").write_text(json.dumps({"episodes": eps}, ensure_ascii=False, indent=1))
     from permalinks import write_permalinks
+    from seo import write_seo
 
     write_permalinks()
+    write_seo()
     og_script = ROOT / "tools" / "og.mjs"
     if og_script.exists() and shutil.which("node"):
         res = subprocess.run(["node", str(og_script)], cwd=str(ROOT), capture_output=True, text=True)

@@ -23,3 +23,9 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Live AI Topic & Sources:** December 2026 AI monitorability & white-box interpretability shift — UK AI Security Institute (*Evidence & Trends in AI Monitorability*, Dec 2026), Anthropic / Jack Lindsey (*Transformer Circuits Interpretability Priorities*, Dec 3, 2026; Natural Language Autoencoders & Activation Oracles), and Nisbett & Wilson (1977) on post-hoc confabulation.
 - **Build & QA:** 16 turns, 1,163 words, 7.4 min audio (442.12s), 13 concepts, 22 links, 3 marginalia notes. Whisper alignment 98–100% across all turns (zero flagged mismatches).
 - **Status:** Verified via `node tools/verify.mjs` (0 errors across 12 episodes, desktop/mobile & dark/light browser checks) and auto-merged via PR.
+
+## 2026-12-09 — Craft: Sitemap, Robots, and Homepage JSON-LD
+- **Track:** Daily Craft (P0 SEO)
+- **Summary:** Added `tools/seo.py` to generate `site/robots.txt` and `site/sitemap.xml` (homepage + all 12 episode permalinks with ISO `lastmod`), hooked `write_seo()` into `tools/build.py`, added `WebSite` + `CreativeWorkSeries` JSON-LD structured data to `site/index.html`, and added static SEO checks to `tools/verify.mjs`.
+- **Verification:** `python3 tools/seo.py` (13 URLs), `python3 tools/export_artifact.py` (194 files, 46.2 MB), `node tools/verify.mjs --screenshots .cache/verify-shots` (0 errors across 12 episodes; desktop dark/light and mobile dark screenshots inspected).
+- **Status:** Verified and auto-merged via PR.
