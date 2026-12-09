@@ -47,6 +47,16 @@ function checkStatic(errors, warnings) {
     if (!html.includes('<!-- artifact:start -->')) {
       errors.push('site/index.html is missing <!-- artifact:start --> marker needed by export_artifact.py');
     }
+    if (!html.includes('property="og:image"')) {
+      errors.push('site/index.html is missing og:image metadata');
+    }
+  }
+
+  const homeOgPath = join(SITE, 'og.png');
+  if (!existsSync(homeOgPath)) {
+    errors.push('Missing homepage OG image site/og.png (run node tools/og.mjs)');
+  } else if (statSync(homeOgPath).size < 4096) {
+    errors.push('Homepage OG image site/og.png is suspiciously small (<4KB)');
   }
 
   const indexJsonPath = join(SITE, 'episodes', 'index.json');
@@ -103,6 +113,16 @@ function checkStatic(errors, warnings) {
       if (!phtml.includes('property="og:title"')) {
         errors.push(`Permalink page site/${ep.slug}/index.html missing og:title metadata`);
       }
+      if (!phtml.includes(`https://the-dialogues.com/${ep.slug}/og.png`)) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing og:image metadata`);
+      }
+    }
+
+    const ogImgPath = join(SITE, ep.slug, 'og.png');
+    if (!existsSync(ogImgPath)) {
+      errors.push(`Missing OG image site/${ep.slug}/og.png (run node tools/og.mjs)`);
+    } else if (statSync(ogImgPath).size < 4096) {
+      errors.push(`OG image site/${ep.slug}/og.png is suspiciously small (<4KB)`);
     }
 
     let epData;

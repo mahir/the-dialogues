@@ -1084,6 +1084,13 @@ def write_index() -> None:
     from permalinks import write_permalinks
 
     write_permalinks()
+    og_script = ROOT / "tools" / "og.mjs"
+    if og_script.exists() and shutil.which("node"):
+        res = subprocess.run(["node", str(og_script)], cwd=str(ROOT), capture_output=True, text=True)
+        if res.returncode == 0 and res.stdout.strip():
+            print(f"  {res.stdout.strip()}")
+        elif res.returncode != 0:
+            print(f"  ! OG image generation skipped ({res.stderr.strip().splitlines()[-1] if res.stderr.strip() else res.returncode})")
 
 
 def main() -> None:

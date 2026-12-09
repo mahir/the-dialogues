@@ -78,6 +78,8 @@ def render_page(ep: dict, origin: str) -> str:
     ai_label = speakers.get("ai") or "AI"
 
     canonical = f"{origin}/{slug}/"
+    og_image = f"{origin}/{slug}/og.png"
+    og_alt = f"{title} — {series}"
     page_title = f"{title} · {series}"
     meta_line_parts = [f"Dialogue {roman(number)}"]
     if date_human:
@@ -92,6 +94,7 @@ def render_page(ep: dict, origin: str) -> str:
         "description": summary,
         "episodeNumber": number,
         "url": canonical,
+        "image": og_image,
         "isPartOf": {
             "@type": "CreativeWorkSeries",
             "name": series,
@@ -120,9 +123,16 @@ def render_page(ep: dict, origin: str) -> str:
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(summary)}">
 <meta property="og:url" content="{e(canonical)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{e(og_image)}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(og_alt)}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(page_title)}">
 <meta name="twitter:description" content="{e(summary)}">
+<meta name="twitter:image" content="{e(og_image)}">
+<meta name="twitter:image:alt" content="{e(og_alt)}">
 <script type="application/ld+json">{ld_json}</script>
 <style>
   html, body {{ margin: 0; min-height: 100%; background: #0e1013; color: #f0ede6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }}

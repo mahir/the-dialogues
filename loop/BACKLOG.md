@@ -17,15 +17,13 @@ Priority meanings:
 - [ ] **[SEO] Pre-rendered per-episode static pages (`/episodes/<slug>/index.html` or `/<slug>/index.html`) for crawlers & social previews**
   - Currently `site/index.html` is a hash-routed SPA (`#slug`), so search engines and social platforms (X, HN, Reddit, Discord) only see the generic homepage `<title>` and no episode text.
   - Generate lightweight static HTML entry pages per episode with unique `<title>`, `<meta name="description">`, OG/Twitter tags, `JSON-LD` (`PodcastEpisode` + full transcript text in semantic `<main>`/`<noscript>`), and clean redirect/handoff into the interactive player (while preserving `#slug` and `#slug-6c` deep links!).
-- [ ] **[SEO] Per-episode OG share card images (1200×630 PNG)**
-  - Generate crisp, editorial dark-mode OG preview cards per episode (title, episode Roman numeral, summary, tension curve / constellation motif) so sharing any episode link on X, HN, Slack, or iMessage looks unmistakable.
+- [x] **[SEO] Per-episode OG share card images (1200×630 PNG)** (2026-12-09 — `tools/og.mjs`, `site/og.png`, `site/<slug>/og.png`, `summary_large_image`)
 - [ ] **[SEO/Distribution] Generate an RSS / Atom feed (`site/feed.xml`)**
   - Include episode title, date, summary, canonical link, and optional enclosure/transcript excerpt so readers and aggregators can subscribe to new daily dialogues.
 
 ## P1 — UX, Visual Lenses, Mobile & Accessibility
 
-- [ ] **[UX/SEO] Support clean path URLs alongside hash URLs in `site/index.html`**
-  - Ensure sharing `https://the-dialogues.com/<slug>/` or `#<slug>` both open the exact episode seamlessly and update `document.title` + `history.replaceState` cleanly without breaking GitHub Pages static routing or Claude artifact export.
+- [x] **[UX/SEO] Support clean path URLs alongside hash URLs in `site/index.html`** (2026-12-08)
 - [ ] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes**
   - Use `tools/verify.mjs --screenshots` across desktop and mobile viewports to inspect label placement, neatline clipping, contrast, and concept star legibility across all 7 lenses.
 - [ ] **[UX/A11y] Keyboard focus, ARIA live regions, and screen-reader semantics**
