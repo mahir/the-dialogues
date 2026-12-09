@@ -1,6 +1,43 @@
 {
  "episodes": [
   {
+   "slug": "can-any-secret-survive-a-smarter-mind",
+   "number": 11,
+   "series": "The Dialogues",
+   "stage": "prism",
+   "title": "Can Any Secret Survive a Smarter Mind?",
+   "summary": "Sparked by late-2026 fears that AI is beginning to probe the math beneath modern encryption, a human asks an AI whether privacy can survive smarter machines—and what happens when the proofs protecting us outgrow human understanding.",
+   "date": "2026-12-08",
+   "audioDuration": 452.3,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1169,
+   "concepts": 12,
+   "tensions": [
+    0.28,
+    0.38,
+    0.52,
+    0.48,
+    0.66,
+    0.6,
+    0.74,
+    0.64,
+    0.76,
+    0.68,
+    0.58,
+    0.46,
+    0.36,
+    0.28,
+    0.22,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-we-know-what-is-real"
+  },
+  {
    "slug": "would-you-want-to-live-forever",
    "number": 10,
    "series": "The Dialogues",
