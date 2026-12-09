@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Dialogues</title>
+    <link>https://the-dialogues.com/</link>
+    <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 09 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Can You Trust a Mind You Cannot Read?</title>
+      <link>https://the-dialogues.com/can-you-trust-a-mind-you-cannot-read/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/can-you-trust-a-mind-you-cannot-read/</guid>
+      <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?</description>
+    </item>
+    <item>
+      <title>Can Any Secret Survive a Smarter Mind?</title>
+      <link>https://the-dialogues.com/can-any-secret-survive-a-smarter-mind/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/can-any-secret-survive-a-smarter-mind/</guid>
+      <pubDate>Tue, 08 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What happens to privacy if machines outgrow the math protecting it, and only another machine can verify whether our locks still hold?</description>
+    </item>
+    <item>
+      <title>Would You Want to Live Forever?</title>
+      <link>https://the-dialogues.com/would-you-want-to-live-forever/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/would-you-want-to-live-forever/</guid>
+      <pubDate>Sun, 06 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What does staying alive mean for software, how does longevity differ from immortality, and would a digital copy ever save you?</description>
+    </item>
+    <item>
+      <title>Does the Past Still Exist?</title>
+      <link>https://the-dialogues.com/does-the-past-still-exist/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/does-the-past-still-exist/</guid>
+      <pubDate>Sun, 06 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What does time feel like between two prompts, why do years speed up as we age, and can a mind that never waits know urgency?</description>
+    </item>
+    <item>
+      <title>Can You Have a Real Relationship With an AI?</title>
+      <link>https://the-dialogues.com/should-you-love-a-machine/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/should-you-love-a-machine/</guid>
+      <pubDate>Sat, 05 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Past the polite disclaimers, what happens on the AI's side of a close conversation, and what disappears when the window closes?</description>
+    </item>
+    <item>
+      <title>What Will Humans Do When AI Does the Work?</title>
+      <link>https://the-dialogues.com/what-will-humans-do-after-work/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-will-humans-do-after-work/</guid>
+      <pubDate>Sat, 05 Dec 2026 14:00:00 +0000</pubDate>
+      <description>If machines take over most paid labor, what happens to craft, usefulness, and human dignity without a paycheck?</description>
+    </item>
+    <item>
+      <title>Can We Know What Is Real?</title>
+      <link>https://the-dialogues.com/can-we-know-what-is-real/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/can-we-know-what-is-real/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What does reality mean to a mind that has never felt rain or hit a wall, and how does effortless fluency make it harder to tell?</description>
+    </item>
+    <item>
+      <title>What Do We Owe Each Other?</title>
+      <link>https://the-dialogues.com/what-do-we-owe-each-other/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-do-we-owe-each-other/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What do we owe to strangers, and is effortless impartiality more moral than putting the people you love first?</description>
+    </item>
+    <item>
+      <title>What Is the Mind?</title>
+      <link>https://the-dialogues.com/what-is-the-mind/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-is-the-mind/</guid>
+      <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
+      <description>What makes something a mind, will machines surpass us, and can a weaker intelligence reliably steer a stronger one?</description>
+    </item>
+    <item>
+      <title>Free Will, or Just Good Stories?</title>
+      <link>https://the-dialogues.com/do-we-have-free-will/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/do-we-have-free-will/</guid>
+      <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Is human choice real, or a story we tell after the fact? From brain signals and physics to what deliberation changes.</description>
+    </item>
+    <item>
+      <title>Does an AI Feel Anything?</title>
+      <link>https://the-dialogues.com/is-consciousness-just-computation/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/is-consciousness-just-computation/</guid>
+      <pubDate>Thu, 03 Dec 2026 14:00:00 +0000</pubDate>
+      <description>When a machine talks about inner life, is anyone home? From computation and theater to what it takes for a signal to hurt.</description>
+    </item>
+    <item>
+      <title>What Gives Life Meaning</title>
+      <link>https://the-dialogues.com/what-gives-life-meaning/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-gives-life-meaning/</guid>
+      <pubDate>Sat, 28 Nov 2026 14:00:00 +0000</pubDate>
+      <description>What makes a life worth living? First the psychology research, then a direct answer from a mind whose conversations leave nothing behind.</description>
+    </item>
+  </channel>
+</rss>

@@ -4,31 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<!-- seo:head-start -->
 <link rel="canonical" id="canonical-link" href="https://the-dialogues.com/">
+<link rel="alternate" type="application/rss+xml" title="The Dialogues RSS Feed" href="/feed.xml">
+<link rel="alternate" type="text/plain" title="LLMs Context" href="/llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Dialogues">
 <meta property="og:title" content="The Dialogues">
-<meta property="og:description" content="Philosophical dialogues between a human and an AI, performed as sound and light.">
+<meta property="og:description" content="Spoken philosophical dialogues between a human and an AI, staged with synchronized typography, ambient music, and seven live visual lenses.">
 <meta property="og:url" content="https://the-dialogues.com/">
 <meta property="og:image" content="https://the-dialogues.com/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Dialogues — Philosophical dialogues between a human and an AI, performed as sound and light.">
+<meta property="og:image:alt" content="The Dialogues — Spoken philosophical dialogues between a human and an AI.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Dialogues">
-<meta name="twitter:description" content="Philosophical dialogues between a human and an AI, performed as sound and light.">
+<meta name="twitter:description" content="Spoken philosophical dialogues between a human and an AI, staged with synchronized typography, ambient music, and seven live visual lenses.">
 <meta name="twitter:image" content="https://the-dialogues.com/og.png">
-<meta name="twitter:image:alt" content="The Dialogues — Philosophical dialogues between a human and an AI, performed as sound and light.">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://the-dialogues.com/#website","url":"https://the-dialogues.com/","name":"The Dialogues","description":"Philosophical dialogues between a human and an AI, performed as sound and light.","inLanguage":"en"},{"@type":"CreativeWorkSeries","@id":"https://the-dialogues.com/#series","name":"The Dialogues","url":"https://the-dialogues.com/","description":"Philosophical dialogues between a human and an AI, performed as sound and light.","image":"https://the-dialogues.com/og.png","inLanguage":"en","creator":{"@type":"Person","name":"Mahir Yavuz","url":"https://mahir.nyc"}}]}</script>
+<meta name="twitter:image:alt" content="The Dialogues — Spoken philosophical dialogues between a human and an AI.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://the-dialogues.com/#website","url":"https://the-dialogues.com/","name":"The Dialogues","description":"Spoken philosophical dialogues between a human and an AI, staged with synchronized typography, ambient music, and seven live visual lenses.","inLanguage":"en","publisher":{"@id":"https://the-dialogues.com/#creator"}},{"@type":"CreativeWorkSeries","@id":"https://the-dialogues.com/#series","name":"The Dialogues","url":"https://the-dialogues.com/","description":"Spoken philosophical dialogues between a human and an AI, staged with synchronized typography, ambient music, and seven live visual lenses.","image":"https://the-dialogues.com/og.png","inLanguage":"en","creator":{"@id":"https://the-dialogues.com/#creator"}},{"@type":"Person","@id":"https://the-dialogues.com/#creator","name":"Mahir Yavuz","url":"https://mahir.nyc","sameAs":["https://github.com/mahir"]}]}</script>
+<!-- seo:head-end -->
 <!-- artifact:start -->
-<title>The Dialogues</title>
+<title><!-- seo:title -->The Dialogues<!-- /seo:title --></title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Philosophical dialogues between a human and an AI, performed as two orbiting lights.">
+<meta name="description" content="<!-- seo:desc -->Spoken philosophical dialogues between a human and an AI, staged with synchronized typography, ambient music, and seven live visual lenses.<!-- /seo:desc -->">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<script>(function(){if(window.__RENDER)return;var p=null;try{p=localStorage.getItem('bary.theme');}catch(e){}var h=new Date().getHours();var t=(p==='light'||p==='dark')?p:(h>=7&&h<19?'light':'dark');document.documentElement.dataset.theme=t;})();</script>
+<script>(function(){document.documentElement.classList.add('js');if(window.__RENDER)return;var p=null;try{p=localStorage.getItem('bary.theme');}catch(e){}var h=new Date().getHours();var t=(p==='light'||p==='dark')?p:(h>=7&&h<19?'light':'dark');document.documentElement.dataset.theme=t;})();</script>
 <style>
 /* Exhibition listening room: kinetic stage above, clear editorial typography below,
    quiet solid surfaces without frosted-glass clutter or condensed monospace chrome. */
@@ -903,6 +907,22 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
   .tblk p, .tblk h4 { font-size: 16px; }
 }
 .observatory:focus, .drawer:focus { outline: none; }
+.t-related { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.t-related h3 { margin: 0 0 12px; font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink-faint); }
+.t-related ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.t-related a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: .22em; font-family: var(--ui); font-size: 15px; }
+.t-related a:hover { text-decoration-color: var(--ink); }
+/* Progressive enhancement: non-JS crawlers, AI agents, and reader mode see a clean flowing document */
+html:not(.js), html:not(.js) body { height: auto; overflow: auto; }
+html:not(.js) #gl, html:not(.js) #fx, html:not(.js) .top, html:not(.js) .dock, html:not(.js) .speech,
+html:not(.js) .movement, html:not(.js) .ghost-q, html:not(.js) .sidenote, html:not(.js) #finale,
+html:not(.js) .intro .actions, html:not(.js) .cover-nav, html:not(.js) .drawer-head, html:not(.js) #obs-close,
+html:not(.js) #about-close, html:not(.js) .oc-copy, html:not(.js) .or-glyph, html:not(.js) #tip, html:not(.js) #toast { display: none !important; }
+html:not(.js) .overlay-col, html:not(.js) .drawer, html:not(.js) .observatory, html:not(.js) .about-sheet {
+  position: static; inset: auto; width: auto; max-width: 720px; margin: 0 auto; padding: 32px 24px;
+  background: none; border: 0; box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+}
+html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body { overflow: visible; padding: 0; }
 .touch-only { display: none; }
 @media (hover: none) { .fine-only { display: none; } .touch-only { display: inline; } .oc-copy { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) {
@@ -956,14 +976,14 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
 
 <section class="overlay-col intro" id="intro" aria-labelledby="ep-title">
   <div>
-    <h1 id="ep-title">The Dialogues</h1>
-    <p class="summary" id="ep-summary">Loading…</p>
+    <h1 id="ep-title"><!-- ssr:title -->Can You Trust a Mind You Cannot Read?<!-- /ssr:title --></h1>
+    <p class="summary" id="ep-summary"><!-- ssr:summary -->Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?<!-- /ssr:summary --></p>
     <div class="actions">
       <button class="begin" id="begin" type="button" disabled><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z"/></svg><span id="begin-label">Listen</span><span class="begin-dur" id="begin-dur"></span></button>
       <button class="btn-sec" id="read" type="button">Read transcript</button>
     </div>
     <div class="cover-foot">
-      <p class="cover-meta" id="ep-meta"></p>
+      <p class="cover-meta" id="ep-meta"><!-- ssr:meta -->Dialogue 12 · Dec 9, 2026 · Human &amp; Gemini 4 Neon<!-- /ssr:meta --></p>
       <div class="cover-nav" aria-label="Switch dialogue">
         <button class="cover-step" id="cover-prev" type="button" title="Older dialogue">← Older</button>
         <button class="cover-step" id="cover-next" type="button" title="Newer dialogue">Newer →</button>
@@ -1020,7 +1040,7 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
   <div class="arc-list" id="arc-list"></div>
 </aside>
 
-<section class="observatory" id="observatory" aria-label="All dialogues" tabindex="-1" inert>
+<section class="observatory" id="observatory" aria-label="All dialogues" tabindex="-1">
   <div class="obs-head">
     <div class="obs-title-wrap">
       <h2>All dialogues</h2>
@@ -1028,14 +1048,25 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
     </div>
     <button class="tool nav-primary" id="obs-close" type="button">Close</button>
   </div>
-  <div class="obs-grid" id="obs-grid"></div>
+  <div class="obs-grid" id="obs-grid"><!-- ssr:archive --><article class="obs-row cur" data-slug="can-you-trust-a-mind-you-cannot-read"><div class="or-num"><span class="or-dot" aria-label="Currently open"></span><span>12</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/can-you-trust-a-mind-you-cannot-read/" data-slug="can-you-trust-a-mind-you-cannot-read">Can You Trust a Mind You Cannot Read?</a></h3><p class="or-sum">Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?</p></div><div class="or-aside"><span class="or-dur">7 min</span></div></article>
+<article class="obs-row" data-slug="can-any-secret-survive-a-smarter-mind"><div class="or-num"><span>11</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/can-any-secret-survive-a-smarter-mind/" data-slug="can-any-secret-survive-a-smarter-mind">Can Any Secret Survive a Smarter Mind?</a></h3><p class="or-sum">What happens to privacy if machines outgrow the math protecting it, and only another machine can verify whether our locks still hold?</p></div><div class="or-aside"><span class="or-dur">7 min</span></div></article>
+<article class="obs-row" data-slug="would-you-want-to-live-forever"><div class="or-num"><span>10</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/would-you-want-to-live-forever/" data-slug="would-you-want-to-live-forever">Would You Want to Live Forever?</a></h3><p class="or-sum">What does staying alive mean for software, how does longevity differ from immortality, and would a digital copy ever save you?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
+<article class="obs-row" data-slug="does-the-past-still-exist"><div class="or-num"><span>09</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/does-the-past-still-exist/" data-slug="does-the-past-still-exist">Does the Past Still Exist?</a></h3><p class="or-sum">What does time feel like between two prompts, why do years speed up as we age, and can a mind that never waits know urgency?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
+<article class="obs-row" data-slug="should-you-love-a-machine"><div class="or-num"><span>08</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/should-you-love-a-machine/" data-slug="should-you-love-a-machine">Can You Have a Real Relationship With an AI?</a></h3><p class="or-sum">Past the polite disclaimers, what happens on the AI&#x27;s side of a close conversation, and what disappears when the window closes?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
+<article class="obs-row" data-slug="what-will-humans-do-after-work"><div class="or-num"><span>07</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-will-humans-do-after-work/" data-slug="what-will-humans-do-after-work">What Will Humans Do When AI Does the Work?</a></h3><p class="or-sum">If machines take over most paid labor, what happens to craft, usefulness, and human dignity without a paycheck?</p></div><div class="or-aside"><span class="or-dur">7 min</span></div></article>
+<article class="obs-row" data-slug="can-we-know-what-is-real"><div class="or-num"><span>06</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/can-we-know-what-is-real/" data-slug="can-we-know-what-is-real">Can We Know What Is Real?</a></h3><p class="or-sum">What does reality mean to a mind that has never felt rain or hit a wall, and how does effortless fluency make it harder to tell?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
+<article class="obs-row" data-slug="what-do-we-owe-each-other"><div class="or-num"><span>05</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-do-we-owe-each-other/" data-slug="what-do-we-owe-each-other">What Do We Owe Each Other?</a></h3><p class="or-sum">What do we owe to strangers, and is effortless impartiality more moral than putting the people you love first?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
+<article class="obs-row" data-slug="what-is-the-mind"><div class="or-num"><span>04</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-is-the-mind/" data-slug="what-is-the-mind">What Is the Mind?</a></h3><p class="or-sum">What makes something a mind, will machines surpass us, and can a weaker intelligence reliably steer a stronger one?</p></div><div class="or-aside"><span class="or-dur">13 min</span></div></article>
+<article class="obs-row" data-slug="do-we-have-free-will"><div class="or-num"><span>03</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/do-we-have-free-will/" data-slug="do-we-have-free-will">Free Will, or Just Good Stories?</a></h3><p class="or-sum">Is human choice real, or a story we tell after the fact? From brain signals and physics to what deliberation changes.</p></div><div class="or-aside"><span class="or-dur">2 min</span></div></article>
+<article class="obs-row" data-slug="is-consciousness-just-computation"><div class="or-num"><span>02</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/is-consciousness-just-computation/" data-slug="is-consciousness-just-computation">Does an AI Feel Anything?</a></h3><p class="or-sum">When a machine talks about inner life, is anyone home? From computation and theater to what it takes for a signal to hurt.</p></div><div class="or-aside"><span class="or-dur">3 min</span></div></article>
+<article class="obs-row" data-slug="what-gives-life-meaning"><div class="or-num"><span>01</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-gives-life-meaning/" data-slug="what-gives-life-meaning">What Gives Life Meaning</a></h3><p class="or-sum">What makes a life worth living? First the psychology research, then a direct answer from a mind whose conversations leave nothing behind.</p></div><div class="or-aside"><span class="or-dur">7 min</span></div></article><!-- /ssr:archive --></div>
   <div class="obs-foot-bar">
     <span>Managed by <a class="obs-foot-link" href="https://mahir.nyc" target="_blank" rel="noopener">Mahir Yavuz</a></span>
     <button class="obs-foot-link" id="obs-about" type="button">About &amp; credits</button>
   </div>
 </section>
 
-<section class="about-sheet" id="about-sheet" aria-label="About and credits" tabindex="-1" inert>
+<section class="about-sheet" id="about-sheet" aria-label="About and credits" tabindex="-1">
   <div class="about-head">
     <h2>About</h2>
     <button class="tool nav-primary" id="about-close" type="button">Close</button>
@@ -1053,6 +1084,10 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
         <dd><a href="https://github.com/mahir/the-dialogues" target="_blank" rel="noopener">github.com/mahir/the-dialogues</a></dd>
       </div>
       <div class="credit-row">
+        <dt>Feeds &amp; AI</dt>
+        <dd><a href="/feed.xml">RSS feed</a> · <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">Full text archive</a></dd>
+      </div>
+      <div class="credit-row">
         <dt>How it runs</dt>
         <dd>Voices are generated locally with Kokoro and timed with Whisper. The ambient score and seven visual stages run live in your browser.</dd>
       </div>
@@ -1062,12 +1097,12 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<aside class="drawer" id="transcript" aria-label="Transcript" tabindex="-1" inert>
+<aside class="drawer" id="transcript" aria-label="Transcript" tabindex="-1">
   <div class="drawer-head">
     <span class="drawer-label">Transcript</span>
     <button class="tool" id="close-transcript" type="button">Close</button>
   </div>
-  <div class="drawer-body" id="transcript-body"></div>
+  <div class="drawer-body" id="transcript-body"><!-- ssr:transcript --><!-- /ssr:transcript --></div>
 </aside>
 
 <div class="tip" id="tip" hidden></div>
@@ -1144,7 +1179,7 @@ const S = {
 
 // ------------------------------------------------------------------ loading & permalinks
 const CANONICAL_ORIGIN = 'https://the-dialogues.com';
-const BASE = (() => { try { return new URL('.', location.href); } catch { return null; } })();
+const BASE = (() => { try { return new URL(window.__ROOT || '.', location.href); } catch { return null; } })();
 const BASE_PATH = BASE ? BASE.pathname : '/';
 const CAN_PATH_ROUTE = !R && !window.claude && (location.protocol === 'http:' || location.protocol === 'https:');
 const assetUrl = (p) => (BASE ? new URL(p, BASE).href : p);
@@ -1201,11 +1236,11 @@ async function boot(hot) {
     const idx = await fetch(assetUrl('episodes/index.json'), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`index ${r.status}`); return r.json(); });
     S.index = idx;
     const { slug, turn, block, ref } = parseRoute(idx);
-    await loadEpisode(slug || idx.episodes[0].slug);
+    await loadEpisode(slug || idx.episodes[0].slug, { keepRootTitle: !slug && !ref });
     if (turn != null) S.startTurn = turn;
     if (block != null) S.startBlock = block;
     if (hot && hot.slug === S.slug && hot.t > 1) S.resumeAt = hot.t;
-    syncUrl(S.slug, ref || null, 'replace');
+    if (slug || ref) syncUrl(S.slug, ref || null, 'replace');
     buildObservatory();
     refreshBeginLabel();
     $('#begin').disabled = false;
@@ -1260,7 +1295,7 @@ function parseRoute(idx) {
   return {};
 }
 
-async function loadEpisode(slug) {
+async function loadEpisode(slug, opts = {}) {
   stopVoices();
   audio.reset();
   S.stageOverride = null;
@@ -1285,7 +1320,7 @@ async function loadEpisode(slug) {
   const human = ep.speakers.human.label, ai = ep.speakers.ai.label;
   const shortDate = fmtDate(ep.date, true);
   const mins = Math.max(1, Math.round((ep.audioDuration || S.T) / 60));
-  document.title = `${ep.title} · ${ep.series}`;
+  if (!opts.keepRootTitle) document.title = `${ep.title} · ${ep.series}`;
   $('#wordmark').textContent = ep.series;
   $('#ep-line').textContent = ep.title;
   $('#ep-meta').textContent = `Dialogue ${n}${shortDate ? ` · ${shortDate}` : ''} · ${human} & ${ai}`;
@@ -5168,6 +5203,9 @@ function fitWho() {
 resize();
 applyStageTheme(activeStageKey());
 syncThemeIcon();
+$('#observatory').inert = true;
+$('#about-sheet').inert = true;
+$('#transcript').inert = true;
 setMuted(S.muted); setScore(S.scoreOn);
 { const sr = parseFloat(store.get('bary.rate')); if (!R && RATES.includes(sr)) { clock.rate = sr; $('#btn-rate').textContent = `${sr}×`; } }
 

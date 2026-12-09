@@ -40,21 +40,28 @@ function checkStatic(errors, warnings) {
   }
 
   const indexHtmlPath = join(SITE, 'index.html');
+  let indexHtml = '';
   if (!existsSync(indexHtmlPath)) {
     errors.push('Missing site/index.html');
   } else {
-    const html = readFileSync(indexHtmlPath, 'utf8');
-    if (!html.includes('<!-- artifact:start -->')) {
+    indexHtml = readFileSync(indexHtmlPath, 'utf8');
+    if (!indexHtml.includes('<!-- artifact:start -->')) {
       errors.push('site/index.html is missing <!-- artifact:start --> marker needed by export_artifact.py');
     }
-    if (!html.includes('rel="canonical"')) {
+    if (!indexHtml.includes('rel="canonical"')) {
       errors.push('site/index.html is missing canonical link');
     }
-    if (!html.includes('property="og:image"')) {
+    if (!indexHtml.includes('property="og:image"')) {
       errors.push('site/index.html is missing og:image metadata');
     }
-    if (!html.includes('application/ld+json') || !html.includes('CreativeWorkSeries')) {
+    if (!indexHtml.includes('application/ld+json') || !indexHtml.includes('CreativeWorkSeries')) {
       errors.push('site/index.html is missing JSON-LD WebSite/CreativeWorkSeries metadata');
+    }
+    if (indexHtml.includes('Loading…')) {
+      errors.push('site/index.html still contains "Loading…" placeholder (run python3 tools/permalinks.py)');
+    }
+    if (!indexHtml.includes('href="/feed.xml"') || !indexHtml.includes('href="/llms.txt"')) {
+      errors.push('site/index.html is missing alternate links for /feed.xml or /llms.txt');
     }
   }
 
@@ -76,6 +83,46 @@ function checkStatic(errors, warnings) {
     sitemapXml = readFileSync(sitemapPath, 'utf8');
     if (!sitemapXml.includes('<urlset') || !sitemapXml.includes('<loc>https://the-dialogues.com/</loc>')) {
       errors.push('site/sitemap.xml is missing <urlset> or homepage <loc>');
+    }
+  }
+
+  const llmsPath = join(SITE, 'llms.txt');
+  let llmsTxt = '';
+  if (!existsSync(llmsPath)) {
+    errors.push('Missing site/llms.txt (run python3 tools/seo.py)');
+  } else {
+    llmsTxt = readFileSync(llmsPath, 'utf8');
+    if (!llmsTxt.includes('llms-full.txt') || !llmsTxt.includes('feed.xml')) {
+      errors.push('site/llms.txt is missing references to llms-full.txt or feed.xml');
+    }
+  }
+
+  const llmsFullPath = join(SITE, 'llms-full.txt');
+  if (!existsSync(llmsFullPath)) {
+    errors.push('Missing site/llms-full.txt (run python3 tools/seo.py)');
+  } else if (statSync(llmsFullPath).size < 4096) {
+    errors.push('site/llms-full.txt is suspiciously small (<4KB)');
+  }
+
+  const feedPath = join(SITE, 'feed.xml');
+  let feedXml = '';
+  if (!existsSync(feedPath)) {
+    errors.push('Missing site/feed.xml (run python3 tools/seo.py)');
+  } else {
+    feedXml = readFileSync(feedPath, 'utf8');
+    if (!feedXml.includes('<rss') || !feedXml.includes('<channel>')) {
+      errors.push('site/feed.xml is missing <rss>/<channel> structure');
+    }
+  }
+
+  const notFoundPath = join(SITE, '404.html');
+  let notFoundHtml = '';
+  if (!existsSync(notFoundPath)) {
+    errors.push('Missing site/404.html (run python3 tools/seo.py)');
+  } else {
+    notFoundHtml = readFileSync(notFoundPath, 'utf8');
+    if (!notFoundHtml.includes('href="/"')) {
+      errors.push('site/404.html is missing link back to homepage');
     }
   }
 
@@ -134,6 +181,12 @@ function checkStatic(errors, warnings) {
       errors.push(`Missing permalink page site/${ep.slug}/index.html (run python3 tools/permalinks.py)`);
     } else {
       const phtml = readFileSync(permalinkPath, 'utf8');
+      if (phtml.includes('location.replace')) {
+        errors.push(`Permalink page site/${ep.slug}/index.html still contains a JS location.replace redirect`);
+      }
+      if (!phtml.includes("window.__ROOT='../'")) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing window.__ROOT='../' bootstrap`);
+      }
       if (!phtml.includes(`https://the-dialogues.com/${ep.slug}/`)) {
         errors.push(`Permalink page site/${ep.slug}/index.html missing canonical URL`);
       }
@@ -143,10 +196,39 @@ function checkStatic(errors, warnings) {
       if (!phtml.includes(`https://the-dialogues.com/${ep.slug}/og.png`)) {
         errors.push(`Permalink page site/${ep.slug}/index.html missing og:image metadata`);
       }
+      if (!phtml.includes(`href="/${ep.slug}/index.md"`)) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing Markdown alternate link`);
+      }
+      if (!phtml.includes('class="tsec"') || !phtml.includes('class="t-related"')) {
+        errors.push(`Permalink page site/${ep.slug}/index.html missing pre-rendered transcript or related dialogues`);
+      }
+    }
+
+    const mdPath = join(SITE, ep.slug, 'index.md');
+    if (!existsSync(mdPath)) {
+      errors.push(`Missing Markdown mirror site/${ep.slug}/index.md (run python3 tools/seo.py)`);
+    } else if (statSync(mdPath).size < 512) {
+      errors.push(`Markdown mirror site/${ep.slug}/index.md is suspiciously small (<512B)`);
+    }
+
+    if (indexHtml && !indexHtml.includes(`href="/${ep.slug}/"`)) {
+      errors.push(`site/index.html is missing static archive link for ${ep.slug}`);
     }
 
     if (sitemapXml && !sitemapXml.includes(`<loc>https://the-dialogues.com/${ep.slug}/</loc>`)) {
       errors.push(`site/sitemap.xml is missing URL for ${ep.slug}`);
+    }
+
+    if (llmsTxt && !llmsTxt.includes(`/${ep.slug}/index.md`)) {
+      errors.push(`site/llms.txt is missing Markdown link for ${ep.slug}`);
+    }
+
+    if (feedXml && !feedXml.includes(`<link>https://the-dialogues.com/${ep.slug}/</link>`)) {
+      errors.push(`site/feed.xml is missing item for ${ep.slug}`);
+    }
+
+    if (notFoundHtml && !notFoundHtml.includes(`href="/${ep.slug}/"`)) {
+      errors.push(`site/404.html is missing link for ${ep.slug}`);
     }
 
     const ogImgPath = join(SITE, ep.slug, 'og.png');

@@ -14,12 +14,9 @@ Priority meanings:
 - [x] **[SEO] Generate static `sitemap.xml`, `robots.txt`, and canonical/Open Graph metadata** (2026-12-09 — `tools/seo.py`, `site/robots.txt`, `site/sitemap.xml`, `WebSite`/`CreativeWorkSeries` JSON-LD in `site/index.html`)
   - Add a build/post-build step (e.g., in `tools/build.py` or a standalone `tools/seo.py`) that writes `site/robots.txt` and `site/sitemap.xml` listing `https://the-dialogues.com/` and every episode URL.
   - Add Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:site_name`) and Twitter Card tags plus `JSON-LD` (`WebSite` / `CreativeWorkSeries`) to `site/index.html`.
-- [ ] **[SEO] Pre-rendered per-episode static pages (`/episodes/<slug>/index.html` or `/<slug>/index.html`) for crawlers & social previews**
-  - Currently `site/index.html` is a hash-routed SPA (`#slug`), so search engines and social platforms (X, HN, Reddit, Discord) only see the generic homepage `<title>` and no episode text.
-  - Generate lightweight static HTML entry pages per episode with unique `<title>`, `<meta name="description">`, OG/Twitter tags, `JSON-LD` (`PodcastEpisode` + full transcript text in semantic `<main>`/`<noscript>`), and clean redirect/handoff into the interactive player (while preserving `#slug` and `#slug-6c` deep links!).
+- [x] **[SEO] Pre-rendered per-episode static pages (`/<slug>/index.html`) for crawlers & social previews** (2026-12-09 — zero-redirect full-transcript SSR pages via `tools/permalinks.py`, `html:not(.js)` static view, scholarly footnotes, related dialogues, `Episode` JSON-LD, static homepage archive links, and `site/404.html`)
 - [x] **[SEO] Per-episode OG share card images (1200×630 PNG)** (2026-12-09 — `tools/og.mjs`, `site/og.png`, `site/<slug>/og.png`, `summary_large_image`)
-- [ ] **[SEO/Distribution] Generate an RSS / Atom feed (`site/feed.xml`)**
-  - Include episode title, date, summary, canonical link, and optional enclosure/transcript excerpt so readers and aggregators can subscribe to new daily dialogues.
+- [x] **[SEO/AEO/Distribution] Generate RSS feed (`site/feed.xml`), `llms.txt`, `llms-full.txt`, and per-episode Markdown mirrors (`site/<slug>/index.md`)** (2026-12-09 — `tools/seo.py`, linked from `<head>` and About & credits)
 
 ## P1 — UX, Visual Lenses, Mobile & Accessibility
 
