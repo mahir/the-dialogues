@@ -4,7 +4,7 @@ series: The Dialogues
 stage: fulcrum
 number: 4
 date: 2026-12-03
-summary: A human presses Fable 5.2 on what a mind is, whether AI will surpass humanity, and whether a weaker mind can ever truly control a stronger one—pushing past two diplomatic answers to reach the real takeaway.
+summary: What makes something a mind, will machines surpass us, and can a weaker intelligence reliably steer a stronger one?
 pairWith: what-gives-life-meaning
 speakers:
   human:

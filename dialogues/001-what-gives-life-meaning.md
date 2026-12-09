@@ -3,7 +3,7 @@ title: What Gives Life Meaning
 series: The Dialogues
 number: 1
 date: 2026-11-28
-summary: A human asks what makes a life feel worth living. The AI answers first with the research, then with a view of its own, from a mind whose conversations leave nothing behind.
+summary: What makes a life worth living? First the psychology research, then a direct answer from a mind whose conversations leave nothing behind.
 speakers:
   human:
     label: Human

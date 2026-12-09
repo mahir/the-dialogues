@@ -4,7 +4,7 @@ series: The Dialogues
 stage: arch
 number: 5
 date: 2026-12-04
-summary: A human asks an AI what we really owe to strangers—and whether an AI's effortless impartiality makes it more moral than a human who puts their own family first.
+summary: What do we owe to strangers, and is effortless impartiality more moral than putting the people you love first?
 pairWith: what-gives-life-meaning
 speakers:
   human:

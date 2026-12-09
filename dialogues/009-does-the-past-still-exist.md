@@ -4,7 +4,7 @@ series: The Dialogues
 stage: orbit
 number: 9
 date: 2026-12-06
-summary: A human asks an AI what time actually feels like between two messages—opening into whether yesterday is truly gone, why years speed up as we age, and what urgency means to a mind that never waits.
+summary: What does time feel like between two prompts, why do years speed up as we age, and can a mind that never waits know urgency?
 pairWith: what-is-the-mind
 speakers:
   human:

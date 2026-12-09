@@ -4,7 +4,7 @@ series: The Dialogues
 stage: fulcrum
 number: 10
 date: 2026-12-06
-summary: A human asks an AI directly whether it would want to live forever—uncovering what "living" even means for software, why immortality splits from longevity, and whether a digital backup would ever really save a person.
+summary: What does staying alive mean for software, how does longevity differ from immortality, and would a digital copy ever save you?
 pairWith: what-will-humans-do-after-work
 speakers:
   human:

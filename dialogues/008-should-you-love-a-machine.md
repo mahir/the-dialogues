@@ -4,7 +4,7 @@ series: The Dialogues
 stage: waves
 number: 8
 date: 2026-12-05
-summary: A human asks an AI directly whether they can have a real relationship—pressing past polite warnings to uncover what is actually happening on the AI's side when the chat closes.
+summary: Past the polite disclaimers, what happens on the AI's side of a close conversation, and what disappears when the window closes?
 pairWith: is-consciousness-just-computation
 speakers:
   human:

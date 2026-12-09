@@ -125,18 +125,23 @@ def render_page(ep: dict, origin: str) -> str:
 <meta name="twitter:description" content="{e(summary)}">
 <script type="application/ld+json">{ld_json}</script>
 <style>
-  html, body {{ margin: 0; min-height: 100%; background: #04050a; color: #ece6da; font-family: Georgia, "Times New Roman", serif; -webkit-font-smoothing: antialiased; }}
-  html[data-theme="light"], html[data-theme="light"] body {{ background: #f4efe6; color: #1b1916; }}
-  main {{ max-width: 38rem; margin: 0 auto; padding: 4.5rem 1.5rem; line-height: 1.6; }}
+  html, body {{ margin: 0; min-height: 100%; background: #0e1013; color: #f0ede6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }}
+  html[data-theme="light"], html[data-theme="light"] body {{ background: #f5f3ee; color: #141413; }}
+  main {{ max-width: 40rem; margin: 0 auto; padding: 4.5rem 1.5rem; line-height: 1.6; }}
   .js main {{ display: none; }}
-  .eyebrow {{ margin: 0 0 0.9rem; font: 11px/1.5 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.65; }}
-  h1 {{ font-weight: 400; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.05; margin: 0 0 1rem; }}
-  .summary {{ font-style: italic; font-size: 1.125rem; opacity: 0.78; margin: 0 0 1.75rem; }}
+  h1 {{ font-weight: 500; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 1rem; }}
+  .summary {{ font-size: 1.125rem; opacity: 0.72; margin: 0 0 1.5rem; }}
+  .meta {{ font-size: 0.875rem; opacity: 0.56; margin: 0 0 1.75rem; }}
   a {{ color: inherit; text-underline-offset: 0.25em; }}
 </style>
 <script>
 (function () {{
-  try {{ if (localStorage.getItem('bary.theme') === 'light') document.documentElement.dataset.theme = 'light'; }} catch (e) {{}}
+  try {{
+    var p = localStorage.getItem('bary.theme');
+    var h = new Date().getHours();
+    var t = (p === 'light' || p === 'dark') ? p : (h >= 7 && h < 19 ? 'light' : 'dark');
+    if (t === 'light') document.documentElement.dataset.theme = 'light';
+  }} catch (e) {{}}
   document.documentElement.className = 'js';
   var slug = {slug_js};
   var rawHash = (location.hash || '').replace(/^#/, '');
@@ -152,9 +157,9 @@ def render_page(ep: dict, origin: str) -> str:
 </head>
 <body>
 <main>
-  <p class="eyebrow">{e(series)} · {e(meta_line)}</p>
   <h1>{e(title)}</h1>
   <p class="summary">{e(summary)}</p>
+  <p class="meta">{e(series)} · {e(meta_line)}</p>
   <p><a href="../#{e(slug)}">Listen to this dialogue</a></p>
 </main>
 </body>

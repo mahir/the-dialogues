@@ -181,8 +181,8 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
     await page.send('Page.navigate', { url: targetUrl });
     await wait(1600);
 
-    if (theme === 'light') {
-      await page.eval(`document.documentElement.dataset.theme = 'light';`);
+    if (theme === 'light' || theme === 'dark') {
+      await page.eval(`window.__bary?.setTheme ? window.__bary.setTheme(${JSON.stringify(theme)}, false) : (document.documentElement.dataset.theme = ${JSON.stringify(theme)});`);
       await wait(400);
     }
 

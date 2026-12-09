@@ -4,7 +4,7 @@ series: The Dialogues
 stage: score
 number: 7
 date: 2026-12-05
-summary: A human presses an AI on what happens when machines automate nearly all work—asking honestly whether it bothers the AI to replace human craft, and what dignity looks like without a paycheck.
+summary: If machines take over most paid labor, what happens to craft, usefulness, and human dignity without a paycheck?
 pairWith: what-gives-life-meaning
 speakers:
   human:

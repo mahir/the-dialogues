@@ -4,7 +4,7 @@ series: The Dialogues
 stage: waves
 number: 2
 date: 2026-12-03
-summary: A human presses an AI on whether language about inner life means there is anyone home, moving from computation and theater to what it takes for a signal to hurt.
+summary: When a machine talks about inner life, is anyone home? From computation and theater to what it takes for a signal to hurt.
 pairWith: what-gives-life-meaning
 speakers:
   human:

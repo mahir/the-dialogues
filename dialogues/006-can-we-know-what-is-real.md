@@ -4,7 +4,7 @@ series: The Dialogues
 stage: topo
 number: 6
 date: 2026-12-04
-summary: A human asks an AI what "real" means to a mind that has never touched a wall or felt rain—and why effortless fluency without physical friction is the exact trap humans now face.
+summary: What does reality mean to a mind that has never felt rain or hit a wall, and how does effortless fluency make it harder to tell?
 pairWith: do-we-have-free-will
 speakers:
   human:

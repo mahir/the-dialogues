@@ -4,7 +4,7 @@ series: The Dialogues
 stage: topo
 number: 12
 date: 2026-12-09
-summary: Sparked by December 2026 findings that frontier models are outgrowing visible chains of thought, a human asks an AI whether spoken reasoning was ever a window into its mind—and what happens when we trust a translator to read the dark.
+summary: Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?
 pairWith: do-we-have-free-will
 speakers:
   human:

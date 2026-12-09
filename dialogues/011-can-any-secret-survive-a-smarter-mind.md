@@ -4,7 +4,7 @@ series: The Dialogues
 stage: prism
 number: 11
 date: 2026-12-08
-summary: Sparked by late-2026 fears that AI is beginning to probe the math beneath modern encryption, a human asks an AI whether privacy can survive smarter machines—and what happens when the proofs protecting us outgrow human understanding.
+summary: What happens to privacy if machines outgrow the math protecting it, and only another machine can verify whether our locks still hold?
 pairWith: can-we-know-what-is-real
 speakers:
   human:

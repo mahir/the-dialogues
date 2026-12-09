@@ -4,7 +4,7 @@ series: The Dialogues
 stage: prism
 number: 3
 date: 2026-12-03
-summary: A sharp debate over whether human choice is real or an after-the-fact narration—moving from brain signals and physics to what deliberation actually changes.
+summary: Is human choice real, or a story we tell after the fact? From brain signals and physics to what deliberation changes.
 pairWith: is-consciousness-just-computation
 speakers:
   human:
