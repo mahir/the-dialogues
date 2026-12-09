@@ -7,7 +7,12 @@ This file is the source of truth for every automated run operating on `the-dialo
 ## 1. Editorial Voice & Dialogue Craft
 
 - **Grounded in live AI discourse:** Every new dialogue should grow out of a real, active question people are debating right now around AI (e.g., AI & cryptography, interpretability, agents & agency, synthetic data, alignment, open weights, copyright/creativity, AI in law/medicine/education, energy/infrastructure, human relationships). Check `dialogues/inbox/` first for user-supplied notes/transcripts; otherwise research live discussions across the web (HN, X, Reddit, essays, research) and cite real thinkers/papers in `notes:`.
-- **Natural human prompts, direct AI answers:** Write the `Human` turns the way a real person actually talks in a chat window (matching Dialogues I & IV): short, plain, direct questions in everyday language—no throat-clearing ("Be straight with me", "Step back for a second"), no academic name-dropping, no news-anchor recaps, no em-dash speechifying. The AI answers directly without corporate disclaimers, filler transitions, or sycophancy ("Great question!", "That's a really nuanced point").
+- **Natural human prompts, direct AI answers:** Write every `Human` turn the way a real person actually types in a chat window (benchmark: `dialogues/001-what-gives-life-meaning.md` and `dialogues/004-what-is-the-mind.md`):
+  - Keep human prompts short (1–2 plain sentences), direct, and everyday.
+  - **Ban in `Human` turns:** throat-clearing openers (`"Be straight with me"`, `"Be honest with me"`, `"Let me ask you this straight"`, `"Let's test something uncomfortable"`, `"Step back for a second"`, `"Hold on. Listen to what you just said"`), news-anchor recaps of reports/weeks, academic name-dropping, em-dash speechifying, and fake-profound closing recaps.
+  - Put scholarly thinkers, papers, and `notes:` `match:` anchors in the AI's responses—not in the human's mouth.
+  - Write `summary:` blurbs as 1–2 crisp, plain sentences (no `"A human asks/presses an AI..."` formula, no em-dashes, no trailing `-ing` clauses).
+  - The AI answers directly without corporate disclaimers, filler transitions, or sycophancy (`"Great question!"`, `"That's a really nuanced point"`).
 - **Timeless framing over news recap:** Start from a current debate, then pull it down to the durable human/philosophical question underneath so the episode still reads cleanly a year from now.
 - **No duplicate topics:** Always read `site/episodes/index.json` and `loop/LOG.md` before picking a topic. Never rehash an angle already covered unless taking a genuinely distinct lens.
 - **Complete script craft:**
@@ -21,8 +26,8 @@ This file is the source of truth for every automated run operating on `the-dialo
 
 ## 2. Visual, UX & Engineering Invariants
 
-- **Quiet planetarium & printed-play aesthetic:** Never add SaaS chrome, banners, popups, badges, cookie clutter, or generic cards. Every pixel should feel like an instrument or a finely typeset book.
-- **Dual-theme & responsive parity:** Every UI or stage change must look clean in both **Dark** and **Paper Light** themes, on desktop (`1440x900`) and mobile (`390x844`).
+- **Exhibition listening-room aesthetic (`DESIGN.md` & `PRODUCT.md`):** Follow `DESIGN.md` strictly—`Schibsted Grotesk` sentence-case UI and display typography, `Source Serif 4` reserved for spoken lines and transcript prose, solid architectural surfaces (no frosted glass blur), ruled list for the dialogues index (no rounded card grids), and zero eyebrow kickers above headings.
+- **Auto day/night & responsive parity:** Preserve automatic Light (daytime `07:00–18:59`) / Dark (nighttime `19:00–06:59`) theming with manual `Auto / Light / Dark` override, and verify both themes across desktop (`1440x900`) and mobile (`390x844`).
 - **Protect existing pipelines:**
   - Never break headless video rendering (`tools/video.mjs`) or its virtual-clock render mode.
   - Keep `<!-- artifact:start -->` / Claude artifact export (`tools/export_artifact.py`) working.
