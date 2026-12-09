@@ -11,7 +11,7 @@ Priority meanings:
 
 ## P0 — Foundational SEO & Shareability
 
-- [ ] **[SEO] Generate static `sitemap.xml`, `robots.txt`, and canonical/Open Graph metadata**
+- [x] **[SEO] Generate static `sitemap.xml`, `robots.txt`, and canonical/Open Graph metadata** (2026-12-09 — `tools/seo.py`, `site/robots.txt`, `site/sitemap.xml`, `WebSite`/`CreativeWorkSeries` JSON-LD in `site/index.html`)
   - Add a build/post-build step (e.g., in `tools/build.py` or a standalone `tools/seo.py`) that writes `site/robots.txt` and `site/sitemap.xml` listing `https://the-dialogues.com/` and every episode URL.
   - Add Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:site_name`) and Twitter Card tags plus `JSON-LD` (`WebSite` / `CreativeWorkSeries`) to `site/index.html`.
 - [ ] **[SEO] Pre-rendered per-episode static pages (`/episodes/<slug>/index.html` or `/<slug>/index.html`) for crawlers & social previews**

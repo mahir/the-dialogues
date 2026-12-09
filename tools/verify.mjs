@@ -47,8 +47,35 @@ function checkStatic(errors, warnings) {
     if (!html.includes('<!-- artifact:start -->')) {
       errors.push('site/index.html is missing <!-- artifact:start --> marker needed by export_artifact.py');
     }
+    if (!html.includes('rel="canonical"')) {
+      errors.push('site/index.html is missing canonical link');
+    }
     if (!html.includes('property="og:image"')) {
       errors.push('site/index.html is missing og:image metadata');
+    }
+    if (!html.includes('application/ld+json') || !html.includes('CreativeWorkSeries')) {
+      errors.push('site/index.html is missing JSON-LD WebSite/CreativeWorkSeries metadata');
+    }
+  }
+
+  const robotsPath = join(SITE, 'robots.txt');
+  if (!existsSync(robotsPath)) {
+    errors.push('Missing site/robots.txt (run python3 tools/seo.py)');
+  } else {
+    const robots = readFileSync(robotsPath, 'utf8');
+    if (!robots.includes('Sitemap: https://the-dialogues.com/sitemap.xml')) {
+      errors.push('site/robots.txt is missing Sitemap directive');
+    }
+  }
+
+  const sitemapPath = join(SITE, 'sitemap.xml');
+  let sitemapXml = '';
+  if (!existsSync(sitemapPath)) {
+    errors.push('Missing site/sitemap.xml (run python3 tools/seo.py)');
+  } else {
+    sitemapXml = readFileSync(sitemapPath, 'utf8');
+    if (!sitemapXml.includes('<urlset') || !sitemapXml.includes('<loc>https://the-dialogues.com/</loc>')) {
+      errors.push('site/sitemap.xml is missing <urlset> or homepage <loc>');
     }
   }
 
@@ -116,6 +143,10 @@ function checkStatic(errors, warnings) {
       if (!phtml.includes(`https://the-dialogues.com/${ep.slug}/og.png`)) {
         errors.push(`Permalink page site/${ep.slug}/index.html missing og:image metadata`);
       }
+    }
+
+    if (sitemapXml && !sitemapXml.includes(`<loc>https://the-dialogues.com/${ep.slug}/</loc>`)) {
+      errors.push(`site/sitemap.xml is missing URL for ${ep.slug}`);
     }
 
     const ogImgPath = join(SITE, ep.slug, 'og.png');
