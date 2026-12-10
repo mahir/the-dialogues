@@ -1,6 +1,43 @@
 {
  "episodes": [
   {
+   "slug": "what-happens-when-ai-learns-from-itself",
+   "number": 13,
+   "series": "The Dialogues",
+   "stage": "arch",
+   "title": "What Happens When AI Learns From Itself?",
+   "summary": "Public human writing is running out, and newer models are learning from older models' output. When machines train on their own echo, what disappears first?",
+   "date": "2026-12-10",
+   "audioDuration": 315.16,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 891,
+   "concepts": 14,
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.56,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-we-know-what-is-real"
+  },
+  {
    "slug": "can-you-trust-a-mind-you-cannot-read",
    "number": 12,
    "series": "The Dialogues",

@@ -29,3 +29,10 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Summary:** Added `tools/seo.py` to generate `site/robots.txt` and `site/sitemap.xml` (homepage + all 12 episode permalinks with ISO `lastmod`), hooked `write_seo()` into `tools/build.py`, added `WebSite` + `CreativeWorkSeries` JSON-LD structured data to `site/index.html`, and added static SEO checks to `tools/verify.mjs`.
 - **Verification:** `python3 tools/seo.py` (13 URLs), `python3 tools/export_artifact.py` (194 files, 46.2 MB), `node tools/verify.mjs --screenshots .cache/verify-shots` (0 errors across 12 episodes; desktop dark/light and mobile dark screenshots inspected).
 - **Status:** Verified and auto-merged via PR.
+
+## 2026-12-10 — Dialogue XIII: What Happens When AI Learns From Itself?
+- **Track:** Daily Episode
+- **Episode:** `013-what-happens-when-ai-learns-from-itself` (`stage: arch`, paired with `can-we-know-what-is-real`)
+- **Live AI Topic & Sources:** Synthetic training data, recursive model collapse, and cultural homogenization — Epoch AI / Villalobos et al. (*Will We Run Out of Data?*), Shumailov et al. (*Nature*, 2024, *AI Models Collapse When Trained on Recursively Generated Data*), and Gerstgrasser et al. (2024, *Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data*).
+- **Build & QA:** 16 turns, 891 words, 5.3 min audio (315.16s), 14 concepts, 19 links, 3 marginalia notes. Whisper alignment 98–100% across all turns (zero flagged mismatches); OG card (`site/what-happens-when-ai-learns-from-itself/og.png`) generated and inspected.
+- **Status:** Verified via `node tools/verify.mjs --slug what-happens-when-ai-learns-from-itself --screenshots .cache/verify-latest` (0 errors across 13 episodes and headless browser checks) and auto-merged via PR.
