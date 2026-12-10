@@ -545,6 +545,29 @@ body.who-top .speech-col { min-height: 7em; }
 .arc-item .ai-dot.human { background: var(--human); }
 .arc-item .ai-dot.ai { background: var(--ai); }
 .arc-item .ai-q { margin-top: 5px; font-family: var(--text); font-style: italic; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.arc-cross {
+  margin-top: 8px; padding: 10px 8px 4px;
+  border-top: 1px solid var(--hair); display: grid; gap: 6px;
+}
+.arc-cross-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 0 4px; font-family: var(--ui); font-size: 12px; color: var(--ink-faint);
+}
+.arc-cross-all {
+  font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--ink-dim);
+  text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: .2em;
+  transition: color .16s, text-decoration-color .16s;
+}
+.arc-cross-all:hover { color: var(--ink); text-decoration-color: var(--ink-dim); }
+.arc-cross-links { display: grid; gap: 2px; }
+.arc-cross-link {
+  display: flex; align-items: baseline; gap: 8px; padding: 7px 8px; border-radius: 7px;
+  text-decoration: none; color: var(--ink-dim); font-family: var(--ui); font-size: 13px;
+  transition: background .16s, color .16s;
+}
+.arc-cross-link:hover { background: var(--surface-hover); color: var(--ink); }
+.acl-num { font-size: 12px; font-weight: 500; color: var(--ink-faint); font-variant-numeric: tabular-nums; flex: none; }
+.acl-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---- stage & options popover ---- */
 .view-menu {
@@ -624,6 +647,48 @@ body.who-top .speech-col { min-height: 7em; }
   font-size: clamp(26px, 3.2vw, 38px); letter-spacing: -.025em; line-height: 1.1; color: var(--ink);
 }
 .obs-count { font-family: var(--ui); font-size: 15px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.obs-controls {
+  max-width: 860px; width: 100%; min-width: 0; margin: 0 auto 16px;
+  display: grid; gap: 10px;
+}
+.obs-search-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
+.obs-search-ic {
+  position: absolute; left: 13px; width: 15px; height: 15px; pointer-events: none;
+  fill: none; stroke: var(--ink-faint); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.obs-search {
+  width: 100%; height: 40px; padding: 0 36px; border-radius: 10px;
+  border: 1px solid var(--hair); background: var(--input-bg); color: var(--ink);
+  font-family: var(--ui); font-size: 14px; transition: border-color .18s;
+}
+.obs-search::placeholder { color: var(--ink-faint); }
+.obs-search:focus { outline: none; border-color: var(--border-strong); }
+.obs-search::-webkit-search-cancel-button { -webkit-appearance: none; }
+.obs-clear {
+  position: absolute; right: 6px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 16px; line-height: 1; color: var(--ink-faint);
+  transition: color .16s, background .16s;
+}
+.obs-clear:hover { color: var(--ink); background: var(--surface-hover); }
+.obs-filter-row, .obs-idea-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0;
+}
+.obs-row-label {
+  font-family: var(--ui); font-size: 12px; font-weight: 500; color: var(--ink-faint);
+  margin-right: 4px; white-space: nowrap;
+}
+.obs-pill {
+  height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--hair);
+  font-family: var(--ui); font-size: 12.5px; font-weight: 500; color: var(--ink-dim);
+  white-space: nowrap; transition: background .16s, color .16s, border-color .16s;
+}
+.obs-pill:hover { color: var(--ink); background: var(--surface); border-color: var(--border-strong); }
+.obs-pill.on { background: var(--accent-bg); color: var(--accent-ink); border-color: var(--accent-bg); }
+.obs-pill-count { opacity: .65; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.obs-empty {
+  padding: 48px 18px; text-align: center; display: grid; justify-items: center; gap: 14px;
+}
+.obs-empty p { margin: 0; font-family: var(--ui); font-size: 15px; color: var(--ink-dim); }
 .obs-grid {
   max-width: 860px; width: 100%; margin: 0 auto; overflow-y: auto; flex: 1;
   border-top: 1px solid var(--hair);
@@ -656,6 +721,10 @@ body.who-top .speech-col { min-height: 7em; }
 .or-sum {
   margin: 7px 0 0; font-family: var(--ui); font-size: 14.5px; line-height: 1.55;
   color: var(--ink-dim); max-width: 58ch;
+}
+.or-ideas {
+  margin: 8px 0 0; font-family: var(--ui); font-size: 12.5px; line-height: 1.45;
+  color: var(--ink-faint);
 }
 .or-aside {
   display: flex; align-items: center; gap: 14px; padding-top: 2px; flex-shrink: 0;
@@ -887,6 +956,12 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
     padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
   }
   .obs-head { margin-bottom: 16px; }
+  .obs-controls { margin-bottom: 12px; gap: 8px; }
+  .obs-filter-row, .obs-idea-row {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+  }
+  .obs-filter-row::-webkit-scrollbar, .obs-idea-row::-webkit-scrollbar { display: none; }
+  .obs-pill { flex: none; height: 32px; }
   .about-head { margin-bottom: 24px; }
   .credit-row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .obs-row {
@@ -920,7 +995,7 @@ html:not(.js), html:not(.js) body { height: auto; overflow: auto; }
 html:not(.js) #gl, html:not(.js) #fx, html:not(.js) .top, html:not(.js) .dock, html:not(.js) .speech,
 html:not(.js) .movement, html:not(.js) .ghost-q, html:not(.js) .sidenote, html:not(.js) #finale,
 html:not(.js) .intro .actions, html:not(.js) .cover-nav, html:not(.js) .drawer-head, html:not(.js) #obs-close,
-html:not(.js) #about-close, html:not(.js) .oc-copy, html:not(.js) .or-glyph, html:not(.js) #tip, html:not(.js) #toast { display: none !important; }
+html:not(.js) #about-close, html:not(.js) .oc-copy, html:not(.js) .or-glyph, html:not(.js) .obs-controls, html:not(.js) #tip, html:not(.js) #toast { display: none !important; }
 html:not(.js) .overlay-col, html:not(.js) .drawer, html:not(.js) .observatory, html:not(.js) .about-sheet {
   position: static; inset: auto; width: auto; max-width: 720px; margin: 0 auto; padding: 32px 24px;
   background: none; border: 0; box-shadow: none; transform: none; opacity: 1; visibility: visible; pointer-events: auto;
@@ -1050,6 +1125,15 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
       <span class="obs-count" id="obs-count"></span>
     </div>
     <button class="tool nav-primary" id="obs-close" type="button">Close</button>
+  </div>
+  <div class="obs-controls" id="obs-controls">
+    <div class="obs-search-wrap">
+      <svg class="obs-search-ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4L14 14"/></svg>
+      <input class="obs-search" id="obs-search" type="search" placeholder="Search titles, summaries, or ideas…" autocomplete="off" spellcheck="false" aria-label="Search dialogues">
+      <button class="obs-clear" id="obs-clear" type="button" aria-label="Clear search" hidden>×</button>
+    </div>
+    <div class="obs-filter-row" id="obs-lenses" role="group" aria-label="Filter by visual lens"></div>
+    <div class="obs-idea-row" id="obs-ideas" role="group" aria-label="Recurring ideas"></div>
   </div>
   <div class="obs-grid" id="obs-grid"><!-- ssr:archive --><article class="obs-row" data-slug="what-happens-when-ai-learns-from-itself"><div class="or-num"><span>13</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-happens-when-ai-learns-from-itself/" data-slug="what-happens-when-ai-learns-from-itself">What Happens When AI Learns From Itself?</a></h3><p class="or-sum">Public human writing is running out, and newer models are learning from older models&#x27; output. When machines train on their own echo, what disappears first?</p></div><div class="or-aside"><span class="or-dur">5 min</span></div></article>
 <article class="obs-row" data-slug="can-you-trust-a-mind-you-cannot-read"><div class="or-num"><span>12</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/can-you-trust-a-mind-you-cannot-read/" data-slug="can-you-trust-a-mind-you-cannot-read">Can You Trust a Mind You Cannot Read?</a></h3><p class="or-sum">Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?</p></div><div class="or-aside"><span class="or-dur">7 min</span></div></article>
@@ -1227,6 +1311,7 @@ const S = {
   theme: resolveTheme(savedThemePref),
   ctx: null, started: false, finale: false, finaleAt: 0, startTurn: null, startBlock: null, resumeAt: null,
   muted: store.get('bary.muted') === '1', scoreOn: store.get('bary.score') !== '0',
+  obsFilter: { q: '', lens: 'all', idea: null },
 };
 
 // ------------------------------------------------------------------ loading & permalinks
@@ -4435,6 +4520,11 @@ addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse' && armed >= 0) return;   // a tapped star keeps its card until the next tap
   starTip(ci, e.clientX, e.clientY);
 });
+function episodesWithIdea(label, excludeSlug = null) {
+  const key = String(label || '').trim().toLowerCase();
+  if (!key || !S.index?.episodes) return [];
+  return S.index.episodes.filter((e) => e.slug !== excludeSlug && (e.ideas || []).some((id) => id.toLowerCase() === key));
+}
 function starTip(ci, x, y) {
   const tip = $('#tip');
   fx.setHover(ci);
@@ -4443,7 +4533,9 @@ function starTip(ci, x, y) {
     const c = S.ep.concepts[ci], o = S.cOrigin[ci];
     const who = S.ep.speakers[S.cColor[ci]].label;
     const sharedTag = S.cShared[ci] ? ' · shared' : '';
-    tip.innerHTML = `<div class="k"><b>${esc(c.label)}</b> · ${c.count === 1 ? 'named once' : `named ${c.count} times`}${sharedTag}</div><div class="k">first named by ${esc(who)} · ${esc(o.ref)} · click to inspect arc</div><div class="q">“${esc(o.sentence)}”</div>`;
+    const crossCount = episodesWithIdea(c.label, S.slug).length;
+    const crossTag = crossCount > 0 ? ` · in ${crossCount + 1} dialogues` : '';
+    tip.innerHTML = `<div class="k"><b>${esc(c.label)}</b> · ${c.count === 1 ? 'named once' : `named ${c.count} times`}${sharedTag}${crossTag}</div><div class="k">first named by ${esc(who)} · ${esc(o.ref)} · click to inspect arc</div><div class="q">“${esc(o.sentence)}”</div>`;
     placeTip(x, y - 14, true);
     document.body.style.cursor = 'pointer';
   } else { tip.hidden = true; document.body.style.cursor = ''; }
@@ -4453,9 +4545,10 @@ function openArc(ci) {
   S.pinnedStar = ci;
   highlightStarTimeline(ci);
   const c = S.ep.concepts[ci];
+  const others = episodesWithIdea(c.label, S.slug);
   $('#arc-title').textContent = c.label;
-  $('#arc-sub').textContent = `${c.count === 1 ? '1 mention' : `${c.count} mentions`}${S.cShared[ci] ? ' · both speakers' : ` · ${S.ep.speakers[S.cColor[ci]].label}`}`;
-  $('#arc-list').innerHTML = c.mentions.map(([ti, bi, wi]) => {
+  $('#arc-sub').textContent = `${c.count === 1 ? '1 mention' : `${c.count} mentions`}${S.cShared[ci] ? ' · both speakers' : ` · ${S.ep.speakers[S.cColor[ci]].label}`}${others.length ? ` · ${others.length + 1} dialogues` : ''}`;
+  const mentionsHtml = c.mentions.map(([ti, bi, wi]) => {
     const turn = S.ep.turns[ti], blk = turn.blocks[bi];
     const sent = sentenceAround(blk.words, wi);
     const tAt = Math.max(0, S.turnStart[ti] + blk.start - 0.35);
@@ -4464,6 +4557,19 @@ function openArc(ci) {
       <div class="ai-q">“${esc(sent)}”</div>
     </button>`;
   }).join('');
+  const crossHtml = others.length ? `<div class="arc-cross">
+    <div class="arc-cross-head">
+      <span>Also in ${others.length === 1 ? '1 other dialogue' : `${others.length} other dialogues`}</span>
+      <button class="arc-cross-all" type="button" data-filter-idea="${esc(c.label)}">Filter archive</button>
+    </div>
+    <div class="arc-cross-links">
+      ${others.map((ep) => `<a class="arc-cross-link" href="${esc(episodeHref(ep.slug))}" data-slug="${esc(ep.slug)}">
+        <span class="acl-num">${String(ep.number).padStart(2, '0')}</span>
+        <span class="acl-title">${esc(ep.title)}</span>
+      </a>`).join('')}
+    </div>
+  </div>` : '';
+  $('#arc-list').innerHTML = mentionsHtml + crossHtml;
   $('#arc-card').hidden = false;
   $('#tip').hidden = true;
 }
@@ -4578,19 +4684,99 @@ function miniStageSvg(ep) {
 }
 function buildObservatory() {
   if (!S.index) return;
+  const eps = S.index.episodes || [];
   const oc = $('#obs-count'), ac = $('#archive-count');
-  const total = String(S.index.episodes.length);
-  if (oc) oc.textContent = total;
+  const total = String(eps.length);
   if (ac) ac.textContent = total;
-  $('#obs-grid').innerHTML = S.index.episodes.map((e) => {
+
+  const f = S.obsFilter;
+  const q = f.q.trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const filtered = eps.filter((e) => {
+    if (f.lens !== 'all' && (e.stage || 'orbit') !== f.lens) return false;
+    const ideas = e.ideas || [];
+    if (f.idea && !ideas.some((id) => id.toLowerCase() === f.idea)) return false;
+    if (tokens.length) {
+      const num = String(e.number || '');
+      const pad = num.padStart(2, '0');
+      const stName = stagePalette(e.stage || 'orbit').name;
+      const hay = `${num} ${pad} ${e.title || ''} ${e.summary || ''} ${stName} ${e.speakers?.human || ''} ${e.speakers?.ai || ''} ${ideas.join(' ')}`.toLowerCase();
+      if (!tokens.every((tok) => hay.includes(tok))) return false;
+    }
+    return true;
+  });
+
+  const isFiltered = Boolean(q || f.lens !== 'all' || f.idea);
+  if (oc) oc.textContent = isFiltered ? `${filtered.length} of ${total}` : total;
+
+  const searchEl = $('#obs-search'), clearEl = $('#obs-clear');
+  if (searchEl && searchEl.value !== f.q) searchEl.value = f.q;
+  if (clearEl) clearEl.hidden = !f.q;
+
+  const lensesEl = $('#obs-lenses');
+  if (lensesEl) {
+    const counts = {};
+    eps.forEach((e) => { const k = e.stage || 'orbit'; counts[k] = (counts[k] || 0) + 1; });
+    const order = ['score', 'topo', 'arch', 'fulcrum', 'prism', 'waves', 'orbit'].filter((k) => counts[k]);
+    lensesEl.innerHTML = [
+      `<button class="obs-pill${f.lens === 'all' ? ' on' : ''}" type="button" data-obs-lens="all" aria-pressed="${f.lens === 'all'}">All lenses</button>`,
+      ...order.map((k) => `<button class="obs-pill${f.lens === k ? ' on' : ''}" type="button" data-obs-lens="${k}" aria-pressed="${f.lens === k}">${esc(stagePalette(k).name)}<span class="obs-pill-count">${counts[k]}</span></button>`),
+    ].join('');
+  }
+
+  const ideasEl = $('#obs-ideas');
+  if (ideasEl) {
+    const ideaMap = new Map();
+    eps.forEach((e) => {
+      const seen = new Set();
+      (e.ideas || []).forEach((label) => {
+        const key = label.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        const cur = ideaMap.get(key) || { key, label, count: 0 };
+        cur.count += 1;
+        ideaMap.set(key, cur);
+      });
+    });
+    const shared = [...ideaMap.values()].filter((x) => x.count > 1).sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 8);
+    if (f.idea && !shared.some((x) => x.key === f.idea)) {
+      const found = ideaMap.get(f.idea);
+      if (found) shared.unshift(found);
+    }
+    ideasEl.hidden = shared.length === 0;
+    if (shared.length) {
+      ideasEl.innerHTML = `<span class="obs-row-label">Recurring ideas</span>` + shared.map((x) => {
+        const on = f.idea === x.key;
+        return `<button class="obs-pill${on ? ' on' : ''}" type="button" data-obs-idea="${esc(x.key)}" aria-pressed="${on}">${esc(x.label)}<span class="obs-pill-count">${x.count}</span></button>`;
+      }).join('');
+    }
+  }
+
+  if (!filtered.length) {
+    $('#obs-grid').innerHTML = `<div class="obs-empty"><p>No dialogues match the current filter.</p><button class="tool nav-primary" id="obs-reset" type="button">Reset filters</button></div>`;
+    return;
+  }
+
+  $('#obs-grid').innerHTML = filtered.map((e) => {
     const mins = Math.max(1, Math.round((e.audioDuration || 0) / 60));
     const isCur = e.slug === S.slug;
+    const ideas = e.ideas || [];
+    let ideaHint = '';
+    if (f.idea || tokens.length) {
+      const matched = ideas.filter((id) => {
+        const low = id.toLowerCase();
+        return (f.idea && low === f.idea) || tokens.some((tok) => low.includes(tok));
+      });
+      const show = (matched.length ? matched : ideas).slice(0, 4);
+      if (show.length) ideaHint = `<p class="or-ideas">Ideas: ${esc(show.join(' · '))}</p>`;
+    }
     return `
     <article class="obs-row${isCur ? ' cur' : ''}" data-slug="${esc(e.slug)}">
       <div class="or-num">${isCur ? '<span class="or-dot" aria-label="Currently open"></span>' : ''}<span>${String(e.number).padStart(2, '0')}</span></div>
       <div class="or-main">
         <h3 class="or-title"><a class="oc-link" href="${esc(episodeHref(e.slug))}" data-slug="${esc(e.slug)}">${esc(e.title)}</a></h3>
         <p class="or-sum">${esc(e.summary)}</p>
+        ${ideaHint}
       </div>
       <div class="or-aside">
         <span class="or-glyph" aria-hidden="true">${miniStageSvg(e)}</span>
@@ -5010,7 +5196,28 @@ $('#timeline').addEventListener('keydown', (e) => {
   else if (e.key === 'End') { e.preventDefault(); seek(S.T - 0.5, clock.playing); }
 });
 $('#arc-close').addEventListener('click', closeArc);
-$('#arc-list').addEventListener('click', (e) => {
+$('#arc-list').addEventListener('click', async (e) => {
+  const filterBtn = e.target.closest('.arc-cross-all');
+  if (filterBtn) {
+    S.obsFilter.idea = (filterBtn.dataset.filterIdea || '').toLowerCase() || null;
+    S.obsFilter.lens = 'all';
+    S.obsFilter.q = '';
+    closeArc();
+    openObservatory(true);
+    return;
+  }
+  const crossLink = e.target.closest('.arc-cross-link');
+  if (crossLink) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const slug = crossLink.dataset.slug;
+    closeArc();
+    if (slug && slug !== S.slug) {
+      await switchEpisode(slug);
+      syncUrl(slug, null, 'push');
+    }
+    return;
+  }
   const btn = e.target.closest('.arc-item');
   if (!btn) return;
   const t = parseFloat(btn.dataset.seek);
@@ -5053,7 +5260,28 @@ addEventListener('click', (e) => {
   if (!$('#view-menu').hidden && !e.target.closest?.('#view-menu, #btn-view')) closeViewMenu();
 });
 $('#obs-close').addEventListener('click', () => openObservatory(false));
+$('#obs-search').addEventListener('input', (e) => { S.obsFilter.q = e.target.value; buildObservatory(); });
+$('#obs-clear').addEventListener('click', () => { S.obsFilter.q = ''; buildObservatory(); $('#obs-search').focus(); });
+$('#obs-lenses').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-obs-lens]');
+  if (!btn) return;
+  const lens = btn.dataset.obsLens;
+  S.obsFilter.lens = (lens !== 'all' && S.obsFilter.lens === lens) ? 'all' : lens;
+  buildObservatory();
+});
+$('#obs-ideas').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-obs-idea]');
+  if (!btn) return;
+  const idea = btn.dataset.obsIdea;
+  S.obsFilter.idea = S.obsFilter.idea === idea ? null : idea;
+  buildObservatory();
+});
 $('#obs-grid').addEventListener('click', async (e) => {
+  if (e.target.closest('#obs-reset')) {
+    S.obsFilter = { q: '', lens: 'all', idea: null };
+    buildObservatory();
+    return;
+  }
   const cp = e.target.closest('.oc-copy');
   if (cp) {
     e.preventDefault();
@@ -5186,6 +5414,22 @@ function fullscreen() {
 }
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const obsOpen = $('#observatory').classList.contains('open');
+  if (obsOpen && e.key === 'Escape') {
+    if (document.activeElement === $('#obs-search') && S.obsFilter.q) {
+      e.preventDefault();
+      S.obsFilter.q = '';
+      buildObservatory();
+      return;
+    }
+    openObservatory(false);
+    return;
+  }
+  if (obsOpen && e.key === '/' && !e.target.closest?.('input, textarea')) {
+    e.preventDefault();
+    $('#obs-search').focus();
+    return;
+  }
   if (e.target.closest?.('input, textarea')) return;
   const k = e.key;
   if (k === ' ' || k === 'k') { if (e.target.closest?.('button') && k === ' ') return; e.preventDefault(); toggle(); }

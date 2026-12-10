@@ -1074,6 +1074,7 @@ def write_index() -> None:
                 "sections": len(e["sections"]),
                 "wordCount": e["wordCount"],
                 "concepts": len(e["concepts"]),
+                "ideas": [c["label"] for c in (e.get("concepts") or []) if c.get("label")],
                 "tensions": [t["tension"] for t in e["turns"]],
                 "speakers": {r: s["label"] for r, s in e["speakers"].items()},
                 **({"pairWith": e["pairWith"]} if e.get("pairWith") else {}),

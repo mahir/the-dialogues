@@ -27,7 +27,7 @@ Priority meanings:
   - Audit focus states, modal focus traps (Observatory, Transcript, Lens menu), `aria-label` coverage on icon-only controls, and reduced-motion (`prefers-reduced-motion`) behavior.
 - [ ] **[UX/Mobile] Mobile Observatory, Transcript drawer, and safe-area polish**
   - Verify touch targets (>= 44px), portrait scroll behavior, pinned human prompt spacing, and audio playback resume on mobile Safari/Chrome viewports.
-- [ ] **[Archive] Observatory search, theme/lens filtering, and cross-episode concept links**
+- [x] **[Archive] Observatory search, theme/lens filtering, and cross-episode concept links** (2026-12-10 — instant keyword search, lens pills, recurring-idea filters in Observatory, `"ideas"` in `index.json`, and cross-episode concept links in `#arc-card`)
   - As the archive grows past 15–30 daily episodes, make the Observatory effortless to browse (instant filter by keyword, visual lens, or shared concept).
 - [ ] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40**
   - Add `100: C`, `90: XC`, `50: L`, `40: XL` to `roman()` in `tools/build.py` so Roman numerals stay valid as the daily archive grows past XL.
