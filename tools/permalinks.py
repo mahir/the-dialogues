@@ -325,8 +325,8 @@ def render_page(
     meta_line = f"Dialogue {number}" + (f" · {short_date}" if short_date else "") + f" · {human_label} &amp; {ai_label}"
 
     doc = _replace_block(template, "<!-- seo:head-start -->", "<!-- seo:head-end -->", render_episode_head(ep, ep_data, origin))
-    doc = _replace_marker(doc, "seo:title", e(f"{title} · {series}"))
-    doc = _replace_marker(doc, "seo:desc", e(summary))
+    doc = _replace_marker(doc, "seo:title", f"<title>{e(f'{title} · {series}')}</title>")
+    doc = _replace_marker(doc, "seo:desc", f'<meta name="description" content="{e(summary)}">')
     doc = _replace_marker(doc, "ssr:title", e(title))
     doc = _replace_marker(doc, "ssr:summary", e(summary))
     doc = _replace_marker(doc, "ssr:meta", meta_line)

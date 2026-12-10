@@ -32,6 +32,21 @@ function parseArgs(argv) {
   return opts;
 }
 
+function checkHtmlHeadClean(html, label, errors) {
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  if (!titleMatch || !titleMatch[1].trim()) {
+    errors.push(`${label} is missing a non-empty <title>`);
+  } else if (titleMatch[1].includes('<!--') || titleMatch[1].includes('-->')) {
+    errors.push(`${label} has literal HTML comment markers inside <title>: ${titleMatch[1]}`);
+  }
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  if (!descMatch || !descMatch[1].trim()) {
+    errors.push(`${label} is missing a non-empty <meta name="description">`);
+  } else if (descMatch[1].includes('<!--') || descMatch[1].includes('-->')) {
+    errors.push(`${label} has literal HTML comment markers inside <meta name="description">`);
+  }
+}
+
 function checkStatic(errors, warnings) {
   const cnamePath = join(SITE, 'CNAME');
   if (!existsSync(cnamePath)) errors.push('Missing site/CNAME');
@@ -63,6 +78,7 @@ function checkStatic(errors, warnings) {
     if (!indexHtml.includes('href="/feed.xml"') || !indexHtml.includes('href="/llms.txt"')) {
       errors.push('site/index.html is missing alternate links for /feed.xml or /llms.txt');
     }
+    checkHtmlHeadClean(indexHtml, 'site/index.html', errors);
   }
 
   const robotsPath = join(SITE, 'robots.txt');
@@ -202,6 +218,7 @@ function checkStatic(errors, warnings) {
       if (!phtml.includes('class="tsec"') || !phtml.includes('class="t-related"')) {
         errors.push(`Permalink page site/${ep.slug}/index.html missing pre-rendered transcript or related dialogues`);
       }
+      checkHtmlHeadClean(phtml, `site/${ep.slug}/index.html`, errors);
     }
 
     const mdPath = join(SITE, ep.slug, 'index.md');
@@ -322,10 +339,12 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
     const metrics = await page.eval(`(() => {
       const canvas = document.querySelector('canvas');
       const title = document.title;
+      const metaDesc = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
       const bodyTextLen = (document.body?.innerText || '').trim().length;
       const overflowX = document.documentElement.scrollWidth - window.innerWidth;
       return {
         title,
+        metaDesc,
         pathname: location.pathname,
         loadedSlug: window.__bary?.S?.slug || null,
         hasCanvas: !!canvas,
@@ -335,6 +354,13 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
         overflowX,
       };
     })()`);
+
+    if (!metrics.title || metrics.title.includes('<!--') || metrics.title.includes('-->')) {
+      pageErrors.push(`Invalid document.title "${metrics.title}" (${width}x${height} ${theme})`);
+    }
+    if (!metrics.metaDesc || metrics.metaDesc.includes('<!--') || metrics.metaDesc.includes('-->')) {
+      pageErrors.push(`Invalid meta description "${metrics.metaDesc}" (${width}x${height} ${theme})`);
+    }
 
     if (slug && metrics.loadedSlug !== slug) {
       pageErrors.push(`Expected permalink /${slug}/ to load slug "${slug}", got "${metrics.loadedSlug}" (${width}x${height} ${theme})`);
