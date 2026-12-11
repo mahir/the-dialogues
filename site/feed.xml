@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Who Is Responsible When Software Acts?</title>
+      <link>https://the-dialogues.com/who-is-responsible-when-software-acts/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/who-is-responsible-when-software-acts/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Software agents now spend money and sign contracts without anyone watching every step. When an autonomous tool causes harm, who pays for the damage?</description>
+    </item>
     <item>
       <title>What Happens When AI Learns From Itself?</title>
       <link>https://the-dialogues.com/what-happens-when-ai-learns-from-itself/</link>
