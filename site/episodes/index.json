@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "who-is-responsible-when-software-acts",
+   "number": 14,
+   "series": "The Dialogues",
+   "stage": "score",
+   "title": "Who Is Responsible When Software Acts?",
+   "summary": "Software agents now spend money and sign contracts without anyone watching every step. When an autonomous tool causes harm, who pays for the damage?",
+   "date": "2026-12-11",
+   "audioDuration": 350.18,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 854,
+   "concepts": 14,
+   "ideas": [
+    "delegation",
+    "control",
+    "crumple zone",
+    "liability",
+    "loyalty",
+    "fiduciary",
+    "candor",
+    "trust",
+    "personhood",
+    "shield",
+    "consequence",
+    "oversight",
+    "custody",
+    "judgment"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.56,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "do-we-have-free-will"
+  },
+  {
    "slug": "what-happens-when-ai-learns-from-itself",
    "number": 13,
    "series": "The Dialogues",
