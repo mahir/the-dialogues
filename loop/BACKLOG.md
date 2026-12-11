@@ -29,7 +29,7 @@ Priority meanings:
   - Verify touch targets (>= 44px), portrait scroll behavior, pinned human prompt spacing, and audio playback resume on mobile Safari/Chrome viewports.
 - [x] **[Archive] Observatory search, theme/lens filtering, and cross-episode concept links** (2026-12-10 — instant keyword search, lens pills, recurring-idea filters in Observatory, `"ideas"` in `index.json`, and cross-episode concept links in `#arc-card`)
   - As the archive grows past 15–30 daily episodes, make the Observatory effortless to browse (instant filter by keyword, visual lens, or shared concept).
-- [ ] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40**
+- [x] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40** (2026-12-11 — extended `roman()` across `tools/build.py`, `tools/permalinks.py`, `tools/og.mjs`, and `site/index.html` through `M`/`CM`/`D`/`CD`/`C`/`XC`/`L`/`XL`, updated section numeral regex to `[IVXLCDM]+`, and refreshed permalinks)
   - Add `100: C`, `90: XC`, `50: L`, `40: XL` to `roman()` in `tools/build.py` so Roman numerals stay valid as the daily archive grows past XL.
 
 ## P2 — Performance, Audio & Polish

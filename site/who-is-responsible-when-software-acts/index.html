@@ -1523,7 +1523,7 @@ async function loadEpisode(slug, opts = {}) {
   for (let i = 0; i < Math.min(3, ep.turns.length); i++) audio.fetchBytes(i);
 }
 
-function roman(n) { const v = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let o = ''; for (const [k, s] of v) while (n >= k) { o += s; n -= k; } return o; }
+function roman(n) { const v = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]; let o = ''; for (const [k, s] of v) while (n >= k) { o += s; n -= k; } return o; }
 function fmtDate(iso, compact) {
   if (!iso) return '';
   const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);

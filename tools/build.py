@@ -88,7 +88,21 @@ def norm(word: str) -> str:
 
 
 def roman(n: int) -> str:
-    vals = [(10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    vals = [
+        (1000, "M"),
+        (900, "CM"),
+        (500, "D"),
+        (400, "CD"),
+        (100, "C"),
+        (90, "XC"),
+        (50, "L"),
+        (40, "XL"),
+        (10, "X"),
+        (9, "IX"),
+        (5, "V"),
+        (4, "IV"),
+        (1, "I"),
+    ]
     out = ""
     for v, s in vals:
         while n >= v:
@@ -181,7 +195,7 @@ def parse_script(text: str) -> dict:
                 cur is None or (nxt is not None and SPEAKER_RE.match(nxt) and speaker_role(SPEAKER_RE.match(nxt).group("name"), labels))
             )
             if is_section:
-                title = re.sub(r"^[IVXLC]+\.\s+", "", title)  # numerals are added by the player
+                title = re.sub(r"^[IVXLCDM]+\.\s+", "", title)  # numerals are added by the player
                 sections.append({"title": title, "auto": False})
                 cur = None
                 continue
