@@ -55,3 +55,10 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Summary:** Extended `roman(n)` in `tools/build.py` and `site/index.html` (and synced `tools/permalinks.py` and `tools/og.mjs`) to support full standard Roman numerals (`M`, `CM`, `D`, `CD`, `C`, `XC`, `L`, `XL`, `X`, `IX`, `V`, `IV`, `I`), updated `tools/build.py`'s heading numeral strip regex from `[IVXLC]+` to `[IVXLCDM]+`, and regenerated all 14 static episode permalink pages via `python3 tools/permalinks.py`.
 - **Verification:** Python and Node unit checks across 18 boundary values (`1..1000`, including `39`, `40`, `49`, `50`, `90`, `99`, `100`, `400`, `500`, `900`, `1000`), `python3 tools/export_artifact.py` (228 files, 52.9 MB), and `node tools/verify.mjs --screenshots .cache/verify-shots` (0 errors across 14 episodes; desktop dark/light & mobile dark screenshots inspected).
 - **Status:** Verified and auto-merged via PR.
+
+## 2026-12-12 — Dialogue XV: If a Machine Thinks for You, Do You Forget How?
+- **Track:** Daily Episode
+- **Episode:** `015-if-a-machine-thinks-for-you` (`stage: waves`, paired with `what-is-the-mind`)
+- **Live AI Topic & Sources:** Generative AI cognitive offloading, skill atrophy, and cognitive debt — Nataliya Kosmyna et al. (*Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task*, arXiv:2506.08872, MIT Media Lab), Qiuhan Zhu et al. (*Not all cognitive offloading is equal: distinguishing dependent and autonomous offloading to generative AI*, *Frontiers in Psychology*, July 2026, DOI 10.3389/fpsyg.2026.1878629), Andy Clark & David Chalmers (*The Extended Mind*, *Analysis*, 1998), and Plato (*Phaedrus*, 274c–275b).
+- **Build & QA:** 16 turns, 934 words, 5.4 min audio (326.3s), 14 concepts, 21 links, 4 marginalia notes. Whisper alignment 96–100% across all turns (zero flagged mismatches); OG card (`site/if-a-machine-thinks-for-you/og.png`) generated and inspected.
+- **Status:** Verified via `node tools/verify.mjs --slug if-a-machine-thinks-for-you --screenshots .cache/verify-latest` (0 errors across 15 episodes and headless browser checks) and auto-merged via PR.
