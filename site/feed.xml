@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>If a Machine Thinks for You, Do You Forget How?</title>
+      <link>https://the-dialogues.com/if-a-machine-thinks-for-you/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/if-a-machine-thinks-for-you/</guid>
+      <pubDate>Sat, 12 Dec 2026 14:00:00 +0000</pubDate>
+      <description>People now hand writing, coding, and reasoning to AI every day. When answers come free, what happens to skills that only grow through struggle?</description>
+    </item>
     <item>
       <title>Who Is Responsible When Software Acts?</title>
       <link>https://the-dialogues.com/who-is-responsible-when-software-acts/</link>

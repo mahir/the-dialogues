@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "if-a-machine-thinks-for-you",
+   "number": 15,
+   "series": "The Dialogues",
+   "stage": "waves",
+   "title": "If a Machine Thinks for You, Do You Forget How?",
+   "summary": "People now hand writing, coding, and reasoning to AI every day. When answers come free, what happens to skills that only grow through struggle?",
+   "date": "2026-12-12",
+   "audioDuration": 326.3,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 934,
+   "concepts": 14,
+   "ideas": [
+    "offloading",
+    "friction",
+    "mechanics",
+    "synthesis",
+    "cognitive debt",
+    "ownership",
+    "memory",
+    "recall",
+    "extended mind",
+    "agency",
+    "judgment",
+    "struggle",
+    "scaffolding",
+    "clarity"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.56,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-is-the-mind"
+  },
+  {
    "slug": "who-is-responsible-when-software-acts",
    "number": 14,
    "series": "The Dialogues",

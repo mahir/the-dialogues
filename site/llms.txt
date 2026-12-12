@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 15: If a Machine Thinks for You, Do You Forget How?](https://the-dialogues.com/if-a-machine-thinks-for-you/) ([Markdown](https://the-dialogues.com/if-a-machine-thinks-for-you/index.md)): People now hand writing, coding, and reasoning to AI every day. When answers come free, what happens to skills that only grow through struggle?
 - [Dialogue 14: Who Is Responsible When Software Acts?](https://the-dialogues.com/who-is-responsible-when-software-acts/) ([Markdown](https://the-dialogues.com/who-is-responsible-when-software-acts/index.md)): Software agents now spend money and sign contracts without anyone watching every step. When an autonomous tool causes harm, who pays for the damage?
 - [Dialogue 13: What Happens When AI Learns From Itself?](https://the-dialogues.com/what-happens-when-ai-learns-from-itself/) ([Markdown](https://the-dialogues.com/what-happens-when-ai-learns-from-itself/index.md)): Public human writing is running out, and newer models are learning from older models' output. When machines train on their own echo, what disappears first?
 - [Dialogue 12: Can You Trust a Mind You Cannot Read?](https://the-dialogues.com/can-you-trust-a-mind-you-cannot-read/) ([Markdown](https://the-dialogues.com/can-you-trust-a-mind-you-cannot-read/index.md)): Frontier models are solving hard problems without showing their steps. If spoken reasoning was never a window into the machine, what are we trusting?
@@ -23,7 +24,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 14 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 15 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.
