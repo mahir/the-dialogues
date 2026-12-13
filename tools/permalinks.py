@@ -96,12 +96,13 @@ def render_archive_html(episodes: list[dict], current_slug: str | None = None) -
         mins = max(1, round(float(ep.get("audioDuration") or 0) / 60))
         num = f"{int(ep.get('number') or 1):02d}"
         is_cur = slug == current_slug
-        dot = '<span class="or-dot" aria-label="Currently open"></span>' if is_cur else ""
+        dot = '<span class="or-dot" aria-hidden="true"></span>' if is_cur else ""
+        cur_attr = ' aria-current="page"' if is_cur else ""
         rows.append(
             f'<article class="obs-row{" cur" if is_cur else ""}" data-slug="{e(slug)}">'
             f'<div class="or-num">{dot}<span>{num}</span></div>'
             f'<div class="or-main">'
-            f'<h3 class="or-title"><a class="oc-link" href="/{e(slug)}/" data-slug="{e(slug)}">{e(ep.get("title") or slug)}</a></h3>'
+            f'<h3 class="or-title"><a class="oc-link" href="/{e(slug)}/" data-slug="{e(slug)}"{cur_attr}>{e(ep.get("title") or slug)}</a></h3>'
             f'<p class="or-sum">{e((ep.get("summary") or "").strip())}</p>'
             f"</div>"
             f'<div class="or-aside"><span class="or-dur">{mins} min</span></div>'
