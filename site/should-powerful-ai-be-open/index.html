@@ -611,6 +611,7 @@ body.who-top .speech-col { min-height: 7em; }
 .lens-opt .lo-name { font-family: var(--ui); font-size: 13.5px; font-weight: 500; line-height: 1.25; color: var(--ink); display: block; }
 .lens-opt .lo-tag { font-family: var(--ui); font-size: 12px; line-height: 1.25; color: var(--ink-faint); margin-top: 1px; display: block; }
 .lens-opt svg { width: 52px; height: 26px; flex: none; }
+.vm-lenses { display: contents; }
 .vm-toggles { display: grid; gap: 2px; }
 .vm-row {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -663,6 +664,7 @@ body.who-top .speech-col { min-height: 7em; }
 }
 .obs-search::placeholder { color: var(--ink-faint); }
 .obs-search:focus { outline: none; border-color: var(--border-strong); }
+.obs-search:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .obs-search::-webkit-search-cancel-button { -webkit-appearance: none; }
 .obs-clear {
   position: absolute; right: 6px; width: 28px; height: 28px; border-radius: 50%;
@@ -821,6 +823,7 @@ body.who-top .speech-col { min-height: 7em; }
   font-family: var(--ui); font-size: 14px;
 }
 .socratic-box input:focus { outline: none; border-color: var(--socratic-accent); }
+.socratic-box input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .socratic-box .s-go {
   height: 40px; padding: 0 16px; border-radius: 8px; border: 1px solid var(--socratic-border);
   font-family: var(--ui); font-size: 13.5px; font-weight: 500; color: var(--socratic-accent);
@@ -984,7 +987,7 @@ body.render .dock { grid-template-columns: minmax(0, 1fr); grid-template-areas: 
   .tnote, .tcode { margin-left: 38px; }
   .tblk p, .tblk h4 { font-size: 16px; }
 }
-.observatory:focus, .drawer:focus { outline: none; }
+.observatory:focus, .drawer:focus, .arc-card:focus { outline: none; }
 .t-related { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--hair); }
 .t-related h3 { margin: 0 0 12px; font-family: var(--ui); font-size: 13px; font-weight: 600; color: var(--ink-faint); }
 .t-related ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -1004,10 +1007,17 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
 .touch-only { display: none; }
 @media (hover: none) { .fine-only { display: none; } .touch-only { display: inline; } .oc-copy { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) {
-  .w, .movement, .overlay-col, .drawer { transition-duration: .01s !important; }
-  .screen { animation: none; }
+  .w, .movement, .overlay-col, .drawer, .observatory, .about-sheet, .sidenote,
+  .ghost-q, .list-rail, .toast, .top, .dock, .speech, .tturn, .begin, .btn-sec,
+  .tool, .obs-pill, .obs-row, .lens-opt, .vm-row, .theme-btn, .arc-item, .cover-step {
+    transition-duration: .01s !important;
+  }
+  .screen, .list-rail .lr-item, .spin.on { animation: none !important; }
   .w { filter: none; }
   .screen.out { animation-duration: .01s; }
+  .list-rail, .overlay-col.gone { transform: none; }
+  .sidenote { transform: translate(0, -50%); }
+  .toast { transform: translate(-50%, 0); }
 }
 </style>
 <!-- artifact:end-head -->
@@ -1024,22 +1034,23 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
     <span class="ep-line" id="ep-line"></span>
   </div>
   <nav class="tools" aria-label="Primary">
-    <button class="tool nav-primary" id="btn-archive" type="button" title="Browse all dialogues (A)">Dialogues <span class="nav-count" id="archive-count"></span></button>
+    <button class="tool nav-primary" id="btn-archive" type="button" aria-controls="observatory" aria-expanded="false" title="Browse all dialogues (A)">Dialogues <span class="nav-count" id="archive-count"></span></button>
     <button class="tool" id="btn-transcript" type="button" aria-controls="transcript" aria-expanded="false" title="Transcript (T)">Transcript</button>
     <button class="tool" id="btn-view" type="button" aria-expanded="false" aria-controls="view-menu" title="Stage lens & appearance (V / L)">Stage</button>
-    <button class="tool hide-mobile" id="btn-about" type="button" title="About & credits (I)">About</button>
-    <button class="tool icon-tool hide-mobile" id="btn-theme" type="button" aria-label="Switch theme" title="Switch light or dark theme (L)"><svg viewBox="0 0 16 16" id="theme-icon"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button>
-    <button class="tool icon-tool hide-mobile" id="btn-share" type="button" aria-label="Copy link" title="Copy link (C)"><svg viewBox="0 0 16 16"><path d="M6.6 9.4l2.8-2.8M5.4 7.5L4.1 8.8a2.5 2.5 0 0 0 3.5 3.5l1.3-1.3M10.6 8.5l1.3-1.3a2.5 2.5 0 0 0-3.5-3.5L7.1 5"/></svg></button>
+    <button class="tool hide-mobile" id="btn-about" type="button" aria-controls="about-sheet" aria-expanded="false" title="About & credits (I)">About</button>
+    <button class="tool icon-tool hide-mobile" id="btn-theme" type="button" aria-label="Switch theme" title="Switch light or dark theme (L)"><svg viewBox="0 0 16 16" id="theme-icon" aria-hidden="true"><circle cx="8" cy="8" r="3.2"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg></button>
+    <button class="tool icon-tool hide-mobile" id="btn-share" type="button" aria-label="Copy link" title="Copy link (C)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M5.4 7.5L4.1 8.8a2.5 2.5 0 0 0 3.5 3.5l1.3-1.3M10.6 8.5l1.3-1.3a2.5 2.5 0 0 0-3.5-3.5L7.1 5"/></svg></button>
   </nav>
 </header>
 
-<div class="view-menu" id="view-menu" role="dialog" aria-label="Stage options" hidden></div>
+<div class="view-menu" id="view-menu" role="dialog" aria-modal="true" aria-label="Stage options" hidden></div>
 
-<div class="movement" id="movement" aria-live="polite"><span class="num" id="mv-num"></span><span class="title" id="mv-title"></span></div>
+<main id="main">
+<div class="movement" id="movement" aria-live="polite" aria-atomic="true"><span class="num" id="mv-num"></span><span class="title" id="mv-title"></span></div>
 
-<button class="ghost-q" id="ghost-q" type="button" title="Jump back to this question"><span class="dot" aria-hidden="true"></span><span class="txt" id="ghost-q-txt"></span></button>
+<button class="ghost-q" id="ghost-q" type="button" aria-hidden="true" title="Jump back to this question"><span class="dot" aria-hidden="true"></span><span class="txt" id="ghost-q-txt"></span></button>
 
-<aside class="sidenote" id="sidenote" aria-label="Margin note">
+<aside class="sidenote" id="sidenote" aria-label="Margin note" aria-hidden="true">
   <div class="sn-k"><span id="sn-title"></span><button class="sn-x" id="sn-close" type="button" aria-label="Dismiss note">×</button></div>
   <p class="sn-t" id="sn-text"></p>
   <p class="sn-s" id="sn-source"></p>
@@ -1067,7 +1078,7 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
         <button class="cover-step" id="cover-next" type="button" title="Newer dialogue">Newer →</button>
       </div>
     </div>
-    <p class="err" id="err" hidden></p>
+    <p class="err" id="err" role="alert" hidden></p>
   </div>
 </section>
 
@@ -1080,49 +1091,51 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
       <button class="begin" id="again" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z"/></svg>Listen again</button>
       <button class="btn-sec" id="read2" type="button">Transcript</button>
       <button class="link" id="btn-poster" type="button">Save chart</button>
-      <button class="link" id="btn-socratic" type="button">Add your note</button>
+      <button class="link" id="btn-socratic" type="button" aria-controls="socratic-form" aria-expanded="false">Add your note</button>
       <button class="link" id="btn-share-finale" type="button">Copy link</button>
     </div>
     <form class="socratic-box" id="socratic-form" hidden>
       <div class="socratic-row">
-        <input id="soc-label" type="text" maxlength="28" placeholder="Word or idea (e.g. doubt, memory)" required>
-        <input id="soc-quote" type="text" maxlength="160" placeholder="Your question or counterpoint" required>
+        <input id="soc-label" type="text" maxlength="28" aria-label="Word or idea" placeholder="Word or idea (e.g. doubt, memory)" required>
+        <input id="soc-quote" type="text" maxlength="160" aria-label="Your question or counterpoint" placeholder="Your question or counterpoint" required>
         <button class="s-go" type="submit">Add to chart</button>
       </div>
     </form>
   </div>
 </section>
 
-<footer class="dock" id="dock">
-  <div class="transport">
-    <button class="ibtn" id="prev" type="button" aria-label="Previous turn"><svg viewBox="0 0 16 16"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
-    <button class="ibtn play" id="play" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" id="play-icon"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
-    <button class="ibtn" id="next" type="button" aria-label="Next turn"><svg viewBox="0 0 16 16"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
-  </div>
-  <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Position in the dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-  <div class="clock-wrap">
-    <button class="ibtn mute" id="btn-sound" type="button" aria-pressed="true" aria-label="Mute sound" title="Sound on/off (M)"><svg viewBox="0 0 16 16" id="sound-icon"><path d="M2.5 6.2H5l3.5-2.8v9.2L5 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.9a5.8 5.8 0 0 1 0 8.2"/></svg></button>
-    <button class="rate-btn" id="btn-rate" type="button" title="Playback speed (R)">1×</button>
-    <div class="clock"><span class="spin" id="spin" aria-hidden="true"></span><span id="clock">0:00 / 0:00</span></div>
-  </div>
-</footer>
-
-<aside class="arc-card" id="arc-card" aria-label="Idea mentions" hidden>
+<aside class="arc-card" id="arc-card" aria-label="Idea mentions" tabindex="-1" hidden>
   <div class="arc-head">
     <div>
       <div class="arc-title" id="arc-title">Idea</div>
       <div class="arc-sub" id="arc-sub"></div>
     </div>
-    <button class="tool icon-tool" id="arc-close" type="button" aria-label="Close">×</button>
+    <button class="tool icon-tool" id="arc-close" type="button" aria-label="Close idea mentions">×</button>
   </div>
   <div class="arc-list" id="arc-list"></div>
 </aside>
+</main>
 
-<section class="observatory" id="observatory" aria-label="All dialogues" tabindex="-1">
+<footer class="dock" id="dock">
+  <div class="transport">
+    <button class="ibtn" id="prev" type="button" aria-label="Previous turn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h2v12H3zM14 2v12L6 8z"/></svg></button>
+    <button class="ibtn play" id="play" type="button" aria-label="Pause"><svg viewBox="0 0 16 16" id="play-icon" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg></button>
+    <button class="ibtn" id="next" type="button" aria-label="Next turn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2h2v12h-2zM2 2v12l8-6z"/></svg></button>
+  </div>
+  <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Position in the dialogue" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00 / 0:00"></div>
+  <div class="clock-wrap">
+    <button class="ibtn mute" id="btn-sound" type="button" aria-pressed="true" aria-label="Mute sound" title="Sound on/off (M)"><svg viewBox="0 0 16 16" id="sound-icon" aria-hidden="true"><path d="M2.5 6.2H5l3.5-2.8v9.2L5 9.8H2.5z"/><path d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.9a5.8 5.8 0 0 1 0 8.2"/></svg></button>
+    <button class="rate-btn" id="btn-rate" type="button" aria-label="Playback speed 1×" title="Playback speed (R)">1×</button>
+    <div class="clock"><span class="spin" id="spin" aria-hidden="true"></span><span id="clock">0:00 / 0:00</span></div>
+  </div>
+</footer>
+
+<section class="observatory" id="observatory" role="dialog" aria-modal="true" aria-labelledby="obs-heading" tabindex="-1">
   <div class="obs-head">
     <div class="obs-title-wrap">
-      <h2>All dialogues</h2>
+      <h2 id="obs-heading">All dialogues</h2>
       <span class="obs-count" id="obs-count"></span>
+      <span class="vh" id="obs-status" aria-live="polite"></span>
     </div>
     <button class="tool nav-primary" id="obs-close" type="button">Close</button>
   </div>
@@ -1135,7 +1148,7 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
     <div class="obs-filter-row" id="obs-lenses" role="group" aria-label="Filter by visual lens"></div>
     <div class="obs-idea-row" id="obs-ideas" role="group" aria-label="Recurring ideas"></div>
   </div>
-  <div class="obs-grid" id="obs-grid"><!-- ssr:archive --><article class="obs-row cur" data-slug="should-powerful-ai-be-open"><div class="or-num"><span class="or-dot" aria-label="Currently open"></span><span>16</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/should-powerful-ai-be-open/" data-slug="should-powerful-ai-be-open">Should Powerful AI Be Open to Everyone?</a></h3><p class="or-sum">Open-weight AI models now rival closed frontier systems within months. Once anyone can copy a model for free, can anyone pull it back?</p></div><div class="or-aside"><span class="or-dur">5 min</span></div></article>
+  <div class="obs-grid" id="obs-grid"><!-- ssr:archive --><article class="obs-row cur" data-slug="should-powerful-ai-be-open"><div class="or-num"><span class="or-dot" aria-hidden="true"></span><span>16</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/should-powerful-ai-be-open/" data-slug="should-powerful-ai-be-open" aria-current="page">Should Powerful AI Be Open to Everyone?</a></h3><p class="or-sum">Open-weight AI models now rival closed frontier systems within months. Once anyone can copy a model for free, can anyone pull it back?</p></div><div class="or-aside"><span class="or-dur">5 min</span></div></article>
 <article class="obs-row" data-slug="if-a-machine-thinks-for-you"><div class="or-num"><span>15</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/if-a-machine-thinks-for-you/" data-slug="if-a-machine-thinks-for-you">If a Machine Thinks for You, Do You Forget How?</a></h3><p class="or-sum">People now hand writing, coding, and reasoning to AI every day. When answers come free, what happens to skills that only grow through struggle?</p></div><div class="or-aside"><span class="or-dur">5 min</span></div></article>
 <article class="obs-row" data-slug="who-is-responsible-when-software-acts"><div class="or-num"><span>14</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/who-is-responsible-when-software-acts/" data-slug="who-is-responsible-when-software-acts">Who Is Responsible When Software Acts?</a></h3><p class="or-sum">Software agents now spend money and sign contracts without anyone watching every step. When an autonomous tool causes harm, who pays for the damage?</p></div><div class="or-aside"><span class="or-dur">6 min</span></div></article>
 <article class="obs-row" data-slug="what-happens-when-ai-learns-from-itself"><div class="or-num"><span>13</span></div><div class="or-main"><h3 class="or-title"><a class="oc-link" href="/what-happens-when-ai-learns-from-itself/" data-slug="what-happens-when-ai-learns-from-itself">What Happens When AI Learns From Itself?</a></h3><p class="or-sum">Public human writing is running out, and newer models are learning from older models&#x27; output. When machines train on their own echo, what disappears first?</p></div><div class="or-aside"><span class="or-dur">5 min</span></div></article>
@@ -1157,9 +1170,9 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
   </div>
 </section>
 
-<section class="about-sheet" id="about-sheet" aria-label="About and credits" tabindex="-1">
+<section class="about-sheet" id="about-sheet" role="dialog" aria-modal="true" aria-labelledby="about-heading" tabindex="-1">
   <div class="about-head">
-    <h2>About</h2>
+    <h2 id="about-heading">About</h2>
     <button class="tool nav-primary" id="about-close" type="button">Close</button>
   </div>
   <div class="about-body">
@@ -1188,9 +1201,9 @@ html:not(.js) .drawer-body, html:not(.js) .obs-grid, html:not(.js) .about-body {
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<aside class="drawer" id="transcript" aria-label="Transcript" tabindex="-1">
+<aside class="drawer" id="transcript" role="dialog" aria-modal="true" aria-labelledby="transcript-label" tabindex="-1">
   <div class="drawer-head">
-    <span class="drawer-label">Transcript</span>
+    <span class="drawer-label" id="transcript-label">Transcript</span>
     <button class="tool" id="close-transcript" type="button">Close</button>
   </div>
   <div class="drawer-body" id="transcript-body"><!-- ssr:transcript --><h2 class="t-title">Should Powerful AI Be Open to Everyone?</h2>
@@ -1283,10 +1296,33 @@ const ease = (cur, target, rate, dt) => cur + (target - cur) * (1 - Math.exp(-ra
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const fmt = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
+let REDUCED = reducedMq.matches;
 function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 function bsearch(arr, v, key) { let lo = 0, hi = arr.length - 1, ans = -1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (key(arr[mid]) <= v) { ans = mid; lo = mid + 1; } else hi = mid - 1; } return ans; }
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+function isFocusableVisible(el) {
+  if (!el || !el.isConnected || el.disabled || el.closest('[hidden], [inert]')) return false;
+  const cs = getComputedStyle(el);
+  return cs.visibility !== 'hidden' && cs.display !== 'none';
+}
+function focusablesIn(root) {
+  if (!root) return [];
+  return [...root.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(isFocusableVisible);
+}
+function restoreFocus(opener, fallback) {
+  if (isFocusableVisible(opener)) { opener.focus({ preventScroll: true }); return; }
+  if (isFocusableVisible(fallback)) fallback.focus({ preventScroll: true });
+}
+function trapTab(e, container) {
+  const list = focusablesIn(container);
+  if (!list.length) { e.preventDefault(); return; }
+  const first = list[0], last = list[list.length - 1];
+  if (!container.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus({ preventScroll: true }); return; }
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus({ preventScroll: true }); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus({ preventScroll: true }); }
+}
+const openers = { obs: null, about: null, transcript: null, view: null, arc: null };
 
 // Time. Normally the audio clock, the wall clock and timers are the browser's own. When the
 // video exporter drives the page (tools/video.mjs sets window.__RENDER), all three follow a
@@ -1305,8 +1341,13 @@ const GAP_BEFORE_CARD = 1.1; // breath before a new movement
 const CARD_FIRST = 5.4;      // the first movement title holds a little longer
 const CARD = 4.6;
 const CODA = 3.2;            // after the last word, before the afterimage
-const SPARK = REDUCED ? 0.05 : 1.3; // an idea's flight from word to star
-const ECHO = REDUCED ? 0.05 : 0.75; // a return to an idea already in the sky
+let SPARK = REDUCED ? 0.05 : 1.3; // an idea's flight from word to star
+let ECHO = REDUCED ? 0.05 : 0.75; // a return to an idea already in the sky
+reducedMq.addEventListener?.('change', (ev) => {
+  REDUCED = ev.matches;
+  SPARK = REDUCED ? 0.05 : 1.3;
+  ECHO = REDUCED ? 0.05 : 0.75;
+});
 const LEAD = 0.22;           // a screen appears just before its first word
 
 // Chords per movement, as MIDI notes. The first is open (no third); the last
@@ -1471,7 +1512,10 @@ async function loadEpisode(slug, opts = {}) {
   applyStageTheme(stageKey);
   S.pinnedStar = -1; closeArc();
   S.noteDismissed = new Set(); hideNote();
-  S.ghostTurn = -1; $('#ghost-q').classList.remove('show');
+  S.ghostTurn = -1; syncGhost(false);
+  const sf = $('#socratic-form'), sb = $('#btn-socratic');
+  if (sf) sf.hidden = true;
+  if (sb) sb.setAttribute('aria-expanded', 'false');
   S.parallaxOn = false; S.parallaxEp = null; S.parallaxLayout = [];
   text.key = null; text.els = []; $('#screens').innerHTML = '';
   updateListRail(-1, null);
@@ -1517,6 +1561,7 @@ async function loadEpisode(slug, opts = {}) {
   S.pairSlug = ep.pairWith || (S.index && S.index.episodes.find((e) => e.slug !== slug)?.slug) || '';
   buildTranscript();
   buildTimeline();
+  $('#timeline')?.setAttribute('aria-valuetext', `0:00 / ${fmt(S.T)}`);
   buildStats();
   buildViewMenu();
   refreshBeginLabel();
@@ -1838,6 +1883,7 @@ const clock = {
     this.seek(cur);
     if (wasPlaying) this.play();
     $('#btn-rate').textContent = `${r}×`;
+    $('#btn-rate').setAttribute('aria-label', `Playback speed ${r}×`);
     store.set('bary.rate', String(r));
   },
 };
@@ -2126,7 +2172,7 @@ const score = {
 const view = {
   tx: 0, ty: 0, targetX: 0, targetY: 0, dragX: 0, dragY: 0, dragging: false, lastX: 0, lastY: 0,
   update(dt) {
-    if (R) { this.tx = 0; this.ty = 0; return; }
+    if (R || REDUCED) { this.tx = 0; this.ty = 0; return; }
     this.tx = ease(this.tx, clamp(this.targetX + this.dragX, -0.55, 0.55), 4, dt);
     this.ty = ease(this.ty, clamp(this.targetY + this.dragY, -0.42, 0.45), 4, dt);
   },
@@ -3805,7 +3851,7 @@ const fx = (() => {
       if (dust && dust.width > 0 && dust.height > 0) g.drawImage(dust, 0, 0, W, H);
       g.globalAlpha = 1;
       g.globalCompositeOperation = 'lighter';
-      const tt0 = nowMs / 1000;
+      const tt0 = REDUCED ? 0 : nowMs / 1000;
       for (const s of tw) { const a = (0.25 + 0.35 * Math.sin(tt0 * s.f + s.p)) * world.fade; if (a > 0.02) { g.fillStyle = `rgba(240,236,228,${a})`; g.fillRect(s.x, s.y, s.s, s.s); } }
     }
     const tt = nowMs / 1000;
@@ -4215,8 +4261,14 @@ function updateListRail(ti, blk) {
 }
 
 // Ghost question: keeps the human's question softly visible during a long AI reply.
-function updateGhostQuestion(v) {
+function syncGhost(show) {
   const el = $('#ghost-q');
+  if (!el) return;
+  el.classList.toggle('show', show);
+  el.inert = !show;
+  el.setAttribute('aria-hidden', String(!show));
+}
+function updateGhostQuestion(v) {
   const sg = segAt(v);
   let targetTurn = -1;
   if (S.started && !S.finale && sg.type === 'turn' && S.ep.turns[sg.turn].speaker === 'ai') {
@@ -4227,13 +4279,20 @@ function updateGhostQuestion(v) {
   S.ghostTurn = targetTurn;
   if (targetTurn >= 0) {
     $('#ghost-q-txt').textContent = `“${S.ep.turns[targetTurn].prompt}”`;
-    el.classList.add('show');
+    syncGhost(true);
   } else {
-    el.classList.remove('show');
+    syncGhost(false);
   }
 }
 
 // Tufte-style scholarly marginalia card: appears quietly when a cited thinker is spoken.
+function syncNote(show) {
+  const el = $('#sidenote');
+  if (!el) return;
+  el.classList.toggle('show', show);
+  el.inert = !show;
+  el.setAttribute('aria-hidden', String(!show));
+}
 function showNote(ni, v) {
   const n = S.noteEvents[ni];
   if (!n || S.noteDismissed.has(ni)) return;
@@ -4243,11 +4302,11 @@ function showNote(ni, v) {
   $('#sn-text').textContent = n.text;
   $('#sn-source').textContent = n.source || '';
   $('#sn-source').hidden = !n.source;
-  $('#sidenote').classList.add('show');
+  syncNote(true);
 }
 function hideNote() {
   S.activeNote = -1;
-  $('#sidenote').classList.remove('show');
+  syncNote(false);
 }
 function updateNote(v) {
   if (S.activeNote >= 0 && !S.noteHover && (v > S.noteUntil || v < S.noteEvents[S.activeNote].t - 1 || S.finale)) {
@@ -4397,8 +4456,9 @@ function markTranscript(ti) {
   el.classList.add('now');
   if ($('#transcript').classList.contains('open') && performance.now() - tUserScroll > 4000) el.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
 }
-function openTranscript(open) {
+function openTranscript(open, restore = true) {
   const d = $('#transcript');
+  if (open && !d.classList.contains('open')) openers.transcript = document.activeElement;
   d.classList.toggle('open', open);
   d.inert = !open;
   $('#btn-transcript').setAttribute('aria-expanded', String(open));
@@ -4407,6 +4467,9 @@ function openTranscript(open) {
     markTranscript(ti);
     setTimeout(() => $(`.tturn[data-turn="${ti}"]`)?.scrollIntoView({ block: 'center' }), 60);
     d.focus({ preventScroll: true });
+  } else if (restore) {
+    restoreFocus(openers.transcript, $('#btn-transcript'));
+    openers.transcript = null;
   }
 }
 
@@ -4432,16 +4495,23 @@ function scheduleAudioSuspend(delayMs = 1500) {
     }
   }, delayMs);
 }
+function syncPreInert() {
+  const pre = document.body.classList.contains('pre');
+  const dock = $('#dock');
+  if (dock) { dock.inert = pre; dock.setAttribute('aria-hidden', String(pre)); }
+}
 function enterFinale() {
   if (S.finale) return;
   S.finale = true; S.finaleAt = nowMs();
-  S.ghostTurn = -1; $('#ghost-q').classList.remove('show');
+  S.ghostTurn = -1; syncGhost(false);
+  hideNote();
   clock.pause(); clock.vp = S.T;
   score.setPlaying(true); score.update(0.1, false);
   scheduleAudioSuspend(35000);   // let the resolving chord linger, then suspend AudioContext so idle tabs use 0% audio CPU
   document.body.classList.add('finale-on');
   const f = $('#finale');
   f.hidden = false;
+  f.inert = false;
   later(() => { f.classList.remove('gone'); }, 2200);
   setPlayIcon();
 }
@@ -4449,7 +4519,10 @@ function leaveFinale() {
   if (!S.finale) return;
   S.finale = false;
   document.body.classList.remove('finale-on');
-  const f = $('#finale'); f.classList.add('gone'); later(() => { if (!S.finale) f.hidden = true; }, 1100);
+  const f = $('#finale');
+  f.classList.add('gone');
+  f.inert = true;
+  later(() => { if (!S.finale) f.hidden = true; }, 1100);
 }
 
 // ------------------------------------------------------------------ transport
@@ -4464,8 +4537,10 @@ async function begin(at) {
   if (!R) { try { await S.ctx.resume(); } catch {} }
   S.started = true;
   document.body.classList.remove('pre');
+  syncPreInert();
   world.place(); relayout();
   $('#intro').classList.add('gone');
+  $('#intro').inert = true;
   later(() => { $('#intro').hidden = true; }, 1200);
   let v = 0;
   if (at != null) v = at;
@@ -4600,6 +4675,7 @@ function starTip(ci, x, y) {
 }
 function openArc(ci) {
   if (!S.ep || ci < 0) { closeArc(); return; }
+  if ($('#arc-card').hidden) openers.arc = document.activeElement;
   S.pinnedStar = ci;
   highlightStarTimeline(ci);
   const c = S.ep.concepts[ci];
@@ -4630,11 +4706,17 @@ function openArc(ci) {
   $('#arc-list').innerHTML = mentionsHtml + crossHtml;
   $('#arc-card').hidden = false;
   $('#tip').hidden = true;
+  $('#arc-card').focus({ preventScroll: true });
 }
-function closeArc() {
+function closeArc(restore = false) {
+  const wasOpen = !$('#arc-card').hidden;
   S.pinnedStar = -1;
   $('#arc-card').hidden = true;
   highlightStarTimeline(-1);
+  if (wasOpen && restore) {
+    restoreFocus(openers.arc, $('#play'));
+    openers.arc = null;
+  }
 }
 
 // ---- toast helper ----
@@ -4742,8 +4824,13 @@ function miniStageSvg(ep) {
 }
 function buildObservatory() {
   if (!S.index) return;
+  const obs = $('#observatory');
+  const prevActive = obs && obs.contains(document.activeElement) ? document.activeElement : null;
+  const prevFocusSel = prevActive?.dataset?.obsLens ? `[data-obs-lens="${CSS.escape(prevActive.dataset.obsLens)}"]`
+    : prevActive?.dataset?.obsIdea ? `[data-obs-idea="${CSS.escape(prevActive.dataset.obsIdea)}"]` : null;
+
   const eps = S.index.episodes || [];
-  const oc = $('#obs-count'), ac = $('#archive-count');
+  const oc = $('#obs-count'), ac = $('#archive-count'), os = $('#obs-status');
   const total = String(eps.length);
   if (ac) ac.textContent = total;
 
@@ -4766,6 +4853,11 @@ function buildObservatory() {
 
   const isFiltered = Boolean(q || f.lens !== 'all' || f.idea);
   if (oc) oc.textContent = isFiltered ? `${filtered.length} of ${total}` : total;
+  if (os) {
+    os.textContent = isFiltered
+      ? (filtered.length === 0 ? 'No dialogues match the current filter.' : `${filtered.length} of ${total} ${filtered.length === 1 ? 'dialogue' : 'dialogues'} shown`)
+      : '';
+  }
 
   const searchEl = $('#obs-search'), clearEl = $('#obs-clear');
   if (searchEl && searchEl.value !== f.q) searchEl.value = f.q;
@@ -4812,41 +4904,47 @@ function buildObservatory() {
 
   if (!filtered.length) {
     $('#obs-grid').innerHTML = `<div class="obs-empty"><p>No dialogues match the current filter.</p><button class="tool nav-primary" id="obs-reset" type="button">Reset filters</button></div>`;
-    return;
+  } else {
+    $('#obs-grid').innerHTML = filtered.map((e) => {
+      const mins = Math.max(1, Math.round((e.audioDuration || 0) / 60));
+      const isCur = e.slug === S.slug;
+      const ideas = e.ideas || [];
+      let ideaHint = '';
+      if (f.idea || tokens.length) {
+        const matched = ideas.filter((id) => {
+          const low = id.toLowerCase();
+          return (f.idea && low === f.idea) || tokens.some((tok) => low.includes(tok));
+        });
+        const show = (matched.length ? matched : ideas).slice(0, 4);
+        if (show.length) ideaHint = `<p class="or-ideas">Ideas: ${esc(show.join(' · '))}</p>`;
+      }
+      return `
+      <article class="obs-row${isCur ? ' cur' : ''}" data-slug="${esc(e.slug)}">
+        <div class="or-num">${isCur ? '<span class="or-dot" aria-hidden="true"></span>' : ''}<span>${String(e.number).padStart(2, '0')}</span></div>
+        <div class="or-main">
+          <h3 class="or-title"><a class="oc-link" href="${esc(episodeHref(e.slug))}" data-slug="${esc(e.slug)}"${isCur ? ' aria-current="page"' : ''}>${esc(e.title)}</a></h3>
+          <p class="or-sum">${esc(e.summary)}</p>
+          ${ideaHint}
+        </div>
+        <div class="or-aside">
+          <span class="or-glyph" aria-hidden="true">${miniStageSvg(e)}</span>
+          <span class="or-dur">${mins} min</span>
+          <button class="oc-copy" type="button" data-copy-slug="${esc(e.slug)}" title="Copy link" aria-label="Copy link to ${esc(e.title)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.6 9.4l2.8-2.8M5.4 7.5L4.1 8.8a2.5 2.5 0 0 0 3.5 3.5l1.3-1.3M10.6 8.5l1.3-1.3a2.5 2.5 0 0 0-3.5-3.5L7.1 5"/></svg></button>
+        </div>
+      </article>`;
+    }).join('');
   }
 
-  $('#obs-grid').innerHTML = filtered.map((e) => {
-    const mins = Math.max(1, Math.round((e.audioDuration || 0) / 60));
-    const isCur = e.slug === S.slug;
-    const ideas = e.ideas || [];
-    let ideaHint = '';
-    if (f.idea || tokens.length) {
-      const matched = ideas.filter((id) => {
-        const low = id.toLowerCase();
-        return (f.idea && low === f.idea) || tokens.some((tok) => low.includes(tok));
-      });
-      const show = (matched.length ? matched : ideas).slice(0, 4);
-      if (show.length) ideaHint = `<p class="or-ideas">Ideas: ${esc(show.join(' · '))}</p>`;
-    }
-    return `
-    <article class="obs-row${isCur ? ' cur' : ''}" data-slug="${esc(e.slug)}">
-      <div class="or-num">${isCur ? '<span class="or-dot" aria-label="Currently open"></span>' : ''}<span>${String(e.number).padStart(2, '0')}</span></div>
-      <div class="or-main">
-        <h3 class="or-title"><a class="oc-link" href="${esc(episodeHref(e.slug))}" data-slug="${esc(e.slug)}">${esc(e.title)}</a></h3>
-        <p class="or-sum">${esc(e.summary)}</p>
-        ${ideaHint}
-      </div>
-      <div class="or-aside">
-        <span class="or-glyph" aria-hidden="true">${miniStageSvg(e)}</span>
-        <span class="or-dur">${mins} min</span>
-        <button class="oc-copy" type="button" data-copy-slug="${esc(e.slug)}" title="Copy link" aria-label="Copy link to ${esc(e.title)}"><svg viewBox="0 0 16 16"><path d="M6.6 9.4l2.8-2.8M5.4 7.5L4.1 8.8a2.5 2.5 0 0 0 3.5 3.5l1.3-1.3M10.6 8.5l1.3-1.3a2.5 2.5 0 0 0-3.5-3.5L7.1 5"/></svg></button>
-      </div>
-    </article>`;
-  }).join('');
+  if (prevFocusSel) obs.querySelector(prevFocusSel)?.focus({ preventScroll: true });
 }
 function buildViewMenu() {
   const menu = $('#view-menu');
   if (!menu) return;
+  const prevActive = menu.contains(document.activeElement) ? document.activeElement : null;
+  const prevFocusSel = prevActive?.dataset?.theme ? `[data-theme="${CSS.escape(prevActive.dataset.theme)}"]`
+    : prevActive?.dataset?.lens ? `[data-lens="${CSS.escape(prevActive.dataset.lens)}"]`
+    : prevActive?.dataset?.action ? `[data-action="${CSS.escape(prevActive.dataset.action)}"]` : null;
+
   const active = activeStageKey();
   const defKey = (S.ep && S.ep.stage) || 'orbit';
   const tags = {
@@ -4862,7 +4960,7 @@ function buildViewMenu() {
   const lensRows = order.map((k) => {
     const st = stagePalette(k);
     const isDef = k === defKey ? ' · default' : '';
-    return `<button class="lens-opt${k === active ? ' on' : ''}" type="button" role="menuitemradio" aria-checked="${k === active}" data-lens="${k}">
+    return `<button class="lens-opt${k === active ? ' on' : ''}" type="button" role="radio" aria-checked="${k === active}" data-lens="${k}">
       <span><span class="lo-name">${esc(st.name)}</span><span class="lo-tag">${esc(tags[k] || '')}${isDef}</span></span>
       ${miniStageSvg({ stage: k })}
     </button>`;
@@ -4881,7 +4979,9 @@ function buildViewMenu() {
       <button class="theme-btn${S.themePref === 'dark' ? ' on' : ''}" type="button" data-theme="dark" aria-pressed="${S.themePref === 'dark'}"><span class="theme-swatch dark" aria-hidden="true"></span>Dark</button>
     </div>
     <div class="vm-sec sep"><span>Visual lens</span><span class="vm-key">V</span></div>
-    ${lensRows}
+    <div class="vm-lenses" role="radiogroup" aria-label="Visual lens">
+      ${lensRows}
+    </div>
     <div class="vm-sec sep"><span>Options</span></div>
     <div class="vm-toggles">
       <button class="vm-row" type="button" data-action="score" aria-pressed="${S.scoreOn}"><span>Ambient score</span><span class="vm-state">${S.scoreOn ? 'On' : 'Off'}</span></button>
@@ -4890,18 +4990,32 @@ function buildViewMenu() {
       <button class="vm-row" type="button" data-action="share"><span>Copy link</span><span class="vm-state">C</span></button>
       <button class="vm-row" type="button" data-action="about"><span>About &amp; credits</span><span class="vm-state">I</span></button>
     </div>`;
+
+  if (prevFocusSel && !menu.hidden) menu.querySelector(prevFocusSel)?.focus({ preventScroll: true });
 }
 function openViewMenu(open) {
   const menu = $('#view-menu');
-  if (open) buildViewMenu();
-  menu.hidden = !open;
-  $('#btn-view').setAttribute('aria-expanded', String(open));
+  if (open) {
+    if (menu.hidden) openers.view = document.activeElement;
+    buildViewMenu();
+    menu.hidden = false;
+    $('#btn-view').setAttribute('aria-expanded', 'true');
+    const first = menu.querySelector('.theme-btn.on, .theme-btn, .lens-opt');
+    first?.focus({ preventScroll: true });
+  } else {
+    closeViewMenu(true);
+  }
 }
-function closeViewMenu() {
+function closeViewMenu(restore = false) {
   const menu = $('#view-menu');
+  const wasOpen = menu && !menu.hidden;
   if (menu) menu.hidden = true;
   const btn = $('#btn-view');
   if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (wasOpen && restore) {
+    restoreFocus(openers.view, btn);
+    openers.view = null;
+  }
 }
 function setStageLens(key, announce = false) {
   if (!STAGES[key]) return;
@@ -4915,20 +5029,40 @@ function setStageLens(key, announce = false) {
   if (announce) showToast(STAGES[key].name);
 }
 
-function openObservatory(open) {
+function openObservatory(open, restore = true) {
   const el = $('#observatory');
-  if (open) { openAbout(false); buildObservatory(); }
+  const wasOpen = el.classList.contains('open');
+  if (open) {
+    if (!wasOpen) openers.obs = document.activeElement;
+    openAbout(false, false);
+    buildObservatory();
+  }
   el.classList.toggle('open', open);
   el.inert = !open;
+  $('#btn-archive')?.setAttribute('aria-expanded', String(open));
   if (open) el.focus({ preventScroll: true });
+  else if (wasOpen && restore) {
+    restoreFocus(openers.obs, $('#btn-archive'));
+    openers.obs = null;
+  }
 }
-function openAbout(open) {
+function openAbout(open, restore = true) {
   const el = $('#about-sheet');
   if (!el) return;
-  if (open) { openObservatory(false); closeViewMenu(); }
+  const wasOpen = el.classList.contains('open');
+  if (open) {
+    if (!wasOpen) openers.about = document.activeElement;
+    openObservatory(false, false);
+    closeViewMenu(false);
+  }
   el.classList.toggle('open', open);
   el.inert = !open;
+  $('#btn-about')?.setAttribute('aria-expanded', String(open));
   if (open) el.focus({ preventScroll: true });
+  else if (wasOpen && restore) {
+    restoreFocus(openers.about, isFocusableVisible($('#btn-about')) ? $('#btn-about') : $('#btn-archive'));
+    openers.about = null;
+  }
 }
 
 // ---- Parallax companion constellation ----
@@ -5253,7 +5387,7 @@ $('#timeline').addEventListener('keydown', (e) => {
   else if (e.key === 'Home') { e.preventDefault(); seek(0, clock.playing); }
   else if (e.key === 'End') { e.preventDefault(); seek(S.T - 0.5, clock.playing); }
 });
-$('#arc-close').addEventListener('click', closeArc);
+$('#arc-close').addEventListener('click', () => closeArc(true));
 $('#arc-list').addEventListener('click', async (e) => {
   const filterBtn = e.target.closest('.arc-cross-all');
   if (filterBtn) {
@@ -5300,22 +5434,34 @@ $('#cover-next').addEventListener('click', async () => {
 });
 $('#btn-view').addEventListener('click', (e) => { e.stopPropagation(); openViewMenu($('#view-menu').hidden); });
 $('#view-menu').addEventListener('click', (e) => {
+  e.stopPropagation();
   const th = e.target.closest('.theme-btn');
   if (th) { setTheme(th.dataset.theme, true); return; }
   const opt = e.target.closest('.lens-opt');
-  if (opt) { setStageLens(opt.dataset.lens, true); closeViewMenu(); return; }
+  if (opt) { setStageLens(opt.dataset.lens, true); closeViewMenu(true); return; }
   const act = e.target.closest('.vm-row');
   if (act) {
     const a = act.dataset.action;
     if (a === 'score') setScore(!S.scoreOn);
     else if (a === 'parallax') toggleParallax();
-    else if (a === 'fullscreen') { closeViewMenu(); fullscreen(); }
-    else if (a === 'share') { closeViewMenu(); shareDialogue(S.slug); }
-    else if (a === 'about') { closeViewMenu(); openAbout(true); }
+    else if (a === 'fullscreen') { closeViewMenu(true); fullscreen(); }
+    else if (a === 'share') { closeViewMenu(true); shareDialogue(S.slug); }
+    else if (a === 'about') { closeViewMenu(false); openAbout(true); }
   }
 });
+$('#view-menu').addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+  const opt = e.target.closest('.lens-opt');
+  if (!opt) return;
+  const opts = [...$('#view-menu').querySelectorAll('.lens-opt')];
+  const idx = opts.indexOf(opt);
+  if (idx < 0 || !opts.length) return;
+  e.preventDefault();
+  const next = opts[(idx + (e.key === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length];
+  next.focus();
+});
 addEventListener('click', (e) => {
-  if (!$('#view-menu').hidden && !e.target.closest?.('#view-menu, #btn-view')) closeViewMenu();
+  if (!$('#view-menu').hidden && !e.target.closest?.('#view-menu, #btn-view')) closeViewMenu(false);
 });
 $('#obs-close').addEventListener('click', () => openObservatory(false));
 $('#obs-search').addEventListener('input', (e) => { S.obsFilter.q = e.target.value; buildObservatory(); });
@@ -5338,6 +5484,7 @@ $('#obs-grid').addEventListener('click', async (e) => {
   if (e.target.closest('#obs-reset')) {
     S.obsFilter = { q: '', lens: 'all', idea: null };
     buildObservatory();
+    $('#obs-search')?.focus();
     return;
   }
   const cp = e.target.closest('.oc-copy');
@@ -5364,8 +5511,9 @@ async function switchEpisode(slug, turn = null, block = null) {
   S.startTurn = turn; S.startBlock = block; S.resumeAt = null;
   document.body.classList.add('pre');
   document.body.classList.remove('finale-on');
-  $('#intro').hidden = false; $('#intro').classList.remove('gone');
-  $('#finale').hidden = true; $('#finale').classList.add('gone');
+  syncPreInert();
+  $('#intro').hidden = false; $('#intro').inert = false; $('#intro').classList.remove('gone');
+  $('#finale').hidden = true; $('#finale').inert = true; $('#finale').classList.add('gone');
   world.place();
   await loadEpisode(slug);
 }
@@ -5395,6 +5543,7 @@ $('#btn-poster').addEventListener('click', exportStarChart);
 $('#btn-socratic').addEventListener('click', () => {
   const f = $('#socratic-form');
   f.hidden = !f.hidden;
+  $('#btn-socratic').setAttribute('aria-expanded', String(!f.hidden));
   if (!f.hidden) $('#soc-label').focus();
 });
 $('#socratic-form').addEventListener('submit', (e) => {
@@ -5404,6 +5553,8 @@ $('#socratic-form').addEventListener('submit', (e) => {
   addUserStar(lab, q);
   $('#soc-label').value = ''; $('#soc-quote').value = '';
   $('#socratic-form').hidden = true;
+  $('#btn-socratic').setAttribute('aria-expanded', 'false');
+  $('#btn-socratic').focus({ preventScroll: true });
 });
 $('#btn-rate').addEventListener('click', () => {
   const idx = (RATES.indexOf(clock.rate) + 1) % RATES.length;
@@ -5472,15 +5623,35 @@ function fullscreen() {
 }
 addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const aboutOpen = $('#about-sheet').classList.contains('open');
   const obsOpen = $('#observatory').classList.contains('open');
-  if (obsOpen && e.key === 'Escape') {
-    if (document.activeElement === $('#obs-search') && S.obsFilter.q) {
-      e.preventDefault();
-      S.obsFilter.q = '';
-      buildObservatory();
+  const viewOpen = !$('#view-menu').hidden;
+  const trOpen = $('#transcript').classList.contains('open');
+
+  if (e.key === 'Tab') {
+    const trapTarget = aboutOpen ? $('#about-sheet') : obsOpen ? $('#observatory') : viewOpen ? $('#view-menu') : trOpen ? $('#transcript') : null;
+    if (trapTarget) { trapTab(e, trapTarget); return; }
+  }
+  if (e.key === 'Escape') {
+    if (aboutOpen) { openAbout(false); return; }
+    if (obsOpen) {
+      if (document.activeElement === $('#obs-search') && S.obsFilter.q) {
+        e.preventDefault();
+        S.obsFilter.q = '';
+        buildObservatory();
+        return;
+      }
+      openObservatory(false);
       return;
     }
-    openObservatory(false);
+    if (viewOpen) { closeViewMenu(true); return; }
+    if (!$('#arc-card').hidden) { closeArc(true); return; }
+    if (trOpen) { openTranscript(false); return; }
+    if ($('#sidenote').classList.contains('show')) {
+      if (S.activeNote >= 0) S.noteDismissed.add(S.activeNote);
+      hideNote();
+      return;
+    }
     return;
   }
   if (obsOpen && e.key === '/' && !e.target.closest?.('input, textarea')) {
@@ -5490,12 +5661,21 @@ addEventListener('keydown', (e) => {
   }
   if (e.target.closest?.('input, textarea')) return;
   const k = e.key;
+  if (aboutOpen) {
+    if (k === 'i') { openAbout(false); wake(); }
+    return;
+  }
+  if (obsOpen) {
+    if (k === 'a') { openObservatory(false); wake(); }
+    else if (k === 'i') { openAbout(true); wake(); }
+    return;
+  }
   if (k === ' ' || k === 'k') { if (e.target.closest?.('button') && k === ' ') return; e.preventDefault(); toggle(); }
   else if (k === 'ArrowRight') { e.preventDefault(); jumpTurn(1); }
   else if (k === 'ArrowLeft') { e.preventDefault(); jumpTurn(-1); }
-  else if (k === 't') openTranscript(!$('#transcript').classList.contains('open'));
-  else if (k === 'a') { closeViewMenu(); openObservatory(!$('#observatory').classList.contains('open')); }
-  else if (k === 'i') { closeViewMenu(); openAbout(!$('#about-sheet').classList.contains('open')); }
+  else if (k === 't') openTranscript(!trOpen);
+  else if (k === 'a') { closeViewMenu(false); openObservatory(!obsOpen); }
+  else if (k === 'i') { closeViewMenu(false); openAbout(!aboutOpen); }
   else if (k === 'c') shareDialogue(S.slug);
   else if (k === 'v') {
     const order = ['score', 'topo', 'arch', 'fulcrum', 'prism', 'waves', 'orbit'];
@@ -5508,7 +5688,6 @@ addEventListener('keydown', (e) => {
   else if (k === 'm') setMuted(!S.muted);
   else if (k === 's') setScore(!S.scoreOn);
   else if (k === 'f') fullscreen();
-  else if (k === 'Escape') { openTranscript(false); openObservatory(false); openAbout(false); closeArc(); closeViewMenu(); }
   else return;
   wake();
 });
@@ -5560,8 +5739,12 @@ syncThemeIcon();
 $('#observatory').inert = true;
 $('#about-sheet').inert = true;
 $('#transcript').inert = true;
+$('#finale').inert = true;
+syncPreInert();
+syncGhost(false);
+syncNote(false);
 setMuted(S.muted); setScore(S.scoreOn);
-{ const sr = parseFloat(store.get('bary.rate')); if (!R && RATES.includes(sr)) { clock.rate = sr; $('#btn-rate').textContent = `${sr}×`; } }
+{ const sr = parseFloat(store.get('bary.rate')); if (!R && RATES.includes(sr)) { clock.rate = sr; $('#btn-rate').textContent = `${sr}×`; $('#btn-rate').setAttribute('aria-label', `Playback speed ${sr}×`); } }
 
 let lastTs = performance.now(), lastV = 0, t0 = performance.now(), lastDrawTs = 0;
 let frameErr = false;
@@ -5594,7 +5777,7 @@ function tick(ts) {
   const level = voiceLevel();
   const speaker = world.update(v, dt, level);
   score.update(world.tension, !!speaker);
-  scene.draw((ts - t0) / 1000, dt);
+  scene.draw(REDUCED ? 0 : (ts - t0) / 1000, dt);
   fx.draw(v, dt, ts);
   lastV = v;
 }
