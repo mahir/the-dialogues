@@ -21,7 +21,7 @@ Priority meanings:
 ## P1 — UX, Visual Lenses, Mobile & Accessibility
 
 - [x] **[UX/SEO] Support clean path URLs alongside hash URLs in `site/index.html`** (2026-12-08)
-- [ ] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes**
+- [x] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes** (2026-12-12 — fixed `score` barline/speaker & playhead/turn-numeral overlaps, added `topo` cartographic label halos, marker-aware label collision avoidance, and mobile vertical spread, fixed `arch` spire/numeral collision and pill-strip spacing, and raised dark-mode concept star label contrast across all 7 lenses)
   - Use `tools/verify.mjs --screenshots` across desktop and mobile viewports to inspect label placement, neatline clipping, contrast, and concept star legibility across all 7 lenses.
 - [ ] **[UX/A11y] Keyboard focus, ARIA live regions, and screen-reader semantics**
   - Audit focus states, modal focus traps (Observatory, Transcript, Lens menu), `aria-label` coverage on icon-only controls, and reduced-motion (`prefers-reduced-motion`) behavior.
