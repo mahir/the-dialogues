@@ -90,3 +90,27 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
   - **Labels, live regions & reduced motion:** Added `aria-hidden="true"` to decorative icon SVGs, `aria-label`s on `#soc-label`, `#soc-quote`, and `#btn-rate`, `aria-current="page"` on the active dialogue link, `role="alert"` on `#err`, `aria-atomic="true"` on `#movement`, polite `#obs-status` filter count announcements, `:focus-visible` rings on search/note inputs, and expanded `prefers-reduced-motion` coverage across transitions, CSS animations, pointer parallax, starfield twinkles, and WebGL shader time.
 - **Verification:** `python3 tools/permalinks.py` (16 pages), `python3 tools/export_artifact.py` (262 files, 59.4 MB), `node tools/verify.mjs --screenshots .cache/verify-shots` (0 errors across 16 episodes; desktop dark/light & mobile dark screenshots inspected), plus headless Chrome interactive keyboard/ARIA smoke suite (0 failures).
 - **Status:** Verified and auto-merged via PR.
+
+
+## 2026-12-13 — Weekly Review & Backlog Grooming (Week of Dec 8–13)
+- **Track:** Weekly Review
+- **Archive Growth:** Published 6 daily episodes (`011`–`016`, bringing total archive to 16):
+  - XI `can-any-secret-survive-a-smarter-mind` (`prism`, AI & cryptography)
+  - XII `can-you-trust-a-mind-you-cannot-read` (`topo`, interpretability & monitorability)
+  - XIII `what-happens-when-ai-learns-from-itself` (`arch`, synthetic data & model collapse)
+  - XIV `who-is-responsible-when-software-acts` (`score`, agent liability & fiduciary duty)
+  - XV `if-a-machine-thinks-for-you` (`waves`, cognitive offloading & cognitive debt)
+  - XVI `should-powerful-ai-be-open` (`fulcrum`, open-weight proliferation & governance)
+- **Editorial & Voice Audit:**
+  - `Human` turns across `011`–`016` are short, direct, and natural—zero throat-clearing openers, academic name-dropping, or em-dash speechifying (minor watch: avoid `"Wait, listen to..."` phrasing like `012` turn 6).
+  - `summary:` blurbs are crisp and plain; watch against settling into a single two-sentence `"<Fact>. <Question>?"` cadence over time.
+  - Visual lenses rotated across 6 distinct lenses (`prism`, `topo`, `arch`, `score`, `waves`, `fulcrum`); `orbit` is due next (last used in Dialogue IX). Kokoro voices rotated across 12 distinct voices at steady ~0.89–0.91 speeds.
+  - Episode lengths trended slightly below `PRINCIPLES.md`'s `900–1,400` word target on `013` (891), `014` (854), and especially `016` (799); aim closer to ~950–1,200 words next week.
+- **Craft, SEO & PR Audit:**
+  - All 12 PRs (`#1`–`#12`) merged cleanly via squash; zero PRs held open or reverted.
+  - Foundational SEO/AEO stack (`robots.txt`, `sitemap.xml`, JSON-LD, zero-redirect `/<slug>/index.html`, `404.html`, OG cards, `feed.xml`, `llms.txt`, `llms-full.txt`, per-episode `index.md`) is complete and live.
+  - Shipped Observatory search/filtering & cross-episode links (`#6`), `roman(n)` >= 40 fix (`#8`), stage legibility polish for `score`/`topo`/`arch` (`#10`), and modal focus traps / ARIA / reduced-motion polish (`#12`).
+- **Verification & Backlog Grooming:**
+  - `node tools/verify.mjs --screenshots .cache/verify-weekly` passed (`16` episodes, browser check `#should-powerful-ai-be-open`; screenshot image reads in `.cache/verify-weekly/` were denied by file permissions, so manual screenshot inspection was skipped).
+  - Archived 9 completed P0/P1 items to `## Completed` in `loop/BACKLOG.md`, leaving 1 P1 item (mobile touch targets / compact spacing / Safari audio resume) and 3 narrowed P2 items (font/payload audit, bounded audio retry backoff + offline notice, and `pairWith:`/`stage: orbit` for Dialogue I—since Dialogues II–IV already have `notes:` and `pairWith:`).
+  - **Next week focus:** Rotate `orbit` stage lens for Dialogue XVII, keep scripts in the 950–1,200 word range, and tackle the final P1 item (mobile touch targets & Safari `AudioContext` resume).

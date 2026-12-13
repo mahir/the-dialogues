@@ -11,38 +11,33 @@ Priority meanings:
 
 ## P0 — Foundational SEO & Shareability
 
-- [x] **[SEO] Generate static `sitemap.xml`, `robots.txt`, and canonical/Open Graph metadata** (2026-12-09 — `tools/seo.py`, `site/robots.txt`, `site/sitemap.xml`, `WebSite`/`CreativeWorkSeries` JSON-LD in `site/index.html`)
-  - Add a build/post-build step (e.g., in `tools/build.py` or a standalone `tools/seo.py`) that writes `site/robots.txt` and `site/sitemap.xml` listing `https://the-dialogues.com/` and every episode URL.
-  - Add Open Graph (`og:title`, `og:description`, `og:type`, `og:url`, `og:site_name`) and Twitter Card tags plus `JSON-LD` (`WebSite` / `CreativeWorkSeries`) to `site/index.html`.
-- [x] **[SEO] Pre-rendered per-episode static pages (`/<slug>/index.html`) for crawlers & social previews** (2026-12-09 — zero-redirect full-transcript SSR pages via `tools/permalinks.py`, `html:not(.js)` static view, scholarly footnotes, related dialogues, `Episode` JSON-LD, static homepage archive links, and `site/404.html`)
-- [x] **[SEO] Per-episode OG share card images (1200×630 PNG)** (2026-12-09 — `tools/og.mjs`, `site/og.png`, `site/<slug>/og.png`, `summary_large_image`)
-- [x] **[SEO/AEO/Distribution] Generate RSS feed (`site/feed.xml`), `llms.txt`, `llms-full.txt`, and per-episode Markdown mirrors (`site/<slug>/index.md`)** (2026-12-09 — `tools/seo.py`, linked from `<head>` and About & credits)
+*(None — all foundational SEO, pre-rendered permalink, OG card, RSS, and `llms.txt` items are complete.)*
 
 ## P1 — UX, Visual Lenses, Mobile & Accessibility
 
-- [x] **[UX/SEO] Support clean path URLs alongside hash URLs in `site/index.html`** (2026-12-08)
-- [x] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes** (2026-12-12 — fixed `score` barline/speaker & playhead/turn-numeral overlaps, added `topo` cartographic label halos, marker-aware label collision avoidance, and mobile vertical spread, fixed `arch` spire/numeral collision and pill-strip spacing, and raised dark-mode concept star label contrast across all 7 lenses)
-  - Use `tools/verify.mjs --screenshots` across desktop and mobile viewports to inspect label placement, neatline clipping, contrast, and concept star legibility across all 7 lenses.
-- [x] **[UX/A11y] Keyboard focus, ARIA live regions, and screen-reader semantics** (2026-12-13 — added modal focus traps & focus restoration across Observatory, About, Transcript, and Stage menu; fixed Stage menu rebuild outside-click detachment bug; added `inert` gating on hidden dock/ghost-question/sidenote/overlays; added `<main>` landmark, `role="dialog"` / `aria-modal`, `radiogroup`/`radio` semantics, `aria-current="page"`, input/button `aria-label`s, live filter status `#obs-status`, `:focus-visible` outlines on inputs, and expanded `prefers-reduced-motion` support across CSS + WebGL/starfield)
-  - Audit focus states, modal focus traps (Observatory, Transcript, Lens menu), `aria-label` coverage on icon-only controls, and reduced-motion (`prefers-reduced-motion`) behavior.
-- [ ] **[UX/Mobile] Mobile Observatory, Transcript drawer, and safe-area polish**
-  - Verify touch targets (>= 44px), portrait scroll behavior, pinned human prompt spacing, and audio playback resume on mobile Safari/Chrome viewports.
-- [x] **[Archive] Observatory search, theme/lens filtering, and cross-episode concept links** (2026-12-10 — instant keyword search, lens pills, recurring-idea filters in Observatory, `"ideas"` in `index.json`, and cross-episode concept links in `#arc-card`)
-  - As the archive grows past 15–30 daily episodes, make the Observatory effortless to browse (instant filter by keyword, visual lens, or shared concept).
-- [x] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40** (2026-12-11 — extended `roman()` across `tools/build.py`, `tools/permalinks.py`, `tools/og.mjs`, and `site/index.html` through `M`/`CM`/`D`/`CD`/`C`/`XC`/`L`/`XL`, updated section numeral regex to `[IVXLCDM]+`, and refreshed permalinks)
-  - Add `100: C`, `90: XC`, `50: L`, `40: XL` to `roman()` in `tools/build.py` so Roman numerals stay valid as the daily archive grows past XL.
+- [ ] **[UX/Mobile] Mobile touch targets, compact-viewport spacing, and Safari audio resume**
+  - Safe-area insets (`env(safe-area-inset-*)`) and `100dvh` are in place; raise sub-44px mobile hit targets (`.tool` 34px, `.ibtn` 36px, `.obs-pill` 32px, `.oc-copy` 28px, `.rate-btn` 28px), check `.ghost-q`/`.speech` vertical clearance on compact portrait viewports (`390×844`), and verify iOS/Android `AudioContext` `suspended`/`interrupted` resume on touch and foreground return.
 
 ## P2 — Performance, Audio & Polish
 
-- [ ] **[Perf] Audit `site/index.html` load time, font preloading, and WebGL idle GPU usage**
-  - Ensure animations pause cleanly when tab is hidden (`visibilitychange`) and font loading causes zero jarring layout shift.
-- [ ] **[Audio] Smooth audio preloading for next turn & graceful offline/network-retry handling**
-  - Preload turn `N+1` while turn `N` is playing to eliminate micro-gaps between turns on slower connections.
-- [ ] **[Archive] Enrich older episodes (Dialogues I–IV) with `notes:` marginalia & verified `pairWith:` links**
-  - Bring earlier episodes up to the same marginalia/constellation richness as Dialogues V–X.
+- [ ] **[Perf] Font loading & static page payload audit in `site/index.html`**
+  - `visibilitychange` pausing and adaptive frame pacing (`30fps` active, `12fps` idle, `0fps` behind Observatory/About) are already shipped; audit webfont `CLS`/preloading (`Schibsted Grotesk`, `Source Serif 4`) and inline JS/CSS footprint across `site/index.html` and generated permalinks.
+- [ ] **[Audio] Bounded retry backoff & offline recovery notice during playback**
+  - Turn `N+1..N+3` preloading and `1500ms` retry on `audio.failed` are already implemented; replace unbounded 1.5s retries with capped exponential backoff, an `online` event retry trigger, and a clear user-facing error/retry state when offline.
+- [ ] **[Archive] Add `pairWith:` and explicit `stage: orbit` to Dialogue I (`what-gives-life-meaning`)**
+  - Dialogues II–IV already have 4 `notes:` each, `stage:`, and verified `pairWith:` links; only `dialogues/001-what-gives-life-meaning.md` is missing `pairWith:` (and explicit `stage: orbit` in front matter).
 
 ---
 
 ## Completed
 
-- [x] **[Foundation] Autonomous loop structure (`loop/`), `dialogues/inbox/`, and `tools/verify.mjs`** (2026-12-08)
+- [x] **[UX/A11y] Keyboard focus, ARIA live regions, and screen-reader semantics** (2026-12-13 — PR #12: modal focus traps & focus restoration across Observatory, About, Transcript, and Stage menu; Stage menu rebuild detachment fix; `inert` gating; `<main>` landmark, `role="dialog"`, `radiogroup`/`radio` navigation, `aria-current="page"`, `#obs-status` live announcements, `:focus-visible` input rings, and expanded `prefers-reduced-motion`)
+- [x] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes** (2026-12-12 — PR #10: fixed `score` barline/speaker & playhead/turn-numeral overlaps, added `topo` cartographic label halos & collision avoidance, fixed `arch` spire/numeral & pill-strip spacing, and raised dark-mode concept label contrast across all 7 lenses)
+- [x] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40** (2026-12-11 — PR #8: extended `roman()` across `tools/build.py`, `tools/permalinks.py`, `tools/og.mjs`, and `site/index.html` through `M`, updated numeral strip regex to `[IVXLCDM]+`, and refreshed permalinks)
+- [x] **[Archive] Observatory search, theme/lens filtering, and cross-episode concept links** (2026-12-10 — PR #6: instant keyword search, lens pills, recurring-idea filters, `"ideas"` in `index.json`, and cross-episode concept links in `#arc-card`)
+- [x] **[SEO/AEO/Distribution] Generate RSS feed (`site/feed.xml`), `llms.txt`, `llms-full.txt`, and per-episode Markdown mirrors (`site/<slug>/index.md`)** (2026-12-09 — `tools/seo.py`, linked from `<head>` and About & credits)
+- [x] **[SEO] Per-episode OG share card images (1200×630 PNG)** (2026-12-09 — `tools/og.mjs`, `site/og.png`, `site/<slug>/og.png`, `summary_large_image`)
+- [x] **[SEO] Pre-rendered per-episode static pages (`/<slug>/index.html`) for crawlers & social previews** (2026-12-09 — zero-redirect SSR pages via `tools/permalinks.py`, `Episode` JSON-LD, static archive links, and `site/404.html`)
+- [x] **[SEO] Generate static `sitemap.xml`, `robots.txt`, and canonical/Open Graph metadata** (2026-12-09 — PR #4: `tools/seo.py`, `site/robots.txt`, `site/sitemap.xml`, `WebSite`/`CreativeWorkSeries` JSON-LD)
+- [x] **[UX/SEO] Support clean path URLs alongside hash URLs in `site/index.html`** (2026-12-08)
+- [x] **[Foundation] Autonomous loop structure (`loop/`), `dialogues/inbox/`, and `tools/verify.mjs`** (2026-12-08 — PR #1)
