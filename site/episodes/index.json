@@ -1,6 +1,58 @@
 {
  "episodes": [
   {
+   "slug": "should-powerful-ai-be-open",
+   "number": 16,
+   "series": "The Dialogues",
+   "stage": "fulcrum",
+   "title": "Should Powerful AI Be Open to Everyone?",
+   "summary": "Open-weight AI models now rival closed frontier systems within months. Once anyone can copy a model for free, can anyone pull it back?",
+   "date": "2026-12-13",
+   "audioDuration": 313.19,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 799,
+   "concepts": 13,
+   "ideas": [
+    "open weights",
+    "one-way door",
+    "guardrails",
+    "scrutiny",
+    "monopoly",
+    "baseline",
+    "skill floor",
+    "knowledge",
+    "execution",
+    "containment",
+    "bottleneck",
+    "oversight",
+    "trust"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.56,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-any-secret-survive-a-smarter-mind"
+  },
+  {
    "slug": "if-a-machine-thinks-for-you",
    "number": 15,
    "series": "The Dialogues",

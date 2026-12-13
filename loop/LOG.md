@@ -72,3 +72,11 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
   - **All 7 lenses:** Raised resting concept label contrast in Dark mode (`0.36 → 0.50`, `0.58` on `topo`) and Light `topo` (`0.72`) while preserving active/focused emphasis. Regenerated all 15 static permalink pages via `python3 tools/permalinks.py`.
 - **Verification:** `python3 tools/permalinks.py` (15 pages), `python3 tools/export_artifact.py` (245 files, 56.2 MB), `node tools/verify.mjs --screenshots .cache/verify-shots` (0 errors across 15 episodes), and before/after visual inspection of headless Chrome screenshots across desktop/mobile and Dark/Light modes.
 - **Status:** Verified and auto-merged via PR.
+
+
+## 2026-12-13 — Dialogue XVI: Should Powerful AI Be Open to Everyone?
+- **Track:** Daily Episode
+- **Episode:** `016-should-powerful-ai-be-open` (`stage: fulcrum`, paired with `can-any-secret-survive-a-smarter-mind`)
+- **Live AI Topic & Sources:** Open-weight AI proliferation vs. democratic scrutiny and safety — UK AISI assessments on open-weight models closing the cyber/bio gap and "one-way door" irreversibility, Elizabeth Seger et al. (*Open-Sourcing Highly Capable Foundation Models*, Centre for the Governance of AI, 2023), Sayash Kapoor, Rishi Bommasani et al. (*On the Societal Impact of Open Foundation Models*, ICML 2024), and Nick Bostrom (*The Vulnerable World Hypothesis*, *Global Policy*, 2019).
+- **Build & QA:** 16 turns, 799 words, 5.2 min audio (313.19s), 13 concepts, 20 links, 3 marginalia notes. Whisper alignment 95–100% across all turns (zero flagged mismatches); OG card (`site/should-powerful-ai-be-open/og.png`) generated and inspected.
+- **Status:** Verified via `node tools/verify.mjs --slug should-powerful-ai-be-open --screenshots .cache/verify-latest` (0 errors across 16 episodes and headless browser checks) and auto-merged via PR.
