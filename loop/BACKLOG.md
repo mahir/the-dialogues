@@ -15,8 +15,7 @@ Priority meanings:
 
 ## P1 — UX, Visual Lenses, Mobile & Accessibility
 
-- [ ] **[UX/Mobile] Mobile touch targets, compact-viewport spacing, and Safari audio resume**
-  - Safe-area insets (`env(safe-area-inset-*)`) and `100dvh` are in place; raise sub-44px mobile hit targets (`.tool` 34px, `.ibtn` 36px, `.obs-pill` 32px, `.oc-copy` 28px, `.rate-btn` 28px), check `.ghost-q`/`.speech` vertical clearance on compact portrait viewports (`390×844`), and verify iOS/Android `AudioContext` `suspended`/`interrupted` resume on touch and foreground return.
+*(None — all P1 UX, visual lens, mobile, and accessibility items are complete.)*
 
 ## P2 — Performance, Audio & Polish
 
@@ -31,6 +30,7 @@ Priority meanings:
 
 ## Completed
 
+- [x] **[UX/Mobile] Mobile touch targets, compact-viewport spacing, and Safari audio resume** (2026-12-14 — raised mobile & coarse-pointer hit targets to `>= 44px` across header, dock, Observatory, Stage menu, Finale, and Cover navigation; prevented iOS input focus zoom with `16px` mobile input font-size; aligned `.ghost-q`, `#view-menu`, `.toast`, `.speech`, and `world.place()` portrait stage bounds for clean vertical clearance on `390×844` and `375×667`; added `AudioContext` `suspended`/`interrupted` `statechange` recovery and touch/foreground resume)
 - [x] **[UX/A11y] Keyboard focus, ARIA live regions, and screen-reader semantics** (2026-12-13 — PR #12: modal focus traps & focus restoration across Observatory, About, Transcript, and Stage menu; Stage menu rebuild detachment fix; `inert` gating; `<main>` landmark, `role="dialog"`, `radiogroup`/`radio` navigation, `aria-current="page"`, `#obs-status` live announcements, `:focus-visible` input rings, and expanded `prefers-reduced-motion`)
 - [x] **[UI/Stages] Visual audit of `score`, `topo`, and `arch` lenses in Dark + Paper Light modes** (2026-12-12 — PR #10: fixed `score` barline/speaker & playhead/turn-numeral overlaps, added `topo` cartographic label halos & collision avoidance, fixed `arch` spire/numeral & pill-strip spacing, and raised dark-mode concept label contrast across all 7 lenses)
 - [x] **[Tooling] Fix `roman(n)` in `tools/build.py` for episodes >= 40** (2026-12-11 — PR #8: extended `roman()` across `tools/build.py`, `tools/permalinks.py`, `tools/og.mjs`, and `site/index.html` through `M`, updated numeral strip regex to `[IVXLCDM]+`, and refreshed permalinks)
