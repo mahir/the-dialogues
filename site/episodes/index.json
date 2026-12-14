@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-machines-try-to-change-your-mind",
+   "number": 17,
+   "series": "The Dialogues",
+   "stage": "orbit",
+   "title": "Should Machines Try to Change Your Mind?",
+   "summary": "Chatbots now out-persuade champion debaters in short chats. Their edge is speed and dense evidence, which changes how we guard our judgment.",
+   "date": "2026-12-14",
+   "audioDuration": 388.35,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 917,
+   "concepts": 14,
+   "ideas": [
+    "information density",
+    "patience",
+    "evidence",
+    "personalization",
+    "asymmetry",
+    "scale",
+    "dialectic",
+    "flattery",
+    "persuasion",
+    "alignment",
+    "convenience",
+    "judgment",
+    "friction",
+    "conviction"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.56,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "if-a-machine-thinks-for-you"
+  },
+  {
    "slug": "should-powerful-ai-be-open",
    "number": 16,
    "series": "The Dialogues",

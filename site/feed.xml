@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 13 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Should Machines Try to Change Your Mind?</title>
+      <link>https://the-dialogues.com/should-machines-try-to-change-your-mind/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/should-machines-try-to-change-your-mind/</guid>
+      <pubDate>Mon, 14 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Chatbots now out-persuade champion debaters in short chats. Their edge is speed and dense evidence, which changes how we guard our judgment.</description>
+    </item>
     <item>
       <title>Should Powerful AI Be Open to Everyone?</title>
       <link>https://the-dialogues.com/should-powerful-ai-be-open/</link>
