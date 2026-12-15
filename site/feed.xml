@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Who Owns What a Machine Makes?</title>
+      <link>https://the-dialogues.com/who-owns-what-a-machine-makes/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/who-owns-what-a-machine-makes/</guid>
+      <pubDate>Tue, 15 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Courts say an AI cannot be an author, even after learning from human books and art. Where does borrowing end when style takes seconds?</description>
+    </item>
     <item>
       <title>Should Machines Try to Change Your Mind?</title>
       <link>https://the-dialogues.com/should-machines-try-to-change-your-mind/</link>
