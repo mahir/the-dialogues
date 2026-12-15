@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "who-owns-what-a-machine-makes",
+   "number": 18,
+   "series": "The Dialogues",
+   "stage": "prism",
+   "title": "Who Owns What a Machine Makes?",
+   "summary": "Courts say an AI cannot be an author, even after learning from human books and art. Where does borrowing end when style takes seconds?",
+   "date": "2026-12-15",
+   "audioDuration": 379.56,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 916,
+   "concepts": 14,
+   "ideas": [
+    "fair use",
+    "piracy",
+    "commons",
+    "substitution",
+    "influence",
+    "style",
+    "scarcity",
+    "ownership",
+    "public domain",
+    "execution",
+    "authorship",
+    "aura",
+    "intent",
+    "cost"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.6,
+    0.54,
+    0.72,
+    0.6,
+    0.78,
+    0.66,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-happens-when-ai-learns-from-itself"
+  },
+  {
    "slug": "should-machines-try-to-change-your-mind",
    "number": 17,
    "series": "The Dialogues",
