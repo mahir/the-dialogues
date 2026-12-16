@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 19: What Does a Thought Cost?](https://the-dialogues.com/what-does-a-thought-cost/) ([Markdown](https://the-dialogues.com/what-does-a-thought-cost/index.md)): Data centers now rival cities for electricity, water, and grid space. How much physical power is one machine thought actually worth?
 - [Dialogue 18: Who Owns What a Machine Makes?](https://the-dialogues.com/who-owns-what-a-machine-makes/) ([Markdown](https://the-dialogues.com/who-owns-what-a-machine-makes/index.md)): Courts say an AI cannot be an author, even after learning from human books and art. Where does borrowing end when style takes seconds?
 - [Dialogue 17: Should Machines Try to Change Your Mind?](https://the-dialogues.com/should-machines-try-to-change-your-mind/) ([Markdown](https://the-dialogues.com/should-machines-try-to-change-your-mind/index.md)): Chatbots now out-persuade champion debaters in short chats. Their edge is speed and dense evidence, which changes how we guard our judgment.
 - [Dialogue 16: Should Powerful AI Be Open to Everyone?](https://the-dialogues.com/should-powerful-ai-be-open/) ([Markdown](https://the-dialogues.com/should-powerful-ai-be-open/index.md)): Open-weight AI models now rival closed frontier systems within months. Once anyone can copy a model for free, can anyone pull it back?
@@ -27,7 +28,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 18 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 19 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.
