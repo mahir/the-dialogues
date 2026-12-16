@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "what-does-a-thought-cost",
+   "number": 19,
+   "series": "The Dialogues",
+   "stage": "topo",
+   "title": "What Does a Thought Cost?",
+   "summary": "Data centers now rival cities for electricity, water, and grid space. How much physical power is one machine thought actually worth?",
+   "date": "2026-12-16",
+   "audioDuration": 372.12,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 933,
+   "concepts": 14,
+   "ideas": [
+    "grid",
+    "electricity",
+    "inference",
+    "water",
+    "pollution",
+    "jevons paradox",
+    "scarcity",
+    "consent",
+    "limit",
+    "brain",
+    "heat",
+    "energy",
+    "restraint",
+    "judgment"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.54,
+    0.74,
+    0.62,
+    0.78,
+    0.64,
+    0.7,
+    0.52,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-do-we-owe-each-other"
+  },
+  {
    "slug": "who-owns-what-a-machine-makes",
    "number": 18,
    "series": "The Dialogues",

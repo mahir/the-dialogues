@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What Does a Thought Cost?</title>
+      <link>https://the-dialogues.com/what-does-a-thought-cost/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-does-a-thought-cost/</guid>
+      <pubDate>Wed, 16 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Data centers now rival cities for electricity, water, and grid space. How much physical power is one machine thought actually worth?</description>
+    </item>
     <item>
       <title>Who Owns What a Machine Makes?</title>
       <link>https://the-dialogues.com/who-owns-what-a-machine-makes/</link>
