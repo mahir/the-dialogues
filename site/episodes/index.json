@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-a-machine-be-your-doctor",
+   "number": 20,
+   "series": "The Dialogues",
+   "stage": "arch",
+   "title": "Should a Machine Be Your Doctor?",
+   "summary": "Medical boards are weighing when autonomous software can diagnose and prescribe alone. Getting the illness right is only half of what happens in an exam room.",
+   "date": "2026-12-17",
+   "audioDuration": 400.91,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1050,
+   "concepts": 14,
+   "ideas": [
+    "intuition",
+    "diagnosis",
+    "oversight",
+    "automation bias",
+    "deskilling",
+    "scarcity",
+    "uncertainty",
+    "consent",
+    "presence",
+    "judgment",
+    "stakes",
+    "accountability",
+    "trust",
+    "care"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.54,
+    0.74,
+    0.6,
+    0.78,
+    0.64,
+    0.72,
+    0.66,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "who-is-responsible-when-software-acts"
+  },
+  {
    "slug": "what-does-a-thought-cost",
    "number": 19,
    "series": "The Dialogues",
