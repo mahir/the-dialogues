@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "can-a-machine-do-science",
+   "number": 21,
+   "series": "The Dialogues",
+   "stage": "score",
+   "title": "Can a Machine Do Science?",
+   "summary": "Scientists now use AI to generate hypotheses and fold proteins in seconds. If a model gets the answer right, does anyone still need to know why?",
+   "date": "2026-12-18",
+   "audioDuration": 374.57,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 981,
+   "concepts": 14,
+   "ideas": [
+    "discovery",
+    "acceleration",
+    "verification",
+    "prediction",
+    "explanation",
+    "black box",
+    "mechanism",
+    "uncertainty",
+    "guardrail",
+    "hypothesis",
+    "falsification",
+    "oracle",
+    "replication",
+    "understanding"
+   ],
+   "tensions": [
+    0.24,
+    0.36,
+    0.48,
+    0.44,
+    0.62,
+    0.54,
+    0.74,
+    0.6,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-you-trust-a-mind-you-cannot-read"
+  },
+  {
    "slug": "should-a-machine-be-your-doctor",
    "number": 20,
    "series": "The Dialogues",
