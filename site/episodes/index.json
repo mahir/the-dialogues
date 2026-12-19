@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "what-should-a-machine-forget",
+   "number": 22,
+   "series": "The Dialogues",
+   "stage": "waves",
+   "title": "What Should a Machine Forget?",
+   "summary": "AI assistants now carry your past chats across months and years. Once software stops forgetting, how do you still leave an old self behind?",
+   "date": "2026-12-19",
+   "audioDuration": 326.92,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 892,
+   "concepts": 14,
+   "ideas": [
+    "persistent memory",
+    "context",
+    "leakage",
+    "sycophancy",
+    "recall",
+    "archive",
+    "profiling",
+    "forgetting",
+    "record",
+    "personalization",
+    "impression",
+    "growth",
+    "consent",
+    "expiration"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.58,
+    0.5,
+    0.7,
+    0.56,
+    0.78,
+    0.64,
+    0.72,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "does-the-past-still-exist"
+  },
+  {
    "slug": "can-a-machine-do-science",
    "number": 21,
    "series": "The Dialogues",
