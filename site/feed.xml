@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>What Should a Machine Forget?</title>
+      <link>https://the-dialogues.com/what-should-a-machine-forget/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/what-should-a-machine-forget/</guid>
+      <pubDate>Sat, 19 Dec 2026 14:00:00 +0000</pubDate>
+      <description>AI assistants now carry your past chats across months and years. Once software stops forgetting, how do you still leave an old self behind?</description>
+    </item>
     <item>
       <title>Can a Machine Do Science?</title>
       <link>https://the-dialogues.com/can-a-machine-do-science/</link>
