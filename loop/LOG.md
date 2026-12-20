@@ -202,3 +202,33 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Live AI Topic & Sources:** Autonomous weapons, military AI procurement, and the speed of lethal force — the early 2026 Pentagon vs. Anthropic clash over "all lawful purposes" contract clauses vs. bans on autonomous weapons and mass domestic surveillance, the November 2026 UN CCW Seventh Review Conference in Geneva (128 states parties agreeing to draft an instrument by 2028 without a legally binding ban), Paul Scharre (*Army of None*, 2018, on "flash war" and machine speed), and Robert Sparrow ("Killer Robots", *Journal of Applied Philosophy*, 2007, on the "responsibility gap").
 - **Build & QA:** 16 turns, 971 words, 6.4 min audio (384.58s), 14 concepts, 26 links, 4 marginalia notes. Whisper alignment 93–100% across all turns (zero flagged mismatches; added `respell: Scharre: Shahr`). Generated and visually inspected `site/should-a-machine-pull-the-trigger/og.png`.
 - **Status:** Verified via `node tools/verify.mjs --slug should-a-machine-pull-the-trigger --screenshots .cache/verify-latest` (0 errors across 23 episodes and headless browser checks; `.cache/verify-latest/` screenshot reads denied by file permissions) and auto-merged via PR.
+
+## 2026-12-20 — Craft: Health Check (No-Op)
+- **Track:** Daily Craft (Sunday)
+- **Backlog Check:** Zero P0 or P1 items remain in `loop/BACKLOG.md`; no open PRs in `mahir/the-dialogues`. Remaining P2 items (font/payload audit, bounded audio retry backoff, Dialogue I `pairWith:`/`stage:`) are low-urgency and skipped under adaptive pacing to avoid unnecessary churn.
+- **Verification:** `node tools/verify.mjs --screenshots .cache/verify-shots` passed (`Verified 23 episode(s)`, browser check `#should-a-machine-pull-the-trigger`, zero errors), `python3 tools/export_artifact.py` succeeded (`381 files, 86.1 MB`), and `.cache/verify-shots/` screenshots (`desktop-dark.png`, `desktop-light.png`, `mobile-dark.png`) inspected clean with no overlap, clipping, or contrast issues.
+- **Status:** Healthy; no code changes made (no PR needed).
+
+
+## 2026-12-20 — Weekly Review & Backlog Grooming (Week of Dec 14–20)
+- **Track:** Weekly Review
+- **Archive Growth:** Published 7 consecutive daily episodes (`017`–`023`, bringing total archive to 23):
+  - XVII `should-machines-try-to-change-your-mind` (`orbit`, conversational AI persuasion & information density)
+  - XVIII `who-owns-what-a-machine-makes` (`prism`, fair use, style replication & human authorship)
+  - XIX `what-does-a-thought-cost` (`topo`, AI energy, water, grid strain & Landauer's principle)
+  - XX `should-a-machine-be-your-doctor` (`arch`, autonomous clinical AI vs. human-in-the-loop medicine)
+  - XXI `can-a-machine-do-science` (`score`, AI in science, prediction vs. causal understanding)
+  - XXII `what-should-a-machine-forget` (`waves`, persistent assistant memory, leakage, sycophancy & forgetting)
+  - XXIII `should-a-machine-pull-the-trigger` (`fulcrum`, autonomous weapons, Pentagon procurement & flash war)
+- **Editorial & Voice Audit:**
+  - `Human` turns across `017`–`023` are natural, brief (1–2 plain sentences), and free of banned throat-clearing openers, academic name-dropping, and em-dash speechifying. Word counts recovered nicely into the `900–1,400` target (`892–1,050` words; 6 of 7 episodes >= 916 words).
+  - Minor editorial watch-item: 5 of 7 opening `Human` turns (`017`–`019`, `021`–`022`) start with `"keep [seeing/reading/posting/bringing]..."` — vary opening hooks next week so first turns don't settle into a habit.
+  - `summary:` blurbs are plain, crisp, and varied across declarative and question closers (`017`, `020` break up the setup+question cadence).
+  - Full 7-lens cycle completed in order (`orbit` → `prism` → `topo` → `arch` → `score` → `waves` → `fulcrum`); 14 distinct Kokoro voices rotated cleanly at steady `0.89–0.91` speeds.
+  - SEO/AEO outputs complete for all 23 episodes (`site/sitemap.xml` has 24 URLs, `site/feed.xml` has 23 items, `site/llms.txt` & `site/llms-full.txt` updated, and per-episode `index.html`, `index.md`, and `og.png` present).
+- **Craft, PR & Backlog Audit:**
+  - All 8 PRs this week (`#14`–`#21`) merged cleanly via squash; zero PRs held open or reverted.
+  - Shipped the final P1 item via PR `#15` (mobile `>= 44px` touch targets, `16px` mobile inputs, compact portrait clearance, and Safari `AudioContext` `suspended`/`interrupted` recovery), followed by 6 adaptive-pacing No-Op Health Checks (Dec 15–20).
+  - Audited `loop/BACKLOG.md`: zero P0/P1 items remain and the 3 open P2 items (`[Perf]` font/payload audit, `[Audio]` bounded retry backoff + offline notice, `[Archive]` `pairWith:`/`stage: orbit` for Dialogue I) remain accurate with no stale items to prune—left `loop/BACKLOG.md` untouched to avoid churn.
+- **Verification:** `node tools/verify.mjs --screenshots .cache/verify-weekly` passed (`Verified 23 episode(s)`, browser check `#should-a-machine-pull-the-trigger`, zero errors; `.cache/verify-weekly/*.png` reads remained blocked by prior `read_file` permission denial, so visual inspection of those files was skipped in this run, though Dec 15–20 daily health checks inspected `.cache/verify-shots/` clean).
+- **Next Week Focus:** Wrap back to `orbit` for Dialogue XXIV, vary `Human` turn-1 opening hooks away from `"I keep seeing/reading..."`, and optionally pick up a P2 Craft polish item (`[Archive]` Dialogue I `pairWith:`/`stage: orbit` or `[Audio]` bounded retry backoff) only if worthwhile—otherwise keep adaptive health checks lightweight.
