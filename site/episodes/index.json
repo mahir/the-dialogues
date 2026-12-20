@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-a-machine-pull-the-trigger",
+   "number": 23,
+   "series": "The Dialogues",
+   "stage": "fulcrum",
+   "title": "Should a Machine Pull the Trigger?",
+   "summary": "Militaries want faster targeting, while labs and diplomats clash over autonomous weapons. When force moves at machine speed, who owns the shot?",
+   "date": "2026-12-20",
+   "audioDuration": 384.58,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 971,
+   "concepts": 14,
+   "ideas": [
+    "autonomous",
+    "restraint",
+    "law",
+    "speed",
+    "flash war",
+    "deterrence",
+    "precision",
+    "human control",
+    "responsibility",
+    "accountability",
+    "dignity",
+    "judgment",
+    "hesitation",
+    "friction"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.46,
+    0.42,
+    0.58,
+    0.52,
+    0.72,
+    0.6,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "who-is-responsible-when-software-acts"
+  },
+  {
    "slug": "what-should-a-machine-forget",
    "number": 22,
    "series": "The Dialogues",
