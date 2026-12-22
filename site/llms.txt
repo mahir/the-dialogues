@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 25: Should the Dead Keep Talking?](https://the-dialogues.com/should-the-dead-keep-talking/) ([Markdown](https://the-dialogues.com/should-the-dead-keep-talking/index.md)): Apps now turn a dead person's texts and voice notes into a chatbot that answers back. When a machine keeps someone talking, does it comfort grief or stall it?
 - [Dialogue 24: What Counts as Proof?](https://the-dialogues.com/what-counts-as-proof/) ([Markdown](https://the-dialogues.com/what-counts-as-proof/index.md)): Laws mandate watermarks and signed cameras, yet fake video still fools the eye. Once a clip can be forged or denied, how do we know what happened?
 - [Dialogue 23: Should a Machine Pull the Trigger?](https://the-dialogues.com/should-a-machine-pull-the-trigger/) ([Markdown](https://the-dialogues.com/should-a-machine-pull-the-trigger/index.md)): Militaries want faster targeting, while labs and diplomats clash over autonomous weapons. When force moves at machine speed, who owns the shot?
 - [Dialogue 22: What Should a Machine Forget?](https://the-dialogues.com/what-should-a-machine-forget/) ([Markdown](https://the-dialogues.com/what-should-a-machine-forget/index.md)): AI assistants now carry your past chats across months and years. Once software stops forgetting, how do you still leave an old self behind?
@@ -33,7 +34,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 24 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 25 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.

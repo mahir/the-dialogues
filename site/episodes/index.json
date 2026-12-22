@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-the-dead-keep-talking",
+   "number": 25,
+   "series": "The Dialogues",
+   "stage": "prism",
+   "title": "Should the Dead Keep Talking?",
+   "summary": "Apps now turn a dead person's texts and voice notes into a chatbot that answers back. When a machine keeps someone talking, does it comfort grief or stall it?",
+   "date": "2026-12-22",
+   "audioDuration": 350.66,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 976,
+   "concepts": 14,
+   "ideas": [
+    "silence",
+    "griefbot",
+    "consent",
+    "likeness",
+    "indeterminacy",
+    "memory",
+    "puppet",
+    "reality",
+    "second death",
+    "mourning",
+    "absence",
+    "ritual",
+    "presence",
+    "closure"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.46,
+    0.42,
+    0.58,
+    0.52,
+    0.72,
+    0.6,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "should-you-love-a-machine"
+  },
+  {
    "slug": "what-counts-as-proof",
    "number": 24,
    "series": "The Dialogues",
