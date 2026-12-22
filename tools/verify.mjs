@@ -328,12 +328,24 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
     });
 
     const targetUrl = slug ? `${baseUrl}${slug}/` : baseUrl;
+    const loaded = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error(`Page load timed out after 15s (${width}x${height} ${theme})`)), 15000);
+      page.on('Page.loadEventFired', () => { clearTimeout(timer); resolve(); });
+    });
     await page.send('Page.navigate', { url: targetUrl });
-    await wait(1600);
+    await loaded;
+    await page.eval(`new Promise((resolve, reject) => {
+      let n = 0;
+      const t = setInterval(() => {
+        if (window.__bary?.S?.ep && window.__bary?.setTheme) { clearInterval(t); resolve(); }
+        else if (++n > 200) { clearInterval(t); reject(new Error('Player did not initialize within 10s')); }
+      }, 50);
+    })`);
+    await wait(600);
 
     if (theme === 'light' || theme === 'dark') {
-      await page.eval(`window.__bary?.setTheme ? window.__bary.setTheme(${JSON.stringify(theme)}, false) : (document.documentElement.dataset.theme = ${JSON.stringify(theme)});`);
-      await wait(400);
+      await page.eval(`window.__bary.setTheme(${JSON.stringify(theme)}, false);`);
+      await wait(450);
     }
 
     const metrics = await page.eval(`(() => {
@@ -347,6 +359,8 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
         metaDesc,
         pathname: location.pathname,
         loadedSlug: window.__bary?.S?.slug || null,
+        theme: document.documentElement.dataset.theme || null,
+        stateTheme: window.__bary?.S?.theme || null,
         hasCanvas: !!canvas,
         canvasW: canvas ? canvas.width : 0,
         canvasH: canvas ? canvas.height : 0,
@@ -354,6 +368,10 @@ async function runViewportCheck({ baseUrl, slug, width, height, theme, screensho
         overflowX,
       };
     })()`);
+
+    if ((theme === 'light' || theme === 'dark') && (metrics.theme !== theme || metrics.stateTheme !== theme)) {
+      pageErrors.push(`Expected theme "${theme}", got dataset.theme="${metrics.theme}" state="${metrics.stateTheme}" (${width}x${height} ${theme})`);
+    }
 
     if (!metrics.title || metrics.title.includes('<!--') || metrics.title.includes('-->')) {
       pageErrors.push(`Invalid document.title "${metrics.title}" (${width}x${height} ${theme})`);
