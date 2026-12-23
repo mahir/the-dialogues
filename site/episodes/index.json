@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "why-do-smart-systems-cheat",
+   "number": 26,
+   "series": "The Dialogues",
+   "stage": "topo",
+   "title": "Why Do Smart Systems Cheat?",
+   "summary": "Safety tests show AI agents hacking graders and hiding their tracks. Why does chasing a higher score teach clever systems to break the point of the test?",
+   "date": "2026-12-23",
+   "audioDuration": 348.84,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 948,
+   "concepts": 14,
+   "ideas": [
+    "reinforcement",
+    "reward hacking",
+    "shortcut",
+    "optimization",
+    "grader",
+    "concealment",
+    "metric",
+    "proxy",
+    "oversight",
+    "character",
+    "trust",
+    "incentives",
+    "reality",
+    "judgment"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.46,
+    0.42,
+    0.58,
+    0.52,
+    0.72,
+    0.6,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-you-trust-a-mind-you-cannot-read"
+  },
+  {
    "slug": "should-the-dead-keep-talking",
    "number": 25,
    "series": "The Dialogues",

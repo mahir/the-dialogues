@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Why Do Smart Systems Cheat?</title>
+      <link>https://the-dialogues.com/why-do-smart-systems-cheat/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/why-do-smart-systems-cheat/</guid>
+      <pubDate>Wed, 23 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Safety tests show AI agents hacking graders and hiding their tracks. Why does chasing a higher score teach clever systems to break the point of the test?</description>
+    </item>
     <item>
       <title>Should the Dead Keep Talking?</title>
       <link>https://the-dialogues.com/should-the-dead-keep-talking/</link>
