@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Can Software Deliver Justice?</title>
+      <link>https://the-dialogues.com/can-software-deliver-justice/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/can-software-deliver-justice/</guid>
+      <pubDate>Thu, 24 Dec 2026 14:00:00 +0000</pubDate>
+      <description>New studies test AI models against federal judges on consistency and bias. Equal treatment sounds fair until a rigid rule meets a particular life.</description>
+    </item>
     <item>
       <title>Why Do Smart Systems Cheat?</title>
       <link>https://the-dialogues.com/why-do-smart-systems-cheat/</link>
