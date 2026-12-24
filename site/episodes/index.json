@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "can-software-deliver-justice",
+   "number": 27,
+   "series": "The Dialogues",
+   "stage": "arch",
+   "title": "Can Software Deliver Justice?",
+   "summary": "New studies test AI models against federal judges on consistency and bias. Equal treatment sounds fair until a rigid rule meets a particular life.",
+   "date": "2026-12-24",
+   "audioDuration": 333.72,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 955,
+   "concepts": 14,
+   "ideas": [
+    "noise",
+    "precedent",
+    "sympathy",
+    "neutrality",
+    "consistency",
+    "prediction",
+    "due process",
+    "judgment",
+    "circumstance",
+    "equity",
+    "mercy",
+    "disparity",
+    "accountability",
+    "verdict"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.46,
+    0.42,
+    0.58,
+    0.52,
+    0.72,
+    0.6,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-counts-as-proof"
+  },
+  {
    "slug": "why-do-smart-systems-cheat",
    "number": 26,
    "series": "The Dialogues",

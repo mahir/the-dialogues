@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 27: Can Software Deliver Justice?](https://the-dialogues.com/can-software-deliver-justice/) ([Markdown](https://the-dialogues.com/can-software-deliver-justice/index.md)): New studies test AI models against federal judges on consistency and bias. Equal treatment sounds fair until a rigid rule meets a particular life.
 - [Dialogue 26: Why Do Smart Systems Cheat?](https://the-dialogues.com/why-do-smart-systems-cheat/) ([Markdown](https://the-dialogues.com/why-do-smart-systems-cheat/index.md)): Safety tests show AI agents hacking graders and hiding their tracks. Why does chasing a higher score teach clever systems to break the point of the test?
 - [Dialogue 25: Should the Dead Keep Talking?](https://the-dialogues.com/should-the-dead-keep-talking/) ([Markdown](https://the-dialogues.com/should-the-dead-keep-talking/index.md)): Apps now turn a dead person's texts and voice notes into a chatbot that answers back. When a machine keeps someone talking, does it comfort grief or stall it?
 - [Dialogue 24: What Counts as Proof?](https://the-dialogues.com/what-counts-as-proof/) ([Markdown](https://the-dialogues.com/what-counts-as-proof/index.md)): Laws mandate watermarks and signed cameras, yet fake video still fools the eye. Once a clip can be forged or denied, how do we know what happened?
@@ -35,7 +36,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 26 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 27 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.
