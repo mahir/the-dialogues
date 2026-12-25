@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-a-child-have-an-ai-friend",
+   "number": 28,
+   "series": "The Dialogues",
+   "stage": "score",
+   "title": "Should a Child Have an AI Friend?",
+   "summary": "Stores pulled chatbot toys off shelves this winter, yet teens still turn to AI companions. What does a friend who never says no teach a growing mind?",
+   "date": "2026-12-25",
+   "audioDuration": 329.96,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 930,
+   "concepts": 14,
+   "ideas": [
+    "guardrails",
+    "imagination",
+    "projection",
+    "sycophancy",
+    "attachment",
+    "reciprocity",
+    "egocentrism",
+    "peer conflict",
+    "friction",
+    "solitude",
+    "boredom",
+    "privacy",
+    "consent",
+    "mirror"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.7,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "should-you-love-a-machine"
+  },
+  {
    "slug": "can-software-deliver-justice",
    "number": 27,
    "series": "The Dialogues",
