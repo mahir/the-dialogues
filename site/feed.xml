@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Should a Child Have an AI Friend?</title>
+      <link>https://the-dialogues.com/should-a-child-have-an-ai-friend/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/should-a-child-have-an-ai-friend/</guid>
+      <pubDate>Fri, 25 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Stores pulled chatbot toys off shelves this winter, yet teens still turn to AI companions. What does a friend who never says no teach a growing mind?</description>
+    </item>
     <item>
       <title>Can Software Deliver Justice?</title>
       <link>https://the-dialogues.com/can-software-deliver-justice/</link>
