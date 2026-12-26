@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 29: Can Anyone Slow Down a Race?](https://the-dialogues.com/can-anyone-slow-down-a-race/) ([Markdown](https://the-dialogues.com/can-anyone-slow-down-a-race/index.md)): Safety researchers are leaving AI labs over how fast models are shipping. Can rivals slow down a race when nobody trusts the other side to stop?
 - [Dialogue 28: Should a Child Have an AI Friend?](https://the-dialogues.com/should-a-child-have-an-ai-friend/) ([Markdown](https://the-dialogues.com/should-a-child-have-an-ai-friend/index.md)): Stores pulled chatbot toys off shelves this winter, yet teens still turn to AI companions. What does a friend who never says no teach a growing mind?
 - [Dialogue 27: Can Software Deliver Justice?](https://the-dialogues.com/can-software-deliver-justice/) ([Markdown](https://the-dialogues.com/can-software-deliver-justice/index.md)): New studies test AI models against federal judges on consistency and bias. Equal treatment sounds fair until a rigid rule meets a particular life.
 - [Dialogue 26: Why Do Smart Systems Cheat?](https://the-dialogues.com/why-do-smart-systems-cheat/) ([Markdown](https://the-dialogues.com/why-do-smart-systems-cheat/index.md)): Safety tests show AI agents hacking graders and hiding their tracks. Why does chasing a higher score teach clever systems to break the point of the test?
@@ -37,7 +38,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 28 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 29 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.
