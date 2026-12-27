@@ -319,3 +319,32 @@ Append-only record of every automated run (Episodes, Craft, Weekly Review). Each
 - **Live AI Topic & Sources:** Cyber-specialized frontier AI models, machine-speed zero-day discovery, maintainer triage overload, and offense-defense asymmetry — Google DeepMind *Gemini Titanium* (Dec 16, 2026, Fairwind Beacon tier, 100+ critical zero-days uncovered in 48 hours), OpenAI *GPT-6.2 Cyber* (Dec 21, 2026, Daybreak Red, 82.7% on ExploitBench Plus, binary patching without source code), Anthropic *Claude Opus 5.6* (Dec 21, 2026, Cyber Verification Program), Eric S. Raymond (*The Cathedral and the Bazaar*, 1999, "Linus's Law"), Linus Torvalds (May 2026 Linux Kernel Mailing List warning on duplicate AI vulnerability reports), and Bruce Schneier (*A Hacker's Mind*, 2023).
 - **Build & QA:** 16 turns, 1,040 words, 6.9 min audio (413.99s), 14 concepts, 26 links, 4 marginalia notes. Whisper alignment 91–100% across all turns (zero flagged mismatches; `respell:` entries for `Linux`, `Torvalds`, `Schneier`). Generated and visually inspected `site/does-finding-every-bug-make-us-safer/og.png`.
 - **Status:** Verified via `node tools/verify.mjs --slug does-finding-every-bug-make-us-safer --screenshots .cache/verify-latest` (0 errors across 30 episodes and headless browser checks; `.cache/verify-latest/` screenshot reads denied by file permissions) and auto-merged via PR.
+
+## 2026-12-27 — Craft: Health Check (No-Op)
+- **Track:** Daily Craft (Sunday)
+- **Backlog Check:** Zero P0 or P1 items remain in `loop/BACKLOG.md`; no open PRs in `mahir/the-dialogues`. Remaining P2 items (font/payload audit, bounded audio retry backoff, Dialogue I `pairWith:`/`stage:`) are low-urgency and skipped under adaptive pacing to avoid unnecessary churn.
+- **Verification:** `node tools/verify.mjs --screenshots .cache/verify-shots` passed (`Verified 30 episode(s)`, browser check `#does-finding-every-bug-make-us-safer`, zero errors), `python3 tools/export_artifact.py` succeeded (`500 files, 111.9 MB`), and `.cache/verify-shots/` screenshots (`desktop-dark.png`, `desktop-light.png`, `mobile-dark.png`) visually inspected clean in their intended themes with no overlap, clipping, or contrast issues.
+- **Status:** Healthy; no code changes made (no PR needed).
+
+
+## 2026-12-27 — Weekly Review & Backlog Grooming (Week of Dec 21–27)
+- **Track:** Weekly Review
+- **Archive Growth:** Published 7 consecutive daily episodes (`024`–`030`, reaching 30 total episodes):
+  - XXIV `what-counts-as-proof` (`orbit`, synthetic media provenance, EU AI Act Art. 50 & liar's dividend)
+  - XXV `should-the-dead-keep-talking` (`prism`, griefbots, posthumous consent & mourning)
+  - XXVI `why-do-smart-systems-cheat` (`topo`, reward hacking, evaluation concealment & Goodhart's law)
+  - XXVII `can-software-deliver-justice` (`arch`, AI judges, epistemic fragility, due process & equity)
+  - XXVIII `should-a-child-have-an-ai-friend` (`score`, AI chatbot toys, teen companions & childhood friction)
+  - XXIX `can-anyone-slow-down-a-race` (`waves`, pace-quitting exodus, Collingridge dilemma & credible commitments)
+  - XXX `does-finding-every-bug-make-us-safer` (`fulcrum`, cyber-specialized AI, triage overload & offense-defense asymmetry)
+- **Editorial & Voice Audit:**
+  - `Human` turns across `024`–`030` are concise (1–2 plain sentences), conversational, and free of banned throat-clearing openers, academic name-dropping, and em-dash speechifying. The `"I keep seeing/reading..."` opener habit noted last week is gone—all 7 opening turns use fresh, concrete entry hooks.
+  - Word counts stayed solidly inside the `900–1,400` word target across every single episode (`930–1,040` words); `summary:` blurbs are crisp and plain.
+  - Full 7-lens cycle completed in sequence (`orbit` → `prism` → `topo` → `arch` → `score` → `waves` → `fulcrum`); 14 distinct Kokoro voices rotated cleanly at `0.89–0.90` speeds.
+  - SEO/AEO outputs complete for all 30 episodes (`site/sitemap.xml` has 31 URLs, `site/feed.xml` has 30 items, `site/llms.txt` 11 KB, `site/llms-full.txt` 222 KB, plus per-episode `index.html`, `index.md`, and `og.png`).
+- **Craft, PR & Backlog Audit:**
+  - All 8 PRs this week (`#23`–`#30`) merged cleanly via squash; zero PRs held open or reverted.
+  - PR `#25` (`tools/verify.mjs`) fixed a subtle theme-initialization race so headless screenshot checks await player init and assert the target theme before capturing. Dec 21 and Dec 23–27 Craft runs logged 6 clean No-Op Health Checks under adaptive pacing.
+  - Audited `loop/BACKLOG.md`: zero P0/P1 items remain, and the 3 open P2 items (`[Perf]` font/payload audit, `[Audio]` bounded retry backoff + offline notice, `[Archive]` `pairWith:`/`stage: orbit` for Dialogue I) remain accurate with no stale items—left `loop/BACKLOG.md` untouched to avoid churn. Note that at 30 episodes `tools/export_artifact.py` reached `500 files, 111.9 MB` (up ~25 MB/week), reinforcing the existing P2 `[Perf]` payload watch.
+- **Verification:** `node tools/verify.mjs --screenshots .cache/verify-weekly` passed (`Verified 30 episode(s)`, browser check `#does-finding-every-bug-make-us-safer`, zero errors; `.cache/verify-weekly/*.png` reads remained blocked by the prior `read_file` permission denial, while Dec 22–27 daily health checks verified `.cache/verify-shots/` cleanly after PR `#25`).
+- **Next Week Focus:** Rotate back to `orbit` for Dialogue XXXI, maintain the strong `930–1,040` word depth and varied opening hooks, and optionally tackle a P2 polish item (`[Archive]` Dialogue I `pairWith:`/`stage: orbit` or `[Audio]` bounded retry backoff) if worthwhile—otherwise stay on lightweight health checks.
