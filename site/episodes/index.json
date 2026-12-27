@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "does-finding-every-bug-make-us-safer",
+   "number": 30,
+   "series": "The Dialogues",
+   "stage": "fulcrum",
+   "title": "Does Finding Every Bug Make Us Safer?",
+   "summary": "Cyber AI models can now find a hundred hidden software flaws in two days. When bugs surface faster than teams can patch them, who gets the upper hand?",
+   "date": "2026-12-27",
+   "audioDuration": 413.99,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1040,
+   "concepts": 14,
+   "ideas": [
+    "zero-day",
+    "patch",
+    "triage",
+    "bottleneck",
+    "disclosure",
+    "gatekeeping",
+    "asymmetry",
+    "offense",
+    "defense",
+    "legacy code",
+    "verification",
+    "memory safety",
+    "complexity",
+    "maintenance"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-any-secret-survive-a-smarter-mind"
+  },
+  {
    "slug": "can-anyone-slow-down-a-race",
    "number": 29,
    "series": "The Dialogues",

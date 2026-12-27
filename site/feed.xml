@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Does Finding Every Bug Make Us Safer?</title>
+      <link>https://the-dialogues.com/does-finding-every-bug-make-us-safer/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/does-finding-every-bug-make-us-safer/</guid>
+      <pubDate>Sun, 27 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Cyber AI models can now find a hundred hidden software flaws in two days. When bugs surface faster than teams can patch them, who gets the upper hand?</description>
+    </item>
     <item>
       <title>Can Anyone Slow Down a Race?</title>
       <link>https://the-dialogues.com/can-anyone-slow-down-a-race/</link>
