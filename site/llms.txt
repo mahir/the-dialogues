@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 31: If Animals Could Talk, Would We Listen?](https://the-dialogues.com/if-animals-could-talk/) ([Markdown](https://the-dialogues.com/if-animals-could-talk/index.md)): Machine learning now finds vowel-like patterns in whale clicks. Hearing another species clearly does not mean we know how to answer back.
 - [Dialogue 30: Does Finding Every Bug Make Us Safer?](https://the-dialogues.com/does-finding-every-bug-make-us-safer/) ([Markdown](https://the-dialogues.com/does-finding-every-bug-make-us-safer/index.md)): Cyber AI models can now find a hundred hidden software flaws in two days. When bugs surface faster than teams can patch them, who gets the upper hand?
 - [Dialogue 29: Can Anyone Slow Down a Race?](https://the-dialogues.com/can-anyone-slow-down-a-race/) ([Markdown](https://the-dialogues.com/can-anyone-slow-down-a-race/index.md)): Safety researchers are leaving AI labs over how fast models are shipping. Can rivals slow down a race when nobody trusts the other side to stop?
 - [Dialogue 28: Should a Child Have an AI Friend?](https://the-dialogues.com/should-a-child-have-an-ai-friend/) ([Markdown](https://the-dialogues.com/should-a-child-have-an-ai-friend/index.md)): Stores pulled chatbot toys off shelves this winter, yet teens still turn to AI companions. What does a friend who never says no teach a growing mind?
@@ -39,7 +40,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 30 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 31 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.

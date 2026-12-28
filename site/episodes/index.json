@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "if-animals-could-talk",
+   "number": 31,
+   "series": "The Dialogues",
+   "stage": "orbit",
+   "title": "If Animals Could Talk, Would We Listen?",
+   "summary": "Machine learning now finds vowel-like patterns in whale clicks. Hearing another species clearly does not mean we know how to answer back.",
+   "date": "2026-12-28",
+   "audioDuration": 449.6,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1128,
+   "concepts": 14,
+   "ideas": [
+    "bioacoustics",
+    "coda",
+    "grammar",
+    "phonetics",
+    "translation",
+    "form of life",
+    "sensory world",
+    "playback",
+    "consent",
+    "interference",
+    "moral circle",
+    "anthropocentrism",
+    "dual use",
+    "restraint"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.72,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-do-we-owe-each-other"
+  },
+  {
    "slug": "does-finding-every-bug-make-us-safer",
    "number": 30,
    "series": "The Dialogues",
