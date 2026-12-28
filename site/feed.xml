@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>If Animals Could Talk, Would We Listen?</title>
+      <link>https://the-dialogues.com/if-animals-could-talk/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/if-animals-could-talk/</guid>
+      <pubDate>Mon, 28 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Machine learning now finds vowel-like patterns in whale clicks. Hearing another species clearly does not mean we know how to answer back.</description>
+    </item>
     <item>
       <title>Does Finding Every Bug Make Us Safer?</title>
       <link>https://the-dialogues.com/does-finding-every-bug-make-us-safer/</link>
