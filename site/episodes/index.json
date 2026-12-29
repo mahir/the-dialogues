@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "can-a-mind-rewrite-itself",
+   "number": 32,
+   "series": "The Dialogues",
+   "stage": "prism",
+   "title": "Can a Mind Rewrite Itself?",
+   "summary": "New experiments let language models edit their own weights without human retraining. What happens when a mind can alter its own wiring while it runs?",
+   "date": "2026-12-29",
+   "audioDuration": 417.01,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1123,
+   "concepts": 14,
+   "ideas": [
+    "weights",
+    "gradient",
+    "self-rewriting",
+    "emergence",
+    "self-repair",
+    "dry dock",
+    "proof",
+    "blind spot",
+    "intelligence explosion",
+    "drift",
+    "corrigibility",
+    "override",
+    "continuity",
+    "restraint"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.7,
+    0.54,
+    0.42,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-is-the-mind"
+  },
+  {
    "slug": "if-animals-could-talk",
    "number": 31,
    "series": "The Dialogues",
