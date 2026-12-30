@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "who-is-the-internet-for",
+   "number": 33,
+   "series": "The Dialogues",
+   "stage": "topo",
+   "title": "Who Is the Internet For?",
+   "summary": "Bots now drive most web traffic, and websites are putting up tollbooths in response. When answers stay inside a chat box, what happens to the open web?",
+   "date": "2026-12-30",
+   "audioDuration": 470.11,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1237,
+   "concepts": 14,
+   "ideas": [
+    "bots",
+    "crawlers",
+    "extraction",
+    "reciprocity",
+    "commons",
+    "tollbooth",
+    "enclosure",
+    "two-tier web",
+    "gatekeeping",
+    "gift economy",
+    "audience",
+    "synthesis",
+    "attribution",
+    "stewardship"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.72,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "who-owns-what-a-machine-makes"
+  },
+  {
    "slug": "can-a-mind-rewrite-itself",
    "number": 32,
    "series": "The Dialogues",
