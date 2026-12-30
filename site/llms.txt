@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 33: Who Is the Internet For?](https://the-dialogues.com/who-is-the-internet-for/) ([Markdown](https://the-dialogues.com/who-is-the-internet-for/index.md)): Bots now drive most web traffic, and websites are putting up tollbooths in response. When answers stay inside a chat box, what happens to the open web?
 - [Dialogue 32: Can a Mind Rewrite Itself?](https://the-dialogues.com/can-a-mind-rewrite-itself/) ([Markdown](https://the-dialogues.com/can-a-mind-rewrite-itself/index.md)): New experiments let language models edit their own weights without human retraining. What happens when a mind can alter its own wiring while it runs?
 - [Dialogue 31: If Animals Could Talk, Would We Listen?](https://the-dialogues.com/if-animals-could-talk/) ([Markdown](https://the-dialogues.com/if-animals-could-talk/index.md)): Machine learning now finds vowel-like patterns in whale clicks. Hearing another species clearly does not mean we know how to answer back.
 - [Dialogue 30: Does Finding Every Bug Make Us Safer?](https://the-dialogues.com/does-finding-every-bug-make-us-safer/) ([Markdown](https://the-dialogues.com/does-finding-every-bug-make-us-safer/index.md)): Cyber AI models can now find a hundred hidden software flaws in two days. When bugs surface faster than teams can patch them, who gets the upper hand?
@@ -41,7 +42,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 32 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 33 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.

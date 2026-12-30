@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Who Is the Internet For?</title>
+      <link>https://the-dialogues.com/who-is-the-internet-for/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/who-is-the-internet-for/</guid>
+      <pubDate>Wed, 30 Dec 2026 14:00:00 +0000</pubDate>
+      <description>Bots now drive most web traffic, and websites are putting up tollbooths in response. When answers stay inside a chat box, what happens to the open web?</description>
+    </item>
     <item>
       <title>Can a Mind Rewrite Itself?</title>
       <link>https://the-dialogues.com/can-a-mind-rewrite-itself/</link>
