@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "should-machines-think-in-our-language",
+   "number": 34,
+   "series": "The Dialogues",
+   "stage": "arch",
+   "title": "Should Machines Think in Our Language?",
+   "summary": "AI researchers want models to reason in raw math instead of slow English steps. If a machine stops thinking in our words, how do we still check what it is doing?",
+   "date": "2026-12-31",
+   "audioDuration": 413.63,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1083,
+   "concepts": 14,
+   "ideas": [
+    "neuralese",
+    "scratchpad",
+    "bandwidth",
+    "latent space",
+    "mentalese",
+    "monitorability",
+    "drift",
+    "steganography",
+    "legibility",
+    "efficiency",
+    "oversight",
+    "translation",
+    "judgment",
+    "speech"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.72,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "can-you-trust-a-mind-you-cannot-read"
+  },
+  {
    "slug": "who-is-the-internet-for",
    "number": 33,
    "series": "The Dialogues",
