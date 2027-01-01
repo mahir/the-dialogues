@@ -1,6 +1,59 @@
 {
  "episodes": [
   {
+   "slug": "can-bots-fix-prices-without-talking",
+   "number": 35,
+   "series": "The Dialogues",
+   "stage": "score",
+   "title": "Can Bots Fix Prices Without Talking?",
+   "summary": "Pricing bots can learn to keep rents and fares high without ever talking to each other. If nobody agreed to fix prices, is the market still competitive?",
+   "date": "2027-01-01",
+   "audioDuration": 457.98,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1095,
+   "concepts": 14,
+   "ideas": [
+    "pricing bot",
+    "shared hub",
+    "tacit collusion",
+    "competition",
+    "retaliation",
+    "patience",
+    "self-interest",
+    "conspiracy",
+    "intent",
+    "accountability",
+    "opacity",
+    "noise",
+    "scarcity",
+    "price signal"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.72,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "who-is-responsible-when-software-acts"
+  },
+  {
    "slug": "should-machines-think-in-our-language",
    "number": 34,
    "series": "The Dialogues",
