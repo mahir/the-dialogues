@@ -6,6 +6,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Dialogues
 
+- [Dialogue 36: Where Do Experts Come From?](https://the-dialogues.com/where-do-experts-come-from/) ([Markdown](https://the-dialogues.com/where-do-experts-come-from/index.md)): Companies are cutting entry-level roles because AI now handles the starter work. When nobody starts at the bottom, how do new experts get made?
 - [Dialogue 35: Can Bots Fix Prices Without Talking?](https://the-dialogues.com/can-bots-fix-prices-without-talking/) ([Markdown](https://the-dialogues.com/can-bots-fix-prices-without-talking/index.md)): Pricing bots can learn to keep rents and fares high without ever talking to each other. If nobody agreed to fix prices, is the market still competitive?
 - [Dialogue 34: Should Machines Think in Our Language?](https://the-dialogues.com/should-machines-think-in-our-language/) ([Markdown](https://the-dialogues.com/should-machines-think-in-our-language/index.md)): AI researchers want models to reason in raw math instead of slow English steps. If a machine stops thinking in our words, how do we still check what it is doing?
 - [Dialogue 33: Who Is the Internet For?](https://the-dialogues.com/who-is-the-internet-for/) ([Markdown](https://the-dialogues.com/who-is-the-internet-for/index.md)): Bots now drive most web traffic, and websites are putting up tollbooths in response. When answers stay inside a chat box, what happens to the open web?
@@ -44,7 +45,7 @@ Each episode explores one concrete question about meaning, mind, consciousness, 
 
 ## Full Archive & Feeds
 
-- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 35 dialogues.
+- [Complete Transcripts (Single File)](https://the-dialogues.com/llms-full.txt): Full text and scholarly notes for all 36 dialogues.
 - [RSS Feed](https://the-dialogues.com/feed.xml): Updates when new dialogues are published.
 - [Sitemap](https://the-dialogues.com/sitemap.xml): Canonical index of all pages.
 - [Source Repository](https://github.com/mahir/the-dialogues): Dialogue Markdown scripts, static player, and audio build tools.
