@@ -6,7 +6,14 @@
     <atom:link href="https://the-dialogues.com/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Spoken philosophical dialogues between a human and an AI, managed by Mahir Yavuz.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 14:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 14:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Where Do Experts Come From?</title>
+      <link>https://the-dialogues.com/where-do-experts-come-from/</link>
+      <guid isPermaLink="true">https://the-dialogues.com/where-do-experts-come-from/</guid>
+      <pubDate>Sat, 02 Jan 2027 14:00:00 +0000</pubDate>
+      <description>Companies are cutting entry-level roles because AI now handles the starter work. When nobody starts at the bottom, how do new experts get made?</description>
+    </item>
     <item>
       <title>Can Bots Fix Prices Without Talking?</title>
       <link>https://the-dialogues.com/can-bots-fix-prices-without-talking/</link>

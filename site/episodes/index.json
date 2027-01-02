@@ -1,6 +1,60 @@
 {
  "episodes": [
   {
+   "slug": "where-do-experts-come-from",
+   "number": 36,
+   "series": "The Dialogues",
+   "stage": "waves",
+   "title": "Where Do Experts Come From?",
+   "summary": "Companies are cutting entry-level roles because AI now handles the starter work. When nobody starts at the bottom, how do new experts get made?",
+   "date": "2027-01-02",
+   "audioDuration": 371.24,
+   "turns": 16,
+   "sections": 4,
+   "wordCount": 1003,
+   "concepts": 15,
+   "ideas": [
+    "entry-level",
+    "beginners",
+    "grunt work",
+    "apprenticeship",
+    "intuition",
+    "struggle",
+    "judgment",
+    "shadow learning",
+    "supervision",
+    "tacit knowledge",
+    "craft",
+    "stakes",
+    "friction",
+    "mentorship",
+    "stewardship"
+   ],
+   "tensions": [
+    0.22,
+    0.34,
+    0.44,
+    0.4,
+    0.56,
+    0.5,
+    0.7,
+    0.58,
+    0.78,
+    0.64,
+    0.72,
+    0.56,
+    0.44,
+    0.34,
+    0.24,
+    0.18
+   ],
+   "speakers": {
+    "human": "Human",
+    "ai": "Gemini 4 Neon"
+   },
+   "pairWith": "what-will-humans-do-after-work"
+  },
+  {
    "slug": "can-bots-fix-prices-without-talking",
    "number": 35,
    "series": "The Dialogues",
